@@ -2631,4 +2631,1506 @@ A suspended centre cannot receive ordinary new assignments.
 
 \paragraph{AC-M10-006}
 Centre dashboard totals reconcile with the current inventory and
+movement records.% =========================================================
+% MODULE 11
+% =========================================================
+
+\section{Module 11: Repair and Refurbishment Management}
+\label{sec:module-11-repair-refurbishment}
+
+\subsection{Purpose}
+
+This module shall manage the assessment, diagnosis, approval, repair,
+refurbishment, quality assurance, grading, warranty, release, donation,
+resale, and rejection of electronic devices considered suitable for
+reuse.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Repair Technician;
+    \item Repair Centre Manager;
+    \item Collection Centre Operator;
+    \item Inventory Officer;
+    \item Quality Assurance Officer;
+    \item Administrator;
+    \item Business or Institutional User;
+    \item Environmental Officer.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The item exists in the electronic-waste inventory.
+    \item The item has an approved assessment recommending repair,
+    refurbishment, or further technical diagnosis.
+    \item The assigned technician and repair facility are approved for
+    the applicable device category.
+    \item Any required data-sanitisation or privacy control has been
+    initiated for data-bearing equipment.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item The repair or refurbishment outcome is recorded.
+    \item The item is assigned an approved final condition and treatment
+    state.
+    \item Parts, costs, tests, quality results, and evidence are retained.
+    \item The item is routed to reuse, donation, resale, recycling,
+    return, or approved disposal.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M11-001 — Create Repair Job}
+The system shall allow an authorised user to create a repair or
+refurbishment job for an eligible item.
+
+\paragraph{FR-M11-002 — Repair Job Identifier}
+The system shall assign a unique identifier to each repair job.
+
+\paragraph{FR-M11-003 — Item Linkage}
+The system shall link each repair job to one approved inventory item.
+
+\paragraph{FR-M11-004 — Technician Assignment}
+The system shall allow an authorised manager to assign an eligible
+technician.
+
+\paragraph{FR-M11-005 — Repair Facility Assignment}
+The system shall record the approved facility responsible for the work.
+
+\paragraph{FR-M11-006 — Technician Eligibility}
+The system shall verify that the assigned technician is active,
+authorised, and qualified for the device category.
+
+\paragraph{FR-M11-007 — Job Priority}
+The system shall support configured priorities such as Normal, High,
+Urgent, Warranty Return, or Safety Review.
+
+\paragraph{FR-M11-008 — Initial Diagnosis}
+The system shall allow the technician to record the initial diagnosis.
+
+\paragraph{FR-M11-009 — Fault Catalogue}
+The system shall support selection of configured fault categories and
+the entry of additional technical notes.
+
+\paragraph{FR-M11-010 — Diagnostic Evidence}
+The system shall support photographs, test results, logs, checklists,
+and supporting documents.
+
+\paragraph{FR-M11-011 — Repair Feasibility}
+The system shall allow the technician to classify the job as Repairable,
+Repairable with Conditions, Economically Unviable, Unsafe to Repair,
+Awaiting Parts, or Requires Specialist Review.
+
+\paragraph{FR-M11-012 — Repair Estimate}
+The system shall allow recording of estimated labour, parts, external
+service, and total repair cost.
+
+\paragraph{FR-M11-013 — Approval Threshold}
+The system shall require approval when the repair estimate exceeds a
+configured financial or operational threshold.
+
+\paragraph{FR-M11-014 — Repair Approval}
+The system shall allow an authorised approver to approve, reject, or
+return the estimate for revision.
+
+\paragraph{FR-M11-015 — Repair Rejection Reason}
+The system shall require a reason when a repair proposal is rejected.
+
+\paragraph{FR-M11-016 — Parts Requirement}
+The system shall allow the technician to record required parts,
+quantity, condition, source, and estimated cost.
+
+\paragraph{FR-M11-017 — Parts Issuance}
+The system shall allow authorised issue of available parts to an
+approved repair job.
+
+\paragraph{FR-M11-018 — Recovered Parts}
+The system shall allow reusable parts recovered from other approved
+items to be assigned to the repair job.
+
+\paragraph{FR-M11-019 — Part Traceability}
+The system shall retain the source and destination history of significant
+reused parts.
+
+\paragraph{FR-M11-020 — Start Repair}
+The system shall allow the assigned technician to start an approved
+repair job.
+
+\paragraph{FR-M11-021 — Repair Status}
+The system shall maintain approved states including Awaiting Diagnosis,
+Diagnosed, Awaiting Approval, Awaiting Parts, Approved, In Repair,
+Awaiting Test, Quality Review, Completed, On Hold, Rejected,
+Unrepairable, and Closed.
+
+\paragraph{FR-M11-022 — Status Transition Validation}
+The system shall enforce the approved repair-state transition model.
+
+\paragraph{FR-M11-023 — Repair Actions}
+The system shall allow the technician to record repair actions,
+components replaced, software actions, cleaning, data sanitisation, and
+technical observations.
+
+\paragraph{FR-M11-024 — Labour Time}
+The system shall allow recording of labour time by authorised users.
+
+\paragraph{FR-M11-025 — Actual Repair Cost}
+The system shall calculate or record the actual cost using approved
+parts, labour, and service records.
+
+\paragraph{FR-M11-026 — Data Sanitisation Record}
+The system shall record approved data-sanitisation evidence for
+data-bearing devices.
+
+\paragraph{FR-M11-027 — Functional Testing}
+The system shall provide configured post-repair functional tests.
+
+\paragraph{FR-M11-028 — Safety Testing}
+The system shall provide applicable safety-test checklists.
+
+\paragraph{FR-M11-029 — Test Result}
+The system shall record Pass, Conditional Pass, Fail, Not Applicable, or
+Not Tested for each configured test.
+
+\paragraph{FR-M11-030 — Quality Review}
+The system shall allow an authorised quality officer to review the
+completed repair.
+
+\paragraph{FR-M11-031 — Separation of Duties}
+The system shall prevent a technician from approving their own final
+quality review where separation of duties is configured.
+
+\paragraph{FR-M11-032 — Refurbishment Grade}
+The system shall allow an approved refurbished item to be assigned a
+configured grade.
+
+\paragraph{FR-M11-033 — Grade Definition}
+The system shall display the approved criteria associated with each
+refurbishment grade.
+
+\paragraph{FR-M11-034 — Cosmetic Condition}
+The system shall allow recording of cosmetic condition separately from
+functional condition.
+
+\paragraph{FR-M11-035 — Refurbished Item Specification}
+The system shall create a controlled specification record for an item
+approved for resale, donation, or institutional reuse.
+
+\paragraph{FR-M11-036 — Warranty Assignment}
+The system shall allow an authorised user to assign a configured
+warranty period and conditions.
+
+\paragraph{FR-M11-037 — Warranty Start}
+The system shall record the warranty start date when the item is
+delivered, sold, donated, or released.
+
+\paragraph{FR-M11-038 — Warranty Claim}
+The system shall allow an eligible recipient or authorised user to
+create a warranty claim linked to the refurbished item.
+
+\paragraph{FR-M11-039 — Warranty Claim Review}
+The system shall support review, approval, rejection, repair, replacement,
+or closure of a warranty claim.
+
+\paragraph{FR-M11-040 — Repair Completion}
+The system shall allow authorised completion of the repair after required
+tests and approvals pass.
+
+\paragraph{FR-M11-041 — Unrepairable Outcome}
+The system shall allow an authorised user to mark the item unrepairable
+and route it to the approved recycling or hazardous-treatment workflow.
+
+\paragraph{FR-M11-042 — Reuse Approval}
+The system shall allow an approved repaired or refurbished item to be
+released for reuse.
+
+\paragraph{FR-M11-043 — Donation Eligibility}
+The system shall allow an approved refurbished item to be marked eligible
+for donation.
+
+\paragraph{FR-M11-044 — Marketplace Eligibility}
+The system shall allow an approved refurbished item to be marked eligible
+for marketplace listing.
+
+\paragraph{FR-M11-045 — Return to Owner}
+The system shall support controlled return to the original owner where
+applicable.
+
+\paragraph{FR-M11-046 — Repair Certificate}
+The system shall generate an authorised repair or refurbishment
+certificate.
+
+\paragraph{FR-M11-047 — Repair History}
+The system shall display complete diagnosis, parts, cost, action, test,
+approval, grade, warranty, and outcome history.
+
+\paragraph{FR-M11-048 — Repair Dashboard}
+The system shall provide repair indicators including awaiting diagnosis,
+in progress, awaiting parts, overdue, completed, failed, warranty return,
+and average repair time.
+
+\paragraph{FR-M11-049 — Repair Search}
+The system shall support search and filtering by job, item, technician,
+facility, fault, status, priority, grade, warranty, and date.
+
+\paragraph{FR-M11-050 — Repair Report}
+The system shall generate authorised repair and refurbishment reports.
+
+\paragraph{FR-M11-051 — Repair Audit}
+The system shall audit assignment, diagnosis, estimate, approval, parts
+issue, repair action, test, grade, warranty, completion, and rejection.
+
+\subsection{Principal Workflow: Repair and Refurbish Device}
+
+\begin{enumerate}
+    \item An approved assessment routes the item to repair.
+    \item The repair manager creates the job and assigns a technician.
+    \item The technician performs diagnosis and records faults.
+    \item The technician records required parts and estimated cost.
+    \item The system requests approval where required.
+    \item The approved repair begins.
+    \item The technician records actions, parts, labour, and evidence.
+    \item Functional and safety tests are completed.
+    \item A quality officer reviews the result.
+    \item The item is graded and approved for reuse, sale, donation, or
+    return, or it is routed to recycling.
+    \item The system updates inventory, certificate, warranty, and audit
+    records.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Only assessed and approved items shall enter repair.
+    \item A technician shall not receive an incompatible or unauthorised
+    device category.
+    \item A job shall not complete before required tests pass.
+    \item Data-bearing items shall not be released without approved
+    sanitisation evidence.
+    \item A failed quality review shall return the job to an approved
+    corrective state.
+    \item Unrepairable items shall not remain in an active repair state.
+    \item Refurbishment grades shall use configured definitions.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item technician unavailable;
+    \item required parts unavailable;
+    \item estimate rejected;
+    \item safety test failed;
+    \item data sanitisation failed;
+    \item device damaged during repair;
+    \item cost exceeds approved threshold;
+    \item specialist service required;
+    \item warranty claim disputed.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M11-001}
+An eligible item can be assigned to an authorised technician.
+
+\paragraph{AC-M11-002}
+A repair requiring approval cannot begin before approval is recorded.
+
+\paragraph{AC-M11-003}
+A device cannot be released without required functional, safety, quality,
+and data-sanitisation controls.
+
+\paragraph{AC-M11-004}
+An unrepairable device is routed to an approved downstream workflow.
+
+\paragraph{AC-M11-005}
+Repair cost, parts, actions, tests, grade, and warranty remain traceable.
+
+\paragraph{AC-M11-006}
+Repair dashboard totals reconcile with active and completed repair jobs.
+
+% =========================================================
+% MODULE 12
+% =========================================================
+
+\section{Module 12: Recycling Process Management}
+\label{sec:module-12-recycling}
+
+\subsection{Purpose}
+
+This module shall manage recycling batches, receiving, verification,
+dismantling, component separation, processing stages, material balance,
+losses, residues, completion, certification, and recycling performance.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Recycler;
+    \item Recycling Supervisor;
+    \item Collection Centre Operator;
+    \item Inventory Officer;
+    \item Environmental Officer;
+    \item Safety Officer;
+    \item Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The recycling facility is approved and active.
+    \item Items have approved treatment decisions for recycling.
+    \item The facility is authorised for the applicable categories and
+    hazard classes.
+    \item The user has recycling-operation permission.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item The batch input, processing stages, outputs, losses, residues,
+    and recovered materials are recorded.
+    \item Item and batch statuses are updated.
+    \item Hazardous outputs are routed to approved controls.
+    \item A certificate may be issued after verification and approval.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M12-001 — Create Recycling Batch}
+The system shall allow an authorised user to create a recycling batch.
+
+\paragraph{FR-M12-002 — Recycling Batch Identifier}
+The system shall assign a unique identifier to each recycling batch.
+
+\paragraph{FR-M12-003 — Facility Assignment}
+The system shall link the batch to one approved recycling facility.
+
+\paragraph{FR-M12-004 — Batch Category}
+The system shall record the applicable e-waste or processing category.
+
+\paragraph{FR-M12-005 — Item Eligibility}
+The system shall include only items approved for recycling.
+
+\paragraph{FR-M12-006 — Item Addition}
+The system shall allow authorised users to add eligible items before
+batch processing begins.
+
+\paragraph{FR-M12-007 — Item Removal}
+The system shall allow authorised removal of an item before processing
+begins and require a reason.
+
+\paragraph{FR-M12-008 — Batch Input Count}
+The system shall calculate and record the input item count.
+
+\paragraph{FR-M12-009 — Batch Input Weight}
+The system shall calculate and record the total approved input weight.
+
+\paragraph{FR-M12-010 — Measured Input Weight}
+The system shall allow recording of measured batch receiving weight.
+
+\paragraph{FR-M12-011 — Input Discrepancy}
+The system shall require a discrepancy record where expected and
+measured batch weights differ beyond the configured tolerance.
+
+\paragraph{FR-M12-012 — Batch Receipt}
+The system shall record the receiving event, source, transporter, vehicle,
+date, time, and responsible operator.
+
+\paragraph{FR-M12-013 — Batch Inspection}
+The system shall provide a receiving and safety inspection checklist.
+
+\paragraph{FR-M12-014 — Batch Rejection}
+The system shall allow an authorised facility to reject an ineligible
+batch and record the reason.
+
+\paragraph{FR-M12-015 — Batch Status}
+The system shall maintain states including Draft, Awaiting Receipt,
+Received, Awaiting Inspection, Approved, In Dismantling, In Processing,
+Awaiting Reconciliation, Quality Review, Completed, Rejected, On Hold,
+and Closed.
+
+\paragraph{FR-M12-016 — State Transition Validation}
+The system shall enforce the approved recycling-batch transition model.
+
+\paragraph{FR-M12-017 — Processing Plan}
+The system shall allow an authorised supervisor to define the processing
+plan and applicable stages.
+
+\paragraph{FR-M12-018 — Dismantling Start}
+The system shall allow the recycling team to begin dismantling after
+approval.
+
+\paragraph{FR-M12-019 — Dismantling Record}
+The system shall record dismantling date, responsible personnel, method,
+equipment, notes, and evidence.
+
+\paragraph{FR-M12-020 — Component Separation}
+The system shall allow recording of separated components and material
+streams.
+
+\paragraph{FR-M12-021 — Reusable Component Recovery}
+The system shall allow reusable components to be diverted to approved
+inventory rather than material recycling.
+
+\paragraph{FR-M12-022 — Processing Stage Recording}
+The system shall record configured processing stages such as dismantling,
+sorting, shredding, separation, treatment, refining, packaging, and
+storage.
+
+\paragraph{FR-M12-023 — Stage Start and Completion}
+The system shall record the start and completion time for each applicable
+stage.
+
+\paragraph{FR-M12-024 — Stage Operator}
+The system shall record the responsible operator or team for each stage.
+
+\paragraph{FR-M12-025 — Stage Evidence}
+The system shall support photographs, measurements, checklists, machine
+records, and supporting documents.
+
+\paragraph{FR-M12-026 — Recovered Material Linkage}
+The system shall link recovered-material records to the recycling batch.
+
+\paragraph{FR-M12-027 — Processing Loss}
+The system shall allow recording of material loss, residue, moisture,
+contamination, or unaccounted variance.
+
+\paragraph{FR-M12-028 — Residue Classification}
+The system shall classify processing residues as recyclable,
+non-recyclable, hazardous, reusable, or pending assessment.
+
+\paragraph{FR-M12-029 — Hazardous Residue Routing}
+The system shall route hazardous residues to the Hazardous Waste
+Management Module.
+
+\paragraph{FR-M12-030 — Material Balance}
+The system shall calculate total input, recovered output, reusable
+components, residues, and recorded loss.
+
+\paragraph{FR-M12-031 — Balance Tolerance}
+The system shall compare the material balance with configured tolerance
+limits.
+
+\paragraph{FR-M12-032 — Balance Exception}
+The system shall create an exception where the batch balance exceeds the
+approved tolerance.
+
+\paragraph{FR-M12-033 — Exception Resolution}
+The system shall allow an authorised user to investigate and resolve a
+material-balance exception.
+
+\paragraph{FR-M12-034 — Process Completion}
+The system shall allow a batch to enter completion review after all
+required stages and output records are present.
+
+\paragraph{FR-M12-035 — Completion Review}
+The system shall allow an authorised reviewer to verify the batch
+records.
+
+\paragraph{FR-M12-036 — Separation of Duties}
+The system shall prevent the primary batch operator from approving final
+completion where separation of duties is configured.
+
+\paragraph{FR-M12-037 — Completion Approval}
+The system shall allow an authorised reviewer to approve a complete and
+balanced batch.
+
+\paragraph{FR-M12-038 — Completion Rejection}
+The system shall allow a reviewer to reject completion and record
+corrective requirements.
+
+\paragraph{FR-M12-039 — Item Closure}
+The system shall update included item records after approved batch
+completion.
+
+\paragraph{FR-M12-040 — Batch Certificate}
+The system shall generate a controlled recycling certificate after
+completion approval.
+
+\paragraph{FR-M12-041 — Certificate Content}
+The certificate shall contain approved batch, facility, period, input,
+output, treatment, verification, and certificate-reference information.
+
+\paragraph{FR-M12-042 — Certificate Verification}
+The system may provide a restricted certificate-verification function.
+
+\paragraph{FR-M12-043 — Batch Reopening}
+The system shall permit reopening of a completed batch only through an
+authorised correction process.
+
+\paragraph{FR-M12-044 — Recycling Search}
+The system shall support search by batch, facility, category, source,
+status, operator, period, certificate, and material type.
+
+\paragraph{FR-M12-045 — Recycling Dashboard}
+The system shall provide indicators including batches received, input
+weight, in-process batches, completed batches, recovery rate, balance
+exceptions, hazardous residues, and overdue batches.
+
+\paragraph{FR-M12-046 — Recycling Report}
+The system shall generate authorised recycling reports.
+
+\paragraph{FR-M12-047 — Batch History}
+The system shall display the complete batch receiving, processing,
+material, balance, exception, review, and certificate history.
+
+\paragraph{FR-M12-048 — Recycling Audit}
+The system shall audit batch creation, item addition, receipt, processing,
+balance, exception, review, completion, certificate, and reopening.
+
+\subsection{Principal Workflow: Process Recycling Batch}
+
+\begin{enumerate}
+    \item Eligible items are grouped into a recycling batch.
+    \item The batch is dispatched to an approved recycling facility.
+    \item The facility receives, scans, weighs, and inspects the batch.
+    \item The supervisor approves the processing plan.
+    \item Dismantling and material separation begin.
+    \item Operators record each processing stage.
+    \item Reusable components, recovered materials, residues, and losses
+    are recorded.
+    \item The system calculates the material balance.
+    \item Exceptions are investigated and resolved.
+    \item An authorised reviewer verifies completion.
+    \item The batch is approved and the recycling certificate is
+    generated.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Only items approved for recycling shall enter a recycling
+    batch.
+    \item Processing shall not begin before facility receipt and
+    inspection.
+    \item A completed batch shall satisfy material-balance requirements.
+    \item Hazardous residues shall not remain in an ordinary material
+    stream.
+    \item Certificates shall not be issued for unapproved batches.
+    \item Batch reopening shall preserve previous certificate and audit
+    history.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item unsupported item category;
+    \item facility not approved;
+    \item input-weight discrepancy;
+    \item material-balance variance;
+    \item hazardous contamination;
+    \item missing processing evidence;
+    \item equipment failure;
+    \item batch damage;
+    \item certificate correction required.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M12-001}
+An authorised recycler can create and receive an eligible recycling
+batch.
+
+\paragraph{AC-M12-002}
+The system records processing stages, outputs, residues, and losses.
+
+\paragraph{AC-M12-003}
+A batch with an unresolved balance exception cannot be approved as
+complete.
+
+\paragraph{AC-M12-004}
+Hazardous residues are routed to the hazardous-waste workflow.
+
+\paragraph{AC-M12-005}
+A recycling certificate is generated only after authorised completion
+approval.
+
+\paragraph{AC-M12-006}
+Dashboard and report totals reconcile with approved batch records.
+
+% =========================================================
+% MODULE 13
+% =========================================================
+
+\section{Module 13: Resource Recovery Management}
+\label{sec:module-13-resource-recovery}
+
+\subsection{Purpose}
+
+This module shall manage recovered materials and reusable components,
+including classification, quantity, quality grade, storage, valuation,
+ownership, transfer, reservation, sale readiness, disposition, and
+recovery-efficiency reporting.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Recycler;
+    \item Resource Recovery Officer;
+    \item Inventory Officer;
+    \item Warehouse Officer;
+    \item Finance Officer;
+    \item Marketplace Manager;
+    \item Environmental Officer;
+    \item Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The source recycling, dismantling, repair, or recovery process
+    exists.
+    \item The actor is authorised to record or manage recovered
+    resources.
+    \item Material categories, units, and grade definitions are
+    configured.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M13-001 — Record Recovered Material}
+The system shall allow an authorised user to record a recovered material
+or reusable component.
+
+\paragraph{FR-M13-002 — Recovery Record Identifier}
+The system shall assign a unique identifier to each recovery record.
+
+\paragraph{FR-M13-003 — Source Batch}
+The system shall link the recovered material to the source recycling,
+repair, dismantling, or processing batch.
+
+\paragraph{FR-M13-004 — Material Category}
+The system shall record the configured material or component category.
+
+\paragraph{FR-M13-005 — Material Description}
+The system shall allow a detailed description of the recovered material
+or component.
+
+\paragraph{FR-M13-006 — Quantity}
+The system shall record the recovered quantity and approved unit.
+
+\paragraph{FR-M13-007 — Weight}
+The system shall record measured weight where applicable.
+
+\paragraph{FR-M13-008 — Measurement Type}
+The system shall identify whether the value is measured, estimated, or
+derived.
+
+\paragraph{FR-M13-009 — Measurement Evidence}
+The system shall support scale records, photographs, documents, or other
+approved evidence.
+
+\paragraph{FR-M13-010 — Material Grade}
+The system shall allow assignment of a configured quality or purity
+grade.
+
+\paragraph{FR-M13-011 — Grade Criteria}
+The system shall display approved criteria associated with the selected
+grade.
+
+\paragraph{FR-M13-012 — Contamination Level}
+The system shall allow recording of contamination, moisture, mixed
+material, or quality concerns.
+
+\paragraph{FR-M13-013 — Hazard Status}
+The system shall identify whether the recovered material requires
+hazardous handling.
+
+\paragraph{FR-M13-014 — Packaging Information}
+The system shall allow recording of packaging type, container count, and
+label information.
+
+\paragraph{FR-M13-015 — Storage Location}
+The system shall assign the recovery record to an approved storage
+location.
+
+\paragraph{FR-M13-016 — Storage Eligibility}
+The system shall verify that the storage location is permitted for the
+material type and hazard class.
+
+\paragraph{FR-M13-017 — Ownership}
+The system shall record the owning organisation or authorised custodian.
+
+\paragraph{FR-M13-018 — Estimated Unit Value}
+The system shall allow recording of an estimated unit value.
+
+\paragraph{FR-M13-019 — Estimated Total Value}
+The system shall calculate the estimated total value using approved
+quantity and unit-value data.
+
+\paragraph{FR-M13-020 — Valuation Source}
+The system shall record the source and date of the valuation.
+
+\paragraph{FR-M13-021 — Value Approval}
+The system shall require approval where valuation exceeds a configured
+threshold.
+
+\paragraph{FR-M13-022 — Recovery Status}
+The system shall maintain states including Recorded, Awaiting Grade,
+Stored, Reserved, Listed, Assigned to Buyer, In Transfer, Sold,
+Consumed, Reprocessed, Hazardous Treatment, or Closed.
+
+\paragraph{FR-M13-023 — Reservation}
+The system shall allow authorised reservation for sale, internal use,
+transfer, donation, or reprocessing.
+
+\paragraph{FR-M13-024 — Reservation Conflict}
+The system shall prevent incompatible simultaneous reservations.
+
+\paragraph{FR-M13-025 — Marketplace Eligibility}
+The system shall allow an approved recovery record to be marked eligible
+for marketplace listing.
+
+\paragraph{FR-M13-026 — Internal Use}
+The system shall support transfer of reusable components to approved
+internal repair inventory.
+
+\paragraph{FR-M13-027 — Buyer Assignment}
+The system shall allow authorised assignment to an approved buyer or
+recipient.
+
+\paragraph{FR-M13-028 — Transfer Order}
+The system shall create or link a transfer order before physical
+movement.
+
+\paragraph{FR-M13-029 — Dispatch Quantity}
+The system shall record the quantity dispatched.
+
+\paragraph{FR-M13-030 — Receipt Confirmation}
+The system shall record the quantity received by the destination party.
+
+\paragraph{FR-M13-031 — Transfer Discrepancy}
+The system shall require investigation where dispatched and received
+quantities differ beyond tolerance.
+
+\paragraph{FR-M13-032 — Partial Disposition}
+The system shall support partial sale, transfer, consumption, or
+reprocessing.
+
+\paragraph{FR-M13-033 — Remaining Balance}
+The system shall calculate the remaining available quantity after
+approved partial disposition.
+
+\paragraph{FR-M13-034 — Recovery Efficiency}
+The system shall calculate material recovery efficiency using approved
+source-batch input and recovered-output data.
+
+\paragraph{FR-M13-035 — Value Recovery}
+The system shall calculate estimated or realised value recovery where
+appropriate.
+
+\paragraph{FR-M13-036 — Material Ledger}
+The system shall maintain a chronological ledger of additions,
+adjustments, reservations, transfers, releases, and closures.
+
+\paragraph{FR-M13-037 — Inventory Adjustment}
+The system shall allow authorised adjustment only with previous value,
+new value, reason, evidence, and approval where required.
+
+\paragraph{FR-M13-038 — Stock Reconciliation}
+The system shall support physical reconciliation of recovered-material
+inventory.
+
+\paragraph{FR-M13-039 — Certificate Linkage}
+The system shall link applicable recycling, recovery, transfer, sale, or
+disposal certificates.
+
+\paragraph{FR-M13-040 — Recovery Search}
+The system shall support search by material, component, batch, grade,
+status, owner, location, buyer, period, and value.
+
+\paragraph{FR-M13-041 — Recovery Dashboard}
+The system shall provide indicators including recovered quantity, stored
+quantity, reserved quantity, sold quantity, material value, recovery
+rate, ageing stock, and discrepancies.
+
+\paragraph{FR-M13-042 — Recovery Report}
+The system shall generate authorised material and resource-recovery
+reports.
+
+\paragraph{FR-M13-043 — Recovery Audit}
+The system shall audit material creation, grading, valuation, adjustment,
+reservation, transfer, sale, consumption, and closure.
+
+\subsection{Principal Workflow: Record and Store Recovered Material}
+
+\begin{enumerate}
+    \item The recycler completes a processing stage.
+    \item The authorised officer creates a recovery record.
+    \item The source batch and material category are selected.
+    \item Quantity, weight, grade, and condition are recorded.
+    \item Supporting evidence is attached.
+    \item The system validates material balance and storage eligibility.
+    \item The material is assigned to an approved storage location.
+    \item The system updates batch output and recovered-material
+    inventory.
+    \item The system calculates recovery efficiency and available value.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Recovered material shall remain linked to a valid source.
+    \item Quantity and weight values shall be positive.
+    \item Disposition shall not exceed available quantity.
+    \item Hazardous materials shall use approved storage and transport.
+    \item Partial dispositions shall update remaining balance.
+    \item Adjustments shall not erase previous ledger entries.
+    \item Recovery calculations shall use approved units and formulas.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item unsupported material category;
+    \item measurement discrepancy;
+    \item material-balance exception;
+    \item grade dispute;
+    \item storage capacity unavailable;
+    \item hazardous contamination;
+    \item transfer discrepancy;
+    \item valuation approval required.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M13-001}
+An authorised user can record recovered material linked to a source
+batch.
+
+\paragraph{AC-M13-002}
+The system prevents disposition beyond the available quantity.
+
+\paragraph{AC-M13-003}
+Partial transfer or sale updates the remaining material balance.
+
+\paragraph{AC-M13-004}
+Recovery efficiency is reproducible from approved source and output
+records.
+
+\paragraph{AC-M13-005}
+Material history includes grading, storage, reservation, transfer, and
+disposition events.
+
+\paragraph{AC-M13-006}
+Dashboard totals reconcile with the recovery ledger.
+
+% =========================================================
+% MODULE 14
+% =========================================================
+
+\section{Module 14: Hazardous Waste Management}
+\label{sec:module-14-hazardous-waste}
+
+\subsection{Purpose}
+
+This module shall control hazardous electronic-waste identification,
+classification, segregation, storage, handling, protective equipment,
+transport, treatment, disposal, incident response, documentation, and
+certification.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Environmental Officer;
+    \item Hazardous Waste Officer;
+    \item Safety Officer;
+    \item Collection Centre Operator;
+    \item Collector;
+    \item Driver;
+    \item Recycler;
+    \item Approved Disposal Facility Representative;
+    \item Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The item, component, residue, or batch is identified as
+    hazardous or potentially hazardous.
+    \item The responsible user is authorised for the applicable hazard
+    class.
+    \item Required safety procedures and approved facilities are
+    configured.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item Hazardous material remains segregated and traceable.
+    \item Handling, transport, treatment, and disposal evidence is
+    recorded.
+    \item Safety checklists and incidents are retained.
+    \item A disposal or treatment certificate may be generated after
+    approval.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M14-001 — Create Hazardous Record}
+The system shall allow an authorised user to create a hazardous-waste
+record linked to an item, component, residue, or batch.
+
+\paragraph{FR-M14-002 — Hazardous Record Identifier}
+The system shall assign a unique identifier to each hazardous-waste
+record.
+
+\paragraph{FR-M14-003 — Hazard Classification}
+The system shall allow classification using configured hazard types and
+categories.
+
+\paragraph{FR-M14-004 — Hazard Source}
+The system shall record the source item, batch, process, facility, and
+responsible organisation.
+
+\paragraph{FR-M14-005 — Hazard Description}
+The system shall allow detailed description of the hazardous condition.
+
+\paragraph{FR-M14-006 — Hazard Quantity}
+The system shall record quantity, weight, volume, or container count as
+applicable.
+
+\paragraph{FR-M14-007 — Hazard Severity}
+The system shall allow assignment of a configured severity or risk
+level.
+
+\paragraph{FR-M14-008 — Immediate Isolation}
+The system shall support immediate segregation or isolation instructions.
+
+\paragraph{FR-M14-009 — Hazard Label}
+The system shall generate or display an approved hazardous-material
+label.
+
+\paragraph{FR-M14-010 — Safety Instructions}
+The system shall display applicable handling, storage, transport, and
+emergency instructions.
+
+\paragraph{FR-M14-011 — Required PPE}
+The system shall display the configured personal protective equipment
+requirements.
+
+\paragraph{FR-M14-012 — PPE Checklist}
+The system shall require completion of the applicable PPE checklist
+before designated hazardous operations.
+
+\paragraph{FR-M14-013 — Safety Checklist}
+The system shall require completion of configured safety checks.
+
+\paragraph{FR-M14-014 — Hazardous Storage Assignment}
+The system shall assign hazardous material only to an approved hazardous
+storage zone.
+
+\paragraph{FR-M14-015 — Storage Compatibility}
+The system shall validate material compatibility with the selected
+storage zone and nearby stored materials.
+
+\paragraph{FR-M14-016 — Storage Capacity}
+The system shall validate available hazardous-storage capacity.
+
+\paragraph{FR-M14-017 — Storage Inspection}
+The system shall support scheduled inspection of hazardous storage.
+
+\paragraph{FR-M14-018 — Condition Monitoring}
+The system shall allow recording of leakage, swelling, corrosion,
+temperature, damage, fire risk, or other condition concerns.
+
+\paragraph{FR-M14-019 — Critical Alert}
+The system shall generate an immediate alert for a configured critical
+hazard condition.
+
+\paragraph{FR-M14-020 — Restricted Access}
+The system shall restrict hazardous records and operations to authorised
+users.
+
+\paragraph{FR-M14-021 — Treatment Decision}
+The system shall record the approved treatment or disposal method.
+
+\paragraph{FR-M14-022 — Treatment Facility}
+The system shall link the hazardous record to an approved treatment or
+disposal facility.
+
+\paragraph{FR-M14-023 — Transport Eligibility}
+The system shall verify that the driver, vehicle, transporter, and
+destination are approved for the hazard class.
+
+\paragraph{FR-M14-024 — Hazardous Transfer Order}
+The system shall create a controlled hazardous-waste transfer order.
+
+\paragraph{FR-M14-025 — Manifest Information}
+The system shall record required manifest or transport-document
+information.
+
+\paragraph{FR-M14-026 — Dispatch Verification}
+The system shall require verification of packaging, labels, PPE,
+documents, vehicle, driver, quantity, and destination before dispatch.
+
+\paragraph{FR-M14-027 — Dispatch Confirmation}
+The system shall record authorised hazardous dispatch.
+
+\paragraph{FR-M14-028 — Receiving Confirmation}
+The system shall require the approved destination facility to confirm
+receipt.
+
+\paragraph{FR-M14-029 — Transport Discrepancy}
+The system shall record missing quantity, damage, leakage, delay, route
+deviation, or documentation discrepancy.
+
+\paragraph{FR-M14-030 — Treatment Record}
+The system shall record treatment date, method, facility, operator,
+quantity, evidence, and outcome.
+
+\paragraph{FR-M14-031 — Final Disposal Record}
+The system shall record final disposal method, location, approval, and
+supporting evidence.
+
+\paragraph{FR-M14-032 — Residual Material}
+The system shall allow treatment residues to be recorded and routed to
+an approved follow-up process.
+
+\paragraph{FR-M14-033 — Treatment Completion}
+The system shall allow authorised completion after required evidence is
+present.
+
+\paragraph{FR-M14-034 — Completion Approval}
+The system shall require authorised review before final hazardous
+closure.
+
+\paragraph{FR-M14-035 — Hazardous Certificate}
+The system shall generate a controlled treatment or disposal certificate.
+
+\paragraph{FR-M14-036 — Incident Creation}
+The system shall allow creation of an incident record directly from a
+hazardous-waste record.
+
+\paragraph{FR-M14-037 — Emergency Notification}
+The system shall support authorised emergency notifications to
+configured responsible parties.
+
+\paragraph{FR-M14-038 — Corrective Action}
+The system shall link required corrective actions to hazardous
+exceptions, inspections, or incidents.
+
+\paragraph{FR-M14-039 — Hazard Status}
+The system shall maintain states including Identified, Isolated, Stored,
+Awaiting Transfer, In Transit, Received, In Treatment, Awaiting Review,
+Completed, Incident, Rejected, or Closed.
+
+\paragraph{FR-M14-040 — State Transition Validation}
+The system shall enforce the approved hazardous-waste transition model.
+
+\paragraph{FR-M14-041 — Hazardous Inventory}
+The system shall provide current hazardous inventory by type, facility,
+zone, age, quantity, risk level, and treatment status.
+
+\paragraph{FR-M14-042 — Ageing Alert}
+The system shall identify hazardous material exceeding configured
+storage-duration thresholds.
+
+\paragraph{FR-M14-043 — Hazardous Dashboard}
+The system shall provide indicators including hazardous quantity,
+critical items, storage utilisation, awaiting transfer, overdue
+treatment, incidents, and completed disposal.
+
+\paragraph{FR-M14-044 — Hazardous Report}
+The system shall generate authorised hazardous-waste reports.
+
+\paragraph{FR-M14-045 — Hazardous Audit}
+The system shall audit identification, classification, storage,
+inspection, transfer, treatment, disposal, certificate, incident, and
+closure.
+
+\subsection{Principal Workflow: Transfer Hazardous Waste}
+
+\begin{enumerate}
+    \item The hazardous officer opens an approved hazardous record.
+    \item The system verifies treatment decision and destination
+    facility.
+    \item The officer selects an approved transporter, driver, and
+    vehicle.
+    \item The system validates licences, permissions, and capacity.
+    \item Packaging, label, PPE, and documentation checks are completed.
+    \item The transfer order and manifest are generated.
+    \item The authorised officer confirms dispatch.
+    \item The destination facility confirms receipt.
+    \item Any discrepancy or incident is recorded.
+    \item Treatment and final disposal are completed and reviewed.
+    \item The system generates the approved certificate and closes the
+    record.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Hazardous items shall not use ordinary storage zones.
+    \item Required safety checks shall not be bypassed.
+    \item Only approved personnel, vehicles, and facilities shall
+    perform hazardous operations.
+    \item Treatment completion shall require supporting evidence.
+    \item Final closure shall require authorised review.
+    \item Critical incidents shall trigger emergency escalation.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item unsafe packaging;
+    \item missing PPE;
+    \item incompatible storage;
+    \item expired transporter licence;
+    \item unauthorised vehicle;
+    \item leakage or fire risk;
+    \item quantity discrepancy;
+    \item treatment facility rejection;
+    \item missing disposal evidence;
+    \item emergency incident.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M14-001}
+A hazardous item is segregated into an approved hazardous workflow.
+
+\paragraph{AC-M14-002}
+The system prevents assignment to an unauthorised storage zone,
+transporter, vehicle, or facility.
+
+\paragraph{AC-M14-003}
+Required PPE and safety checks are completed before designated
+operations.
+
+\paragraph{AC-M14-004}
+Hazardous transport retains dispatch, receipt, discrepancy, and custody
+evidence.
+
+\paragraph{AC-M14-005}
+A treatment or disposal certificate is generated only after authorised
+review.
+
+\paragraph{AC-M14-006}
+Critical hazardous conditions create visible alerts and audit records.
+
+% =========================================================
+% MODULE 15
+% =========================================================
+
+\section{Module 15: Reverse Logistics Management}
+\label{sec:module-15-reverse-logistics}
+
+\subsection{Purpose}
+
+This module shall manage the authorised movement of electronic waste,
+refurbished equipment, recovered materials, hazardous materials, and
+related batches between users, collection centres, repair facilities,
+recycling plants, warehouses, buyers, donation recipients, and disposal
+facilities.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Logistics Coordinator;
+    \item Dispatcher;
+    \item Driver;
+    \item Collector;
+    \item Collection Centre Operator;
+    \item Repair Facility Representative;
+    \item Recycler;
+    \item Warehouse Officer;
+    \item Buyer or Recipient;
+    \item Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The source and destination are approved for the applicable
+    material or item category.
+    \item The items or batches are eligible for transfer.
+    \item An approved transport resource is available.
+    \item Required custody, safety, and documentation controls have been
+    defined.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item The movement is recorded from source dispatch to destination
+    receipt.
+    \item Custodian and current location are updated.
+    \item Transport documents and evidence are retained.
+    \item Discrepancies and failed deliveries are recorded.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M15-001 — Create Logistics Order}
+The system shall allow an authorised user to create a reverse-logistics
+order.
+
+\paragraph{FR-M15-002 — Logistics Order Identifier}
+The system shall assign a unique identifier to each logistics order.
+
+\paragraph{FR-M15-003 — Movement Type}
+The system shall record the configured movement type, including Pickup
+to Collection Centre, Centre to Repair Facility, Centre to Recycler,
+Facility to Facility, Recycler to Warehouse, Warehouse to Buyer,
+Donation Delivery, Return to Owner, Hazardous Transfer, or Final
+Disposal.
+
+\paragraph{FR-M15-004 — Source Location}
+The system shall record the approved source location.
+
+\paragraph{FR-M15-005 — Destination Location}
+The system shall record the approved destination.
+
+\paragraph{FR-M15-006 — Source Eligibility}
+The system shall verify that the source is authorised to release the
+items or materials.
+
+\paragraph{FR-M15-007 — Destination Eligibility}
+The system shall verify that the destination is authorised to receive the
+items, category, quantity, and hazard class.
+
+\paragraph{FR-M15-008 — Item and Batch Selection}
+The system shall allow authorised selection of eligible items, batches,
+materials, containers, or refurbished devices.
+
+\paragraph{FR-M15-009 — Incompatible Selection Prevention}
+The system shall prevent incompatible items or material classes from
+being combined in the same logistics order unless approved controls
+exist.
+
+\paragraph{FR-M15-010 — Expected Quantity}
+The system shall calculate the expected item count, weight, volume, or
+container count.
+
+\paragraph{FR-M15-011 — Transport Requirement}
+The system shall determine required transport conditions using category,
+hazard, quantity, capacity, and destination rules.
+
+\paragraph{FR-M15-012 — Transporter Assignment}
+The system shall allow assignment of an approved transport organisation.
+
+\paragraph{FR-M15-013 — Driver Assignment}
+The system shall allow assignment of an eligible driver.
+
+\paragraph{FR-M15-014 — Vehicle Assignment}
+The system shall allow assignment of an eligible vehicle.
+
+\paragraph{FR-M15-015 — Capacity Validation}
+The system shall validate vehicle capacity against the expected load.
+
+\paragraph{FR-M15-016 — Compliance Validation}
+The system shall verify required driver, vehicle, transporter, and
+destination approvals.
+
+\paragraph{FR-M15-017 — Schedule Transport}
+The system shall allow recording of planned dispatch and expected
+delivery date and time.
+
+\paragraph{FR-M15-018 — Route Linkage}
+The system shall link the logistics order to an approved route or trip.
+
+\paragraph{FR-M15-019 — Transport Document}
+The system shall generate or store the required transport document.
+
+\paragraph{FR-M15-020 — Packing List}
+The system shall generate a controlled packing list.
+
+\paragraph{FR-M15-021 — Chain-of-Custody Document}
+The system shall generate or link a chain-of-custody record.
+
+\paragraph{FR-M15-022 — Supporting Documents}
+The system shall support licences, manifests, invoices, certificates,
+safety instructions, or other required documents.
+
+\paragraph{FR-M15-023 — Dispatch Checklist}
+The system shall provide a configured dispatch checklist.
+
+\paragraph{FR-M15-024 — Dispatch Verification}
+The system shall verify item or batch identity, quantity, condition,
+packaging, destination, driver, vehicle, and documentation.
+
+\paragraph{FR-M15-025 — Dispatch Approval}
+The system shall require authorised approval before designated
+high-risk transfers.
+
+\paragraph{FR-M15-026 — Confirm Dispatch}
+The system shall allow an authorised source representative to confirm
+dispatch.
+
+\paragraph{FR-M15-027 — Dispatch Timestamp}
+The system shall record a trusted dispatch timestamp.
+
+\paragraph{FR-M15-028 — Dispatch Evidence}
+The system shall support photographs, signatures, scans, and document
+evidence.
+
+\paragraph{FR-M15-029 — In-Transit Status}
+The system shall update the order to In Transit after approved dispatch.
+
+\paragraph{FR-M15-030 — Transport Tracking}
+The system shall support route and location tracking where configured.
+
+\paragraph{FR-M15-031 — Trip Event}
+The system shall record pickup, departure, stop, delay, deviation,
+incident, arrival, and delivery events.
+
+\paragraph{FR-M15-032 — Delay Recording}
+The system shall allow an authorised user to record a transport delay and
+reason.
+
+\paragraph{FR-M15-033 — Delivery Attempt}
+The system shall record each delivery attempt.
+
+\paragraph{FR-M15-034 — Receiving Verification}
+The destination shall verify the order, items, quantity, condition,
+documents, and seals where applicable.
+
+\paragraph{FR-M15-035 — Complete Receipt}
+The system shall allow authorised complete receipt.
+
+\paragraph{FR-M15-036 — Partial Receipt}
+The system shall allow authorised partial receipt.
+
+\paragraph{FR-M15-037 — Delivery Rejection}
+The system shall allow the destination to reject the delivery and record
+the reason.
+
+\paragraph{FR-M15-038 — Quantity Discrepancy}
+The system shall record a discrepancy where received quantity differs
+from dispatch quantity.
+
+\paragraph{FR-M15-039 — Condition Discrepancy}
+The system shall record damage, contamination, leakage, or packaging
+failure identified at receipt.
+
+\paragraph{FR-M15-040 — Proof of Delivery}
+The system shall require configured proof of delivery for successful
+receipt.
+
+\paragraph{FR-M15-041 — Custody Update}
+The system shall update custodian and current location after approved
+receipt.
+
+\paragraph{FR-M15-042 — Failed Delivery}
+The system shall allow recording of a failed delivery.
+
+\paragraph{FR-M15-043 — Return Movement}
+The system shall support an approved return or redirection order after a
+failed or rejected delivery.
+
+\paragraph{FR-M15-044 — Transport Incident Linkage}
+The system shall allow the logistics order to be linked to a safety or
+security incident.
+
+\paragraph{FR-M15-045 — Logistics Status}
+The system shall maintain states including Draft, Awaiting Approval,
+Scheduled, Ready for Dispatch, Dispatched, In Transit, Delayed, Arrived,
+Partially Received, Received, Rejected, Failed, Returned, Cancelled, and
+Closed.
+
+\paragraph{FR-M15-046 — State Transition Validation}
+The system shall enforce the approved logistics-order transition model.
+
+\paragraph{FR-M15-047 — Order Cancellation}
+The system shall allow authorised cancellation before dispatch.
+
+\paragraph{FR-M15-048 — Post-Dispatch Cancellation Restriction}
+The system shall prevent ordinary cancellation after dispatch and
+require a controlled return or exception process.
+
+\paragraph{FR-M15-049 — Logistics Search}
+The system shall support search by order, movement type, source,
+destination, driver, vehicle, transporter, batch, status, and date.
+
+\paragraph{FR-M15-050 — Logistics Dashboard}
+The system shall provide indicators including scheduled, awaiting
+dispatch, in transit, delayed, received, rejected, failed, and
+discrepant orders.
+
+\paragraph{FR-M15-051 — Transport Performance}
+The system shall calculate delivery time, on-time rate, discrepancy rate,
+failed-delivery rate, distance, and vehicle-utilisation indicators.
+
+\paragraph{FR-M15-052 — Logistics Report}
+The system shall generate authorised reverse-logistics reports.
+
+\paragraph{FR-M15-053 — Logistics History}
+The system shall display complete planning, assignment, dispatch,
+tracking, receiving, discrepancy, custody, and closure history.
+
+\paragraph{FR-M15-054 — Logistics Audit}
+The system shall audit order creation, assignment, approval, dispatch,
+delay, receipt, rejection, discrepancy, redirection, and closure.
+
+\subsection{Principal Workflow: Facility-to-Facility Transfer}
+
+\begin{enumerate}
+    \item The source facility creates a logistics order.
+    \item Eligible items or batches are selected.
+    \item The destination facility is selected.
+    \item The system validates category, capacity, and facility
+    authorisation.
+    \item The coordinator assigns the transporter, driver, and vehicle.
+    \item The system validates capacity and compliance.
+    \item Required documents and packing lists are generated.
+    \item The source completes dispatch verification.
+    \item The order is dispatched and custody is recorded.
+    \item The vehicle follows the approved route.
+    \item The destination verifies and receives the shipment.
+    \item The system updates quantity, condition, custodian, location,
+    inventory, and audit records.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item The source shall control the items before dispatch.
+    \item The destination shall be approved for the category and hazard.
+    \item Dispatched quantity shall not exceed available quantity.
+    \item An item shall not be included in more than one active movement.
+    \item High-risk movements shall require approval.
+    \item Receipt shall not complete without destination confirmation.
+    \item Post-dispatch changes shall preserve custody history.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item transporter unavailable;
+    \item vehicle capacity insufficient;
+    \item expired licence or permit;
+    \item source or destination suspended;
+    \item item unavailable;
+    \item transport delay;
+    \item route deviation;
+    \item vehicle breakdown;
+    \item delivery rejection;
+    \item quantity or condition discrepancy;
+    \item safety or security incident.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M15-001}
+An authorised user can create a logistics order using eligible items,
+source, destination, driver, and vehicle.
+
+\paragraph{AC-M15-002}
+The system prevents dispatch to an unauthorised destination.
+
+\paragraph{AC-M15-003}
+Custody does not transfer until dispatch is confirmed and is updated
+again only after authorised receipt.
+
+\paragraph{AC-M15-004}
+Partial receipt and discrepancies are recorded without losing the
+original dispatch record.
+
+\paragraph{AC-M15-005}
+A rejected delivery can be linked to a controlled return or redirection.
+
+\paragraph{AC-M15-006}
+Logistics dashboard and reports reconcile with active and completed
 movement records.
