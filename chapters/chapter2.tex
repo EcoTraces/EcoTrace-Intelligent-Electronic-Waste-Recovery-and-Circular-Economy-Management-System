@@ -1,0 +1,1384 @@
+ \chapter{Overall Description}
+\label{chap:overall-description}
+
+\section{Introduction}
+\label{sec:chapter-two-introduction}
+
+This chapter provides a comprehensive description of
+\textbf{EcoTrace: Intelligent Electronic Waste Recovery and Circular
+Economy Management System}. It establishes the operational, technical,
+organisational, and user context within which the system will function.
+
+The chapter describes the product perspective, product vision,
+architecture overview, major functions, stakeholders, user classes,
+operating environment, constraints, assumptions, dependencies, business
+rules, workflows, permissions, and success criteria.
+
+The detailed functional requirements for the thirty production modules
+are specified in Chapter~\ref{chap:functional-requirements}. The purpose
+of this chapter is therefore not to define every system behaviour, but
+to explain the overall environment and conditions that influence those
+requirements.
+
+\section{Product Perspective}
+\label{sec:product-perspective}
+
+EcoTrace is a new, integrated electronic-waste management information
+system designed to replace fragmented, manual, and disconnected
+processes with a centralised digital platform.
+
+The system is intended to support the entire lifecycle of electronic
+waste, beginning when a household, business, school, government
+institution, or other user identifies an electronic item for collection.
+The lifecycle continues through pickup scheduling, collector assignment,
+transportation, receiving, assessment, storage, repair,
+refurbishment, recycling, resource recovery, reporting, and final
+disposition.
+
+EcoTrace is not limited to the management of waste collection. It also
+supports:
+
+\begin{itemize}
+    \item electronic-waste identification and inventory;
+    \item item-level and batch-level traceability;
+    \item reverse logistics;
+    \item fleet and transport operations;
+    \item collection-centre management;
+    \item repair and refurbishment;
+    \item recycling-process management;
+    \item recovered-material management;
+    \item hazardous-waste control;
+    \item environmental-impact reporting;
+    \item marketplace and donation activities;
+    \item payments, billing, and rewards;
+    \item regulatory compliance;
+    \item incident and safety management;
+    \item document control;
+    \item audit logging;
+    \item analytics and business intelligence.
+\end{itemize}
+
+The platform will use a modular architecture. Each module will provide a
+specific group of related functions while exchanging information through
+controlled data models and workflows.
+
+The system will support several application interfaces, including:
+
+\begin{itemize}
+    \item an Android mobile application;
+    \item a responsive web application;
+    \item a Windows desktop application where supported;
+    \item a Super Administrator dashboard;
+    \item an operational administrator dashboard;
+    \item household and individual user interfaces;
+    \item business and institutional user interfaces;
+    \item collector and driver applications;
+    \item collection-centre interfaces;
+    \item technician and recycler interfaces;
+    \item environmental and regulatory dashboards.
+\end{itemize}
+
+Flutter will be used as the principal cross-platform framework. Firebase
+services will provide managed identity, database, file-storage,
+notification, and related backend capabilities. The system may also
+integrate with mapping, geolocation, email, SMS, payment, and analytics
+services.
+
+All external services shall be treated as dependencies rather than as
+trusted sources of business truth. Critical decisions, including
+authorisation, financial confirmation, custody transfer, certificate
+generation, and environmental calculations, shall be validated at
+trusted system boundaries.
+
+\section{Product Vision}
+\label{sec:product-vision}
+
+\subsection{Vision Statement}
+\label{subsec:vision-statement}
+
+To provide a trusted digital ecosystem that enables transparent,
+efficient, secure, and environmentally responsible management of
+electronic waste while supporting reuse, repair, refurbishment,
+recycling, and resource recovery.
+
+\subsection{Mission Statement}
+\label{subsec:mission-statement}
+
+To connect electronic-waste generators, collectors, transporters,
+collection centres, technicians, recyclers, material buyers,
+environmental authorities, and administrators through an integrated
+platform that improves lifecycle traceability, operational efficiency,
+regulatory accountability, and circular-economy participation.
+
+\subsection{Product Goals}
+\label{subsec:product-goals}
+
+EcoTrace shall pursue the following product goals:
+
+\begin{enumerate}
+    \item provide convenient access to formal electronic-waste
+    collection services;
+
+    \item maintain reliable and traceable records for every registered
+    electronic-waste item or batch;
+
+    \item improve the scheduling and coordination of collection and
+    transport operations;
+
+    \item reduce the risk of item loss, undocumented transfers, and
+    illegal disposal;
+
+    \item increase the proportion of devices considered for repair,
+    refurbishment, reuse, or donation before recycling;
+
+    \item improve the accuracy of recycling and recovered-material
+    records;
+
+    \item strengthen hazardous-waste control and safety accountability;
+
+    \item provide reliable operational, environmental, financial, and
+    regulatory reports;
+
+    \item support evidence-based planning and decision-making;
+
+    \item provide a scalable foundation for future digital
+    environmental services.
+\end{enumerate}
+
+\subsection{Core Values}
+\label{subsec:core-values}
+
+The design and operation of EcoTrace shall be guided by the following
+values:
+
+\begin{description}
+    \item[Sustainability:] The platform shall encourage reuse,
+    refurbishment, recycling, responsible treatment, and resource
+    conservation.
+
+    \item[Transparency:] Authorised stakeholders shall be able to trace
+    relevant operations, decisions, transfers, and outcomes.
+
+    \item[Accountability:] Important actions shall be associated with
+    authenticated users and recorded in audit logs.
+
+    \item[Security:] Personal, organisational, financial, operational,
+    safety, and regulatory information shall be protected.
+
+    \item[Accessibility:] Essential functions shall be usable by people
+    with different abilities and on supported devices.
+
+    \item[Data Integrity:] Reports and decisions shall be based on
+    validated and traceable records.
+
+    \item[Collaboration:] The system shall support structured
+    communication between stakeholders.
+
+    \item[Modularity:] The system shall support gradual development,
+    deployment, maintenance, and expansion.
+\end{description}
+
+\section{Product Architecture Overview}
+\label{sec:architecture-overview}
+
+EcoTrace shall use a layered, modular, cloud-connected architecture.
+
+\subsection{Presentation Layer}
+\label{subsec:presentation-layer}
+
+The presentation layer shall include the mobile, web, and Windows user
+interfaces. It shall be responsible for:
+
+\begin{itemize}
+    \item displaying role-specific dashboards;
+    \item collecting and validating user input;
+    \item presenting system status and feedback;
+    \item providing accessible navigation;
+    \item displaying maps, routes, tables, charts, forms, and reports;
+    \item supporting QR-code scanning and image capture;
+    \item displaying connectivity and synchronisation status.
+\end{itemize}
+
+The presentation layer shall not be considered a trusted enforcement
+boundary for authorisation or sensitive business rules.
+
+\subsection{Application Layer}
+\label{subsec:application-layer}
+
+The application layer shall coordinate user actions and use cases. It
+shall:
+
+\begin{itemize}
+    \item validate use-case preconditions;
+    \item invoke domain services;
+    \item coordinate multiple data operations;
+    \item manage status transitions;
+    \item return controlled results and error messages;
+    \item initiate notifications and background activities.
+\end{itemize}
+
+\subsection{Domain Layer}
+\label{subsec:domain-layer}
+
+The domain layer shall contain the primary business concepts and rules
+for:
+
+\begin{itemize}
+    \item users and organisations;
+    \item pickup requests;
+    \item electronic-waste items;
+    \item collection schedules;
+    \item vehicles and trips;
+    \item custody transfers;
+    \item collection centres;
+    \item assessments;
+    \item repair jobs;
+    \item recycling batches;
+    \item recovered materials;
+    \item hazardous-waste records;
+    \item invoices and payments;
+    \item rewards;
+    \item reports;
+    \item incidents;
+    \item compliance cases;
+    \item documents;
+    \item audit events.
+\end{itemize}
+
+\subsection{Data-Access Layer}
+\label{subsec:data-access-layer}
+
+The data-access layer shall provide controlled communication with Cloud
+Firestore, Firebase Storage, and other approved data services.
+
+It shall support:
+
+\begin{itemize}
+    \item repository abstractions;
+    \item document creation and updates;
+    \item transactions and batch writes;
+    \item filtered and paginated queries;
+    \item file-upload metadata;
+    \item error translation;
+    \item data-model conversion;
+    \item offline synchronisation where supported.
+\end{itemize}
+
+\subsection{Integration Layer}
+\label{subsec:integration-layer}
+
+The integration layer shall isolate external service providers,
+including:
+
+\begin{itemize}
+    \item mapping and geolocation providers;
+    \item payment gateways;
+    \item mobile-money services;
+    \item email services;
+    \item SMS services;
+    \item push-notification services;
+    \item document-generation services;
+    \item analytics services.
+\end{itemize}
+
+Each integration shall use documented interfaces, protected
+credentials, timeout controls, error handling, retries where
+appropriate, and reconciliation procedures.
+
+\subsection{Trusted Backend Processing}
+\label{subsec:trusted-backend-processing}
+
+Security-sensitive or privileged operations shall execute within trusted
+backend services or protected cloud functions.
+
+These operations may include:
+
+\begin{itemize}
+    \item payment confirmation;
+    \item refund approval;
+    \item reward calculation;
+    \item certificate generation;
+    \item environmental-impact calculation;
+    \item organisation approval;
+    \item role assignment;
+    \item scheduled notifications;
+    \item report publication;
+    \item audit-log creation;
+    \item cross-document validation;
+    \item data-retention and archival operations.
+\end{itemize}
+
+\section{Product Functions Overview}
+\label{sec:product-functions-overview}
+
+The thirty modules are grouped into major business domains.
+
+\subsection{Identity and Governance Domain}
+\label{subsec:identity-governance-domain}
+
+This domain includes:
+
+\begin{itemize}
+    \item Module 1: Authentication and Identity Management;
+    \item Module 2: User and Organization Management;
+    \item Module 29: Audit Trail and Activity Logging;
+    \item Module 30: Administration and System Configuration.
+\end{itemize}
+
+The domain controls user identity, access, organisational structure,
+permissions, auditability, and platform configuration.
+
+\subsection{Collection and Logistics Domain}
+\label{subsec:collection-logistics-domain}
+
+This domain includes:
+
+\begin{itemize}
+    \item Module 3: E-Waste Pickup Request Management;
+    \item Module 7: Collection Scheduling and Dispatch;
+    \item Module 8: Fleet and Vehicle Management;
+    \item Module 9: Route Optimization and GPS Tracking;
+    \item Module 10: Collection Centre Management;
+    \item Module 15: Reverse Logistics Management.
+\end{itemize}
+
+The domain manages pickup demand, assignment, transportation, vehicle
+resources, route activity, facilities, and custody transfers.
+
+\subsection{Inventory and Traceability Domain}
+\label{subsec:inventory-traceability-domain}
+
+This domain includes:
+
+\begin{itemize}
+    \item Module 4: E-Waste Inventory Management;
+    \item Module 5: E-Waste Classification and Assessment;
+    \item Module 6: QR Code and Traceability Management.
+\end{itemize}
+
+The domain controls item registration, identification, condition,
+classification, movement, status, and lifecycle history.
+
+\subsection{Repair, Recycling, and Recovery Domain}
+\label{subsec:repair-recycling-domain}
+
+This domain includes:
+
+\begin{itemize}
+    \item Module 11: Repair and Refurbishment Management;
+    \item Module 12: Recycling Process Management;
+    \item Module 13: Resource Recovery Management;
+    \item Module 14: Hazardous Waste Management.
+\end{itemize}
+
+The domain supports decisions and workflows that extend product life,
+recover reusable materials, and control hazardous components.
+
+\subsection{Partner and Circular Economy Domain}
+\label{subsec:partner-circular-domain}
+
+This domain includes:
+
+\begin{itemize}
+    \item Module 16: Recycling Partner and Vendor Management;
+    \item Module 17: Marketplace and Circular Economy Management;
+    \item Module 18: Donation and Social Impact Management;
+    \item Module 19: Rewards and Incentives Management.
+\end{itemize}
+
+The domain supports external service providers, resale, recovered
+materials, donation, participation, and incentives.
+
+\subsection{Financial and Environmental Domain}
+\label{subsec:financial-environmental-domain}
+
+This domain includes:
+
+\begin{itemize}
+    \item Module 20: Payment and Billing Management;
+    \item Module 21: Environmental Impact Management.
+\end{itemize}
+
+The domain manages financial transactions and approved environmental
+performance indicators.
+
+\subsection{Information and Communication Domain}
+\label{subsec:information-communication-domain}
+
+This domain includes:
+
+\begin{itemize}
+    \item Module 22: Analytics and Business Intelligence;
+    \item Module 23: Reporting Management;
+    \item Module 24: Notification and Communication Management;
+    \item Module 28: Document Management.
+\end{itemize}
+
+The domain provides information presentation, controlled outputs,
+communication, and document lifecycle management.
+
+\subsection{Support, Compliance, and Safety Domain}
+\label{subsec:support-compliance-domain}
+
+This domain includes:
+
+\begin{itemize}
+    \item Module 25: Customer Support and Complaint Management;
+    \item Module 26: Compliance and Regulatory Management;
+    \item Module 27: Incident and Safety Management.
+\end{itemize}
+
+The domain manages user support, regulatory obligations, operational
+incidents, safety investigations, and corrective actions.
+
+\section{Stakeholder Analysis}
+\label{sec:stakeholder-analysis}
+
+A stakeholder is an individual, organisation, or group that influences,
+uses, regulates, operates, funds, maintains, or is affected by
+EcoTrace.
+
+\begin{longtable}{|p{0.12\textwidth}|p{0.24\textwidth}|p{0.27\textwidth}|p{0.27\textwidth}|}
+\caption{EcoTrace Stakeholder Analysis}
+\label{tab:stakeholder-analysis}\\
+\hline
+\textbf{ID} &
+\textbf{Stakeholder} &
+\textbf{Responsibilities} &
+\textbf{Primary Interests}\\
+\hline
+\endfirsthead
+
+\hline
+\textbf{ID} &
+\textbf{Stakeholder} &
+\textbf{Responsibilities} &
+\textbf{Primary Interests}\\
+\hline
+\endhead
+
+STK-001 &
+Household users &
+Request pickups, provide item information, hand over items, receive
+notifications, and review outcomes. &
+Convenience, trust, transparency, rewards, and responsible disposal.\\
+\hline
+
+STK-002 &
+Businesses and institutions &
+Manage organisational e-waste, bulk pickups, locations, records,
+invoices, and certificates. &
+Operational efficiency, accountability, compliance, and sustainability
+reporting.\\
+\hline
+
+STK-003 &
+Collectors &
+Perform assigned collections, verify users and items, capture evidence,
+scan codes, and update status. &
+Clear assignments, reliable data, route information, and accountability.\\
+\hline
+
+STK-004 &
+Drivers &
+Transport e-waste, follow routes, complete vehicle checks, confirm
+deliveries, and report incidents. &
+Safe transport, accurate routes, valid documentation, and manageable
+workloads.\\
+\hline
+
+STK-005 &
+Collection companies &
+Manage schedules, personnel, vehicles, service areas, and collection
+performance. &
+Efficiency, service quality, cost control, and operational visibility.\\
+\hline
+
+STK-006 &
+Collection centres &
+Receive, weigh, inspect, store, locate, group, and transfer items. &
+Inventory accuracy, capacity control, traceability, and safety.\\
+\hline
+
+STK-007 &
+Repair technicians &
+Assess, diagnose, repair, test, grade, and recommend item treatment. &
+Structured work orders, item history, parts records, and quality control.\\
+\hline
+
+STK-008 &
+Recycling companies &
+Receive batches, process materials, record outputs, handle residues, and
+issue evidence. &
+Accurate material balances, compliance, resource recovery, and reporting.\\
+\hline
+
+STK-009 &
+Environmental authorities &
+Inspect facilities, monitor compliance, review reports, and enforce
+corrective actions. &
+Reliable data, transparency, regulatory evidence, and environmental
+protection.\\
+\hline
+
+STK-010 &
+Marketplace buyers &
+Purchase refurbished devices, components, or recovered materials. &
+Product information, availability, pricing, quality, and transaction
+security.\\
+\hline
+
+STK-011 &
+Donation beneficiaries &
+Receive approved refurbished devices and confirm delivery and use. &
+Fair allocation, functional devices, transparency, and support.\\
+\hline
+
+STK-012 &
+Financial service providers &
+Process payments, refunds, transfers, and settlement information. &
+Secure integration, valid references, reconciliation, and compliance.\\
+\hline
+
+STK-013 &
+System administrators &
+Configure, secure, monitor, maintain, back up, and support the platform. &
+System stability, security, maintainability, and operational control.\\
+\hline
+
+STK-014 &
+Project supervisor and examiners &
+Review the project's academic, technical, and methodological quality. &
+Correctness, completeness, originality, feasibility, and evidence.\\
+\hline
+
+\end{longtable}
+
+\section{User Classes and Characteristics}
+\label{sec:user-classes}
+
+\subsection{Super Administrator}
+\label{subsec:super-admin-user}
+
+The Super Administrator is the highest-privileged system user.
+
+The role is responsible for:
+
+\begin{itemize}
+    \item platform-wide configuration;
+    \item role and permission management;
+    \item organisation approval;
+    \item integration configuration;
+    \item audit review;
+    \item system-health monitoring;
+    \item master-data management;
+    \item security administration;
+    \item controlled reporting.
+\end{itemize}
+
+The role requires advanced system knowledge and shall be assigned only
+through an authorised administrative process.
+
+\subsection{Administrator}
+\label{subsec:administrator-user}
+
+The Administrator manages daily operational activities.
+
+The role may:
+
+\begin{itemize}
+    \item review pickup requests;
+    \item schedule collections;
+    \item assign operational personnel;
+    \item monitor inventory;
+    \item coordinate facilities;
+    \item review exceptions;
+    \item manage complaints;
+    \item generate operational reports.
+\end{itemize}
+
+The Administrator shall not automatically receive unrestricted access to
+platform security or global configuration.
+
+\subsection{Household User}
+\label{subsec:household-user}
+
+The Household User is an individual requesting electronic-waste
+collection or using a collection centre.
+
+The user may require basic digital literacy and access to a mobile
+device or web browser.
+
+Typical functions include:
+
+\begin{itemize}
+    \item account registration;
+    \item pickup requests;
+    \item item-photo submission;
+    \item location selection;
+    \item request tracking;
+    \item notifications;
+    \item rewards;
+    \item payment;
+    \item complaints;
+    \item collection history.
+\end{itemize}
+
+\subsection{Business or Institutional User}
+\label{subsec:business-user}
+
+This user represents a business, school, university, government office,
+or other organisation.
+
+The role may manage:
+
+\begin{itemize}
+    \item multiple branches or locations;
+    \item multiple staff accounts;
+    \item bulk pickup requests;
+    \item invoices and payments;
+    \item item histories;
+    \item certificates;
+    \item sustainability reports;
+    \item organisational documents.
+\end{itemize}
+
+\subsection{Collector}
+\label{subsec:collector-user}
+
+The Collector performs field pickup activities.
+
+The role requires:
+
+\begin{itemize}
+    \item a verified operational account;
+    \item an assigned collection company or organisation;
+    \item access to a supported mobile device;
+    \item camera and location permission;
+    \item training in item verification and safe handling.
+\end{itemize}
+
+\subsection{Driver}
+\label{subsec:driver-user}
+
+The Driver transports items and batches between approved locations.
+
+The role requires access to:
+
+\begin{itemize}
+    \item assigned trips;
+    \item route and navigation information;
+    \item vehicle details;
+    \item pickup and delivery information;
+    \item trip evidence;
+    \item incident reporting;
+    \item vehicle inspection forms.
+\end{itemize}
+
+\subsection{Collection Centre Operator}
+\label{subsec:centre-operator-user}
+
+The Collection Centre Operator receives and manages physical electronic
+waste within an approved facility.
+
+The role performs:
+
+\begin{itemize}
+    \item delivery verification;
+    \item weighing;
+    \item QR-code scanning;
+    \item storage-zone assignment;
+    \item item check-in and check-out;
+    \item capacity monitoring;
+    \item batch preparation;
+    \item transfer confirmation.
+\end{itemize}
+
+\subsection{Repair Technician}
+\label{subsec:technician-user}
+
+The Repair Technician assesses and repairs devices.
+
+The role requires technical knowledge and may:
+
+\begin{itemize}
+    \item perform diagnosis;
+    \item record faults;
+    \item estimate repair costs;
+    \item request spare parts;
+    \item update repair stages;
+    \item record test results;
+    \item grade refurbished devices;
+    \item recommend recycling.
+\end{itemize}
+
+\subsection{Recycler}
+\label{subsec:recycler-user}
+
+The Recycler manages recycling batches and material recovery.
+
+The role may:
+
+\begin{itemize}
+    \item receive approved batches;
+    \item verify batch weight;
+    \item record processing stages;
+    \item capture recovered materials;
+    \item record losses and residues;
+    \item manage hazardous outputs;
+    \item issue controlled recycling evidence.
+\end{itemize}
+
+\subsection{Environmental Officer}
+\label{subsec:environmental-officer-user}
+
+The Environmental Officer reviews regulatory and environmental
+information.
+
+The role may:
+
+\begin{itemize}
+    \item inspect organisations and facilities;
+    \item review licences;
+    \item record violations;
+    \item assign corrective actions;
+    \item review environmental indicators;
+    \item approve regulatory reports;
+    \item monitor hazardous-waste records.
+\end{itemize}
+
+\subsection{Support Agent}
+\label{subsec:support-agent-user}
+
+The Support Agent manages customer enquiries and complaints.
+
+The role may:
+
+\begin{itemize}
+    \item review support tickets;
+    \item communicate with users;
+    \item assign categories and priorities;
+    \item escalate unresolved cases;
+    \item record resolution;
+    \item maintain knowledge-base information.
+\end{itemize}
+
+\subsection{Finance Officer}
+\label{subsec:finance-officer-user}
+
+The Finance Officer manages approved financial activities.
+
+The role may:
+
+\begin{itemize}
+    \item review invoices;
+    \item monitor payments;
+    \item reconcile transactions;
+    \item review refunds;
+    \item manage partner payouts;
+    \item generate financial reports.
+\end{itemize}
+
+\section{Operating Environment}
+\label{sec:operating-environment}
+
+\subsection{Client Hardware}
+\label{subsec:client-hardware}
+
+The system shall support:
+
+\begin{itemize}
+    \item Android smartphones and tablets;
+    \item desktop and laptop computers;
+    \item Windows devices where the application is deployed;
+    \item devices with sufficient camera, storage, memory, and network
+    capability for assigned functions.
+\end{itemize}
+
+Field devices should support:
+
+\begin{itemize}
+    \item camera access;
+    \item GPS or compatible location services;
+    \item mobile data or wireless internet;
+    \item local storage for temporary application data;
+    \item push notifications.
+\end{itemize}
+
+\subsection{Client Software}
+\label{subsec:client-software}
+
+The web application shall support current stable versions of major
+browsers, including:
+
+\begin{itemize}
+    \item Google Chrome;
+    \item Microsoft Edge;
+    \item Mozilla Firefox;
+    \item Safari where platform support is required.
+\end{itemize}
+
+The exact supported versions shall be recorded in the release
+documentation.
+
+\subsection{Backend Environment}
+\label{subsec:backend-environment}
+
+The backend environment shall include:
+
+\begin{itemize}
+    \item Firebase Authentication;
+    \item Cloud Firestore;
+    \item Firebase Storage;
+    \item Firebase Cloud Messaging;
+    \item protected cloud functions or equivalent trusted processing;
+    \item monitoring and error-reporting services;
+    \item backup and recovery services.
+\end{itemize}
+
+\subsection{Network Environment}
+\label{subsec:network-environment}
+
+The system requires secure internet communication for most real-time
+operations.
+
+All protected network communication shall use HTTPS and current
+transport-security controls.
+
+The application shall clearly indicate when:
+
+\begin{itemize}
+    \item the device is offline;
+    \item an operation is waiting for synchronisation;
+    \item an upload has failed;
+    \item an external provider is unavailable;
+    \item data displayed may be outdated.
+\end{itemize}
+
+\section{Design and Implementation Constraints}
+\label{sec:design-constraints}
+
+\subsection{Technology Constraints}
+\label{subsec:technology-constraints}
+
+\begin{enumerate}
+    \item The principal client framework shall be Flutter.
+
+    \item Dart shall be the primary client programming language.
+
+    \item Firebase shall provide the approved managed backend services
+    for the initial implementation.
+
+    \item Cloud Firestore shall serve as the primary operational
+    database.
+
+    \item Firebase Storage shall store approved images and documents.
+
+    \item Firebase Authentication shall provide the primary
+    authentication service.
+
+    \item QR-code and location functions depend on compatible client
+    devices and libraries.
+\end{enumerate}
+
+\subsection{Security Constraints}
+\label{subsec:security-constraints}
+
+\begin{enumerate}
+    \item Client-side controls shall not be treated as sufficient
+    authorisation.
+
+    \item Protected records shall be restricted using trusted backend
+    controls and Firestore or Storage security rules.
+
+    \item Secrets shall not be stored in public source code.
+
+    \item Users shall receive only permissions required for their
+    responsibilities.
+
+    \item Audit records shall not be editable by ordinary users.
+
+    \item Payment confirmation shall not rely only on information
+    returned by the client.
+
+    \item Sensitive exports shall require authorisation and audit
+    logging.
+\end{enumerate}
+
+\subsection{Operational Constraints}
+\label{subsec:operational-constraints}
+
+\begin{enumerate}
+    \item Only approved collectors, drivers, facilities, technicians,
+    recyclers, and partners may receive operational assignments.
+
+    \item Hazardous items shall follow approved safety workflows.
+
+    \item A vehicle shall not be assigned beyond its approved
+    availability or capacity without authorised override.
+
+    \item A collection centre shall not receive categories it is not
+    approved to handle.
+
+    \item Status changes shall follow defined state transitions.
+
+    \item Published certificates shall be generated only from approved
+    records.
+\end{enumerate}
+
+\subsection{Schedule Constraints}
+\label{subsec:schedule-constraints}
+
+The final-year project is scheduled for submission by
+\textbf{30 August 2026}.
+
+Development shall therefore use phased prioritisation. The SRS defines
+the complete target product, but the initial deployable release shall
+focus on the highest-priority modules identified in
+Section~\ref{subsec:initial-release}.
+
+\subsection{Financial Constraints}
+\label{subsec:financial-constraints}
+
+The implementation shall prioritise:
+
+\begin{itemize}
+    \item open-source development tools;
+    \item managed cloud services;
+    \item free or educational service tiers where appropriate;
+    \item cost monitoring;
+    \item controlled storage usage;
+    \item efficient Firestore queries;
+    \item limited unnecessary third-party integrations.
+\end{itemize}
+
+\section{User Documentation}
+\label{sec:user-documentation}
+
+The project shall provide documentation appropriate to each user group.
+
+\subsection{End-User Documentation}
+
+The following shall be provided:
+
+\begin{itemize}
+    \item account-registration guide;
+    \item login and password-recovery guide;
+    \item pickup-request guide;
+    \item request-tracking guide;
+    \item payment guide;
+    \item rewards guide;
+    \item complaint-submission guide;
+    \item privacy and consent information.
+\end{itemize}
+
+\subsection{Operational Documentation}
+
+Operational personnel shall receive:
+
+\begin{itemize}
+    \item collector guide;
+    \item driver guide;
+    \item collection-centre guide;
+    \item technician guide;
+    \item recycler guide;
+    \item environmental-officer guide;
+    \item safety procedures;
+    \item exception-handling procedures.
+\end{itemize}
+
+\subsection{Administrator Documentation}
+
+Administrators shall receive:
+
+\begin{itemize}
+    \item system-configuration guide;
+    \item role and permission guide;
+    \item organisation-approval guide;
+    \item reporting guide;
+    \item audit-log guide;
+    \item backup and recovery guide;
+    \item deployment guide;
+    \item incident-response guide;
+    \item maintenance guide.
+\end{itemize}
+
+\section{Assumptions and Dependencies}
+\label{sec:chapter-two-assumptions}
+
+The system assumes that:
+
+\begin{enumerate}
+    \item users provide accurate information;
+
+    \item operational organisations verify their personnel;
+
+    \item facilities maintain sufficient physical security and safety
+    controls;
+
+    \item collectors and drivers use authorised devices;
+
+    \item internet connectivity is available for synchronisation;
+
+    \item environmental formulas and regulatory reports are approved
+    before production use;
+
+    \item payment, SMS, email, and mapping providers remain available
+    under their service conditions;
+
+    \item users receive appropriate training;
+
+    \item administrators maintain configuration and master data;
+
+    \item the system is backed up and monitored after deployment.
+\end{enumerate}
+
+\section{Business Rules}
+\label{sec:business-rules}
+
+The following business rules apply across EcoTrace.
+
+\subsection{Identity and Access Rules}
+
+\begin{description}
+    \item[BR-001] Every protected operation shall require an
+    authenticated active user.
+
+    \item[BR-002] Every user account shall have a unique identity.
+
+    \item[BR-003] Access shall be granted according to role,
+    organisation, ownership, assignment, and record status.
+
+    \item[BR-004] Users shall receive the minimum permissions necessary
+    for their responsibilities.
+
+    \item[BR-005] Privileged role assignments shall require authorised
+    approval.
+
+    \item[BR-006] Account suspension shall immediately prevent new
+    protected operations.
+
+    \item[BR-007] Significant authentication and account changes shall
+    be audited.
+\end{description}
+
+\subsection{Organisation Rules}
+
+\begin{description}
+    \item[BR-008] An organisation shall be approved before it performs
+    regulated operational activities.
+
+    \item[BR-009] Organisation documents shall be reviewed before
+    verification.
+
+    \item[BR-010] Users acting for an organisation shall have a valid
+    membership or staff assignment.
+
+    \item[BR-011] Suspended organisations shall not receive new
+    operational assignments.
+
+    \item[BR-012] Organisation records shall retain approval and status
+    history.
+\end{description}
+
+\subsection{Pickup and Collection Rules}
+
+\begin{description}
+    \item[BR-013] A pickup request shall contain a valid user,
+    collection address, requested items, and contact information.
+
+    \item[BR-014] A pickup shall not be marked completed without
+    required collection evidence.
+
+    \item[BR-015] Only available and authorised collectors may receive
+    assignments.
+
+    \item[BR-016] A scheduled request shall not be assigned to
+    overlapping personnel or vehicle commitments without authorised
+    override.
+
+    \item[BR-017] Cancelled requests shall not remain active in a
+    collection route.
+
+    \item[BR-018] Failed pickups shall record a reason and supporting
+    evidence where required.
+\end{description}
+
+\subsection{Inventory and Traceability Rules}
+
+\begin{description}
+    \item[BR-019] Every e-waste item shall have one immutable internal
+    identifier.
+
+    \item[BR-020] Every active QR code shall resolve to one recognised
+    item or batch.
+
+    \item[BR-021] Replacement QR codes shall remain linked to the
+    original item identity.
+
+    \item[BR-022] Every custody transfer shall record sender, receiver,
+    item or batch, date, time, and evidence.
+
+    \item[BR-023] An item shall not exist in two active storage
+    locations simultaneously.
+
+    \item[BR-024] An item shall not be assigned to incompatible active
+    workflows.
+\end{description}
+
+\subsection{Assessment and Treatment Rules}
+
+\begin{description}
+    \item[BR-025] Items shall be assessed before final treatment
+    assignment.
+
+    \item[BR-026] Hazardous items shall be clearly identified.
+
+    \item[BR-027] Repairable items should be considered for repair or
+    refurbishment before recycling where technically and economically
+    appropriate.
+
+    \item[BR-028] Only authorised personnel may approve treatment
+    decisions.
+
+    \item[BR-029] Assessment changes shall retain the original record
+    and reason for revision.
+\end{description}
+
+\subsection{Repair and Refurbishment Rules}
+
+\begin{description}
+    \item[BR-030] Repair work shall be assigned only to approved
+    technicians or facilities.
+
+    \item[BR-031] Spare parts and significant repair costs shall be
+    recorded.
+
+    \item[BR-032] A repaired device shall pass required quality checks
+    before release.
+
+    \item[BR-033] Refurbishment grades shall use approved definitions.
+
+    \item[BR-034] Unrepairable items shall return to an approved
+    treatment workflow.
+\end{description}
+
+\subsection{Recycling and Resource-Recovery Rules}
+
+\begin{description}
+    \item[BR-035] Recycling batches shall contain only approved items.
+
+    \item[BR-036] Batch input quantity and weight shall be recorded
+    before processing.
+
+    \item[BR-037] Recovered materials and processing losses shall be
+    recorded using approved units.
+
+    \item[BR-038] Recovered quantity plus recorded loss shall not exceed
+    batch input beyond an approved tolerance.
+
+    \item[BR-039] Recycling certificates shall be generated only after
+    completion verification.
+
+    \item[BR-040] Recovered materials shall remain traceable to their
+    source batch.
+\end{description}
+
+\subsection{Hazardous-Waste Rules}
+
+\begin{description}
+    \item[BR-041] Hazardous waste shall be segregated from ordinary
+    reusable inventory.
+
+    \item[BR-042] Hazardous transfers shall use approved personnel,
+    vehicles, facilities, and documentation.
+
+    \item[BR-043] Required safety checks shall be completed before
+    hazardous handling.
+
+    \item[BR-044] Hazardous-waste treatment and disposal shall require
+    controlled confirmation.
+
+    \item[BR-045] Safety incidents shall be reported and investigated.
+\end{description}
+
+\subsection{Financial Rules}
+
+\begin{description}
+    \item[BR-046] Every invoice shall have a unique reference.
+
+    \item[BR-047] Payment status shall change only after trusted
+    verification.
+
+    \item[BR-048] Duplicate payment callbacks shall not create duplicate
+    transactions.
+
+    \item[BR-049] Refunds and payouts shall require authorised approval.
+
+    \item[BR-050] Financial adjustments shall record actor, reason,
+    amount, time, and previous value.
+\end{description}
+
+\subsection{Reporting and Environmental Rules}
+
+\begin{description}
+    \item[BR-051] Reports shall be generated from defined and authorised
+    source records.
+
+    \item[BR-052] Environmental indicators shall record formula
+    version, source period, coefficient source, and units.
+
+    \item[BR-053] Estimated environmental values shall be labelled as
+    estimates.
+
+    \item[BR-054] Published reports shall retain version and approval
+    history.
+
+    \item[BR-055] Superseded reports shall remain available to
+    authorised users.
+\end{description}
+
+\subsection{Audit and Retention Rules}
+
+\begin{description}
+    \item[BR-056] Privileged, financial, custody, safety, compliance,
+    and configuration actions shall be audited.
+
+    \item[BR-057] Ordinary users shall not modify audit records.
+
+    \item[BR-058] Regulated records shall not be permanently deleted
+    before the approved retention period.
+
+    \item[BR-059] Archived records shall remain protected and
+    retrievable according to policy.
+
+    \item[BR-060] Data exports shall be authorised and logged.
+\end{description}
+
+\section{High-Level Business Workflow}
+\label{sec:high-level-workflow}
+
+The principal EcoTrace workflow is:
+
+\begin{enumerate}
+    \item A user or organisation creates and verifies an account.
+
+    \item The user submits an electronic-waste pickup request.
+
+    \item An authorised officer reviews and approves the request.
+
+    \item The system schedules the pickup and assigns personnel and
+    transport resources.
+
+    \item The collector verifies the user and items at the pickup
+    location.
+
+    \item Items are photographed, weighed where applicable, registered,
+    and assigned QR codes.
+
+    \item The driver transports the items to an approved collection
+    centre.
+
+    \item The collection centre receives, scans, weighs, inspects, and
+    stores the items.
+
+    \item An authorised assessor classifies the items and recommends
+    reuse, repair, refurbishment, recycling, hazardous treatment, or
+    final disposal.
+
+    \item Repairable items enter the repair and refurbishment workflow.
+
+    \item Recyclable items are grouped into controlled recycling
+    batches.
+
+    \item Recovered materials, losses, residues, and certificates are
+    recorded.
+
+    \item Financial, environmental, compliance, and audit records are
+    updated.
+
+    \item Authorised stakeholders view dashboards and generate reports.
+\end{enumerate}
+
+\section{Role and Permission Principles}
+\label{sec:role-permission-principles}
+
+The permission model shall follow these principles:
+
+\begin{itemize}
+    \item deny access by default;
+    \item grant the minimum necessary permission;
+    \item separate operational and administrative duties;
+    \item restrict access by organisation and facility;
+    \item restrict records by ownership or assignment where required;
+    \item require stronger approval for high-risk actions;
+    \item audit privileged actions;
+    \item review role assignments periodically;
+    \item revoke access when employment, membership, licence, or
+    operational approval ends.
+\end{itemize}
+
+\section{Critical Success Factors}
+\label{sec:critical-success-factors}
+
+The success of EcoTrace depends on:
+
+\begin{enumerate}
+    \item clear and approved requirements;
+
+    \item prioritisation of a realistic initial release;
+
+    \item stakeholder participation;
+
+    \item usable role-based interfaces;
+
+    \item accurate item and custody records;
+
+    \item reliable security rules;
+
+    \item effective training;
+
+    \item available collectors, drivers, facilities, and recyclers;
+
+    \item controlled environmental calculations;
+
+    \item regular backups and monitoring;
+
+    \item effective testing and defect correction;
+
+    \item sustainable operating and cloud costs.
+\end{enumerate}
+
+\section{Product Success Criteria}
+\label{sec:product-success-criteria}
+
+EcoTrace shall be considered successful when:
+
+\begin{enumerate}
+    \item authorised users can complete the essential lifecycle workflow
+    from pickup request to treatment outcome;
+
+    \item every collected item can be traced through its approved
+    lifecycle events;
+
+    \item unauthorised users cannot access protected records or actions;
+
+    \item operational reports reconcile with approved source records;
+
+    \item recycling and recovered-material records maintain acceptable
+    material balance;
+
+    \item safety-critical hazardous-waste steps cannot be bypassed by
+    ordinary users;
+
+    \item mobile, web, and Windows interfaces provide consistent
+    business outcomes;
+
+    \item critical workflows pass system and user-acceptance testing;
+
+    \item no unresolved critical security, data-loss, payment, custody,
+    or safety defect remains at release;
+
+    \item the system provides measurable improvement over the identified
+    manual and fragmented processes.
+\end{enumerate}

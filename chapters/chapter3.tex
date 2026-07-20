@@ -1,0 +1,2634 @@
+ \chapter{Functional Requirements}
+\label{chap:functional-requirements}
+
+\section{Introduction}
+\label{sec:functional-introduction}
+
+This chapter defines the functional requirements of
+\textbf{EcoTrace: Intelligent Electronic Waste Recovery and Circular
+Economy Management System}. Functional requirements describe the
+services, behaviours, workflows, validations, decisions, outputs, and
+system responses that EcoTrace shall provide.
+
+The requirements in this chapter are organised according to the thirty
+production modules identified in Chapter~\ref{chap:overall-description}.
+Each module specification includes:
+
+\begin{itemize}
+    \item module purpose;
+    \item primary actors;
+    \item preconditions;
+    \item postconditions;
+    \item functional requirements;
+    \item business and validation rules;
+    \item exception conditions;
+    \item principal workflow;
+    \item acceptance criteria.
+\end{itemize}
+
+The requirements are written in accordance with the requirement
+characteristics established by ISO/IEC/IEEE 29148:2018. Each mandatory
+requirement uses the word \textbf{shall} and is assigned a unique
+identifier to support traceability through design, implementation,
+testing, verification, and acceptance \parencite{iso29148}.
+
+\section{Requirement Identification Convention}
+\label{sec:functional-id-convention}
+
+Functional requirement identifiers use the following structure:
+
+\begin{center}
+\texttt{FR-Mxx-nnn}
+\end{center}
+
+where:
+
+\begin{description}
+    \item[\texttt{FR}] identifies a functional requirement;
+    \item[\texttt{Mxx}] identifies the applicable module;
+    \item[\texttt{nnn}] identifies the individual requirement within
+    that module.
+\end{description}
+
+For example:
+
+\begin{center}
+\texttt{FR-M03-004}
+\end{center}
+
+identifies the fourth functional requirement in Module 3.
+
+Use-case identifiers use the following structure:
+
+\begin{center}
+\texttt{UC-Mxx-nnn}
+\end{center}
+
+Acceptance criteria use the following structure:
+
+\begin{center}
+\texttt{AC-Mxx-nnn}
+\end{center}
+
+\section{General Functional Principles}
+\label{sec:general-functional-principles}
+
+The following functional principles apply to every module unless a
+module-specific requirement states otherwise.
+
+\paragraph{FR-GEN-001}
+The system shall require an authenticated and active account before
+allowing access to protected functions.
+
+\paragraph{FR-GEN-002}
+The system shall verify the actor's role, permission, organisation,
+ownership, assignment, and relevant record status before performing a
+protected operation.
+
+\paragraph{FR-GEN-003}
+The system shall validate mandatory input before committing a
+transaction.
+
+\paragraph{FR-GEN-004}
+The system shall reject invalid, unauthorised, duplicate, conflicting,
+stale, or prohibited requests.
+
+\paragraph{FR-GEN-005}
+The system shall display a clear user-facing message when an operation
+cannot be completed.
+
+\paragraph{FR-GEN-006}
+The system shall assign a unique identifier to every persistent
+business record.
+
+\paragraph{FR-GEN-007}
+The system shall record authoritative creation and modification
+timestamps using a trusted server-controlled time source.
+
+\paragraph{FR-GEN-008}
+The system shall record the authenticated actor responsible for
+creating, approving, updating, cancelling, transferring, publishing, or
+closing a controlled record.
+
+\paragraph{FR-GEN-009}
+The system shall retain the previous value and reason where a
+security-sensitive, financial, custody, compliance, or safety record is
+modified.
+
+\paragraph{FR-GEN-010}
+The system shall provide authorised searching, filtering, sorting,
+pagination, and record viewing for applicable modules.
+
+\paragraph{FR-GEN-011}
+The system shall prevent users from viewing records outside their
+permitted organisation, facility, assignment, or ownership scope.
+
+\paragraph{FR-GEN-012}
+The system shall record significant business and security actions in
+the audit trail.
+
+\paragraph{FR-GEN-013}
+The system shall preserve transaction integrity where an operation
+updates more than one related record.
+
+\paragraph{FR-GEN-014}
+The system shall prevent a failed network request from being represented
+as a completed transaction.
+
+\paragraph{FR-GEN-015}
+The system shall support idempotent processing for retried payment,
+notification, custody-transfer, reward, and integration operations.
+
+\paragraph{FR-GEN-016}
+The system shall identify records that are pending synchronisation when
+supported offline operations have not yet reached the trusted backend.
+
+\paragraph{FR-GEN-017}
+The system shall retain record history according to the approved
+retention policy.
+
+\paragraph{FR-GEN-018}
+The system shall require confirmation before performing destructive,
+irreversible, or high-risk actions.
+
+\paragraph{FR-GEN-019}
+The system shall require a reason for rejection, cancellation,
+suspension, override, reversal, or forced closure where applicable.
+
+\paragraph{FR-GEN-020}
+The system shall provide authorised exports only when the user has
+permission to access every included record and field.
+
+% =========================================================
+% MODULE 1
+% =========================================================
+
+\section{Module 1: Authentication and Identity Management}
+\label{sec:module-1-authentication}
+
+\subsection{Purpose}
+\label{subsec:m01-purpose}
+
+The Authentication and Identity Management Module shall provide secure
+registration, identity verification, authentication, credential
+recovery, session management, account protection, and account lifecycle
+management.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Household User;
+    \item Business or Institutional User;
+    \item Collector;
+    \item Driver;
+    \item Collection Centre Operator;
+    \item Technician;
+    \item Recycler;
+    \item Environmental Officer;
+    \item Support Agent;
+    \item Finance Officer;
+    \item Administrator;
+    \item Super Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The user has access to a supported application interface.
+    \item Firebase Authentication or the approved identity service is
+    available.
+    \item The user has accepted the applicable terms and privacy notice
+    where consent is required.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item A successfully registered user has a unique identity record.
+    \item A successfully authenticated user receives an authorised
+    session.
+    \item A suspended or deactivated account cannot create a new
+    protected session.
+    \item Authentication and account-security events are recorded.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M01-001 — User Registration}
+The system shall allow a new user to create an account using an approved
+identity method such as email address, telephone number, or an
+authorised organisational invitation.
+
+\paragraph{FR-M01-002 — Unique Account Identity}
+The system shall prevent registration where the supplied email address,
+telephone number, or external identity is already linked to an active
+account, except through an approved account-recovery or account-linking
+process.
+
+\paragraph{FR-M01-003 — Required Registration Data}
+The system shall collect the minimum required information for the
+selected user type before account creation.
+
+\paragraph{FR-M01-004 — Terms and Privacy Acceptance}
+The system shall record the version and acceptance time of applicable
+terms, privacy notices, or consent statements.
+
+\paragraph{FR-M01-005 — Email Verification}
+The system shall support verification of a user's email address before
+activating functions that require a verified email identity.
+
+\paragraph{FR-M01-006 — Telephone Verification}
+The system shall support verification of a user's telephone number where
+telephone verification is required.
+
+\paragraph{FR-M01-007 — Secure Login}
+The system shall authenticate a registered user using approved
+credentials.
+
+\paragraph{FR-M01-008 — Invalid Login Response}
+The system shall reject invalid credentials without disclosing whether
+a particular account exists.
+
+\paragraph{FR-M01-009 — Account Status Validation}
+The system shall confirm that an account is active and permitted to
+authenticate before issuing an authorised session.
+
+\paragraph{FR-M01-010 — Password Requirements}
+The system shall enforce the configured password length and complexity
+requirements when password authentication is used.
+
+\paragraph{FR-M01-011 — Password Confidentiality}
+The system shall not display, log, export, or store a user's password in
+plain text.
+
+\paragraph{FR-M01-012 — Password Reset Request}
+The system shall allow a user to request password recovery using a
+verified identity channel.
+
+\paragraph{FR-M01-013 — Password Reset Protection}
+The system shall issue password-recovery links or codes that are
+time-limited, single-use, and invalidated after successful use.
+
+\paragraph{FR-M01-014 — Password Change}
+The system shall allow an authenticated user to change the account
+password after satisfying the configured re-authentication requirement.
+
+\paragraph{FR-M01-015 — Session Creation}
+The system shall create an authenticated session only after successful
+identity verification.
+
+\paragraph{FR-M01-016 — Session Termination}
+The system shall allow a user to log out and terminate the current
+session.
+
+\paragraph{FR-M01-017 — Administrative Session Revocation}
+The system shall allow an authorised administrator to revoke active
+sessions for a suspended, compromised, or terminated account.
+
+\paragraph{FR-M01-018 — Automatic Session Expiry}
+The system shall expire inactive or high-risk sessions according to the
+configured session policy.
+
+\paragraph{FR-M01-019 — Re-authentication}
+The system shall require recent authentication before allowing
+security-sensitive actions such as changing credentials, changing
+recovery channels, or performing selected privileged operations.
+
+\paragraph{FR-M01-020 — Failed Login Monitoring}
+The system shall record failed login attempts with available security
+metadata.
+
+\paragraph{FR-M01-021 — Abuse Protection}
+The system shall apply configured rate-limiting, delay, challenge,
+lockout, or additional verification controls after repeated failed
+authentication attempts.
+
+\paragraph{FR-M01-022 — Multi-Factor Authentication}
+The system shall support multi-factor authentication for roles or
+operations designated as high risk where the selected identity platform
+supports it.
+
+\paragraph{FR-M01-023 — Account Suspension}
+The system shall allow an authorised administrator to suspend an
+account and record the suspension reason.
+
+\paragraph{FR-M01-024 — Account Reactivation}
+The system shall allow an authorised administrator to reactivate an
+eligible suspended account and record the approval.
+
+\paragraph{FR-M01-025 — Account Deactivation Request}
+The system shall allow a user to request account deactivation or
+deletion subject to identity verification, retention obligations, and
+active operational records.
+
+\paragraph{FR-M01-026 — Account Closure Validation}
+The system shall prevent immediate account closure when the account is
+responsible for unresolved payments, custody records, compliance cases,
+active assignments, or legally retained records.
+
+\paragraph{FR-M01-027 — Authentication Event History}
+The system shall provide authorised users with access to relevant recent
+login, logout, recovery, password-change, and session-revocation events.
+
+\paragraph{FR-M01-028 — Device and Session Information}
+The system shall display available device, browser, application, and
+session information for active or recent sessions.
+
+\paragraph{FR-M01-029 — Compromised Account Response}
+The system shall allow an authorised security administrator to force
+credential reset, revoke sessions, suspend access, and record an
+incident reference.
+
+\paragraph{FR-M01-030 — Identity Audit}
+The system shall audit account creation, verification, credential
+recovery, password change, role-sensitive authentication, suspension,
+reactivation, and closure.
+
+\subsection{Principal Use Cases}
+
+\subsubsection*{UC-M01-001 — Register Account}
+
+\textbf{Main Flow}
+
+\begin{enumerate}
+    \item The prospective user selects account registration.
+    \item The system displays the applicable registration form.
+    \item The user submits the required identity and profile data.
+    \item The system validates the input.
+    \item The system confirms that the identity is not already in use.
+    \item The system creates a pending identity record.
+    \item The system sends the required verification message.
+    \item The user completes verification.
+    \item The system activates the permitted account state.
+    \item The system records the registration and verification events.
+\end{enumerate}
+
+\textbf{Alternative Flows}
+
+\begin{itemize}
+    \item If the identity already exists, the system shall direct the
+    user to login or account recovery.
+    \item If verification expires, the system shall allow a new
+    verification request subject to abuse controls.
+    \item If the account requires administrative approval, the system
+    shall retain it in a pending state.
+\end{itemize}
+
+\subsubsection*{UC-M01-002 — Authenticate User}
+
+\begin{enumerate}
+    \item The user submits approved credentials.
+    \item The system validates the credential format.
+    \item The identity service verifies the credentials.
+    \item The system validates account status.
+    \item The system loads the authorised role and permission context.
+    \item The system creates the session.
+    \item The system redirects the user to the permitted dashboard.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Email addresses shall follow a valid email format.
+    \item Telephone numbers shall follow configured country and length
+    rules.
+    \item Passwords shall satisfy the active password policy.
+    \item Verification tokens shall be unexpired and unused.
+    \item Suspended, disabled, or deleted accounts shall not receive
+    normal authenticated access.
+    \item Role assignment shall not be derived directly from
+    untrusted registration input.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item Identity-provider unavailability;
+    \item invalid or expired verification code;
+    \item repeated failed authentication;
+    \item disabled account;
+    \item duplicate identity;
+    \item expired session;
+    \item network failure during registration or recovery;
+    \item invalid administrative approval.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M01-001}
+A new user with valid unique details can register and complete the
+required verification process.
+
+\paragraph{AC-M01-002}
+A registered active user can authenticate using valid credentials.
+
+\paragraph{AC-M01-003}
+Invalid credentials do not create a session.
+
+\paragraph{AC-M01-004}
+A suspended account cannot access protected modules.
+
+\paragraph{AC-M01-005}
+A verified user can complete password recovery using an approved
+identity channel.
+
+\paragraph{AC-M01-006}
+Credential, session, suspension, and recovery events are visible in the
+authorised audit history.
+
+% =========================================================
+% MODULE 2
+% =========================================================
+
+\section{Module 2: User and Organization Management}
+\label{sec:module-2-user-organisation}
+
+\subsection{Purpose}
+
+This module shall manage individual profiles, organisations, branches,
+staff memberships, organisational documents, user roles, permissions,
+approval status, service areas, and organisational lifecycle records.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Household User;
+    \item Business or Institutional User;
+    \item Organisation Manager;
+    \item Administrator;
+    \item Super Administrator;
+    \item Environmental Officer.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The user is authenticated.
+    \item The user has permission to create, view, or manage the
+    applicable profile or organisation.
+    \item Required organisation categories and document types have been
+    configured.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M02-001 — Individual Profile Creation}
+The system shall create a user profile linked to the authenticated
+identity.
+
+\paragraph{FR-M02-002 — Profile Information}
+The system shall store permitted profile information, including name,
+contact information, preferred communication channel, and profile
+status.
+
+\paragraph{FR-M02-003 — Profile Update}
+The system shall allow a user to update permitted profile fields.
+
+\paragraph{FR-M02-004 — Protected Profile Fields}
+The system shall restrict changes to verified identity fields,
+administrative status, roles, permissions, and organisation assignments.
+
+\paragraph{FR-M02-005 — Organisation Registration}
+The system shall allow an authorised user to submit an organisation
+registration request.
+
+\paragraph{FR-M02-006 — Organisation Types}
+The system shall support configured organisation categories, including
+businesses, schools, government institutions, collection companies,
+collection centres, repair facilities, recyclers, vendors, NGOs, and
+regulatory bodies.
+
+\paragraph{FR-M02-007 — Organisation Profile}
+The system shall maintain an organisation profile containing name,
+registration details, contacts, addresses, service type, status, and
+other required attributes.
+
+\paragraph{FR-M02-008 — Organisation Documents}
+The system shall allow authorised users to upload required organisation
+documents.
+
+\paragraph{FR-M02-009 — Document Validation}
+The system shall validate document type, size, ownership, and required
+metadata before accepting an upload.
+
+\paragraph{FR-M02-010 — Organisation Review}
+The system shall allow an authorised administrator to review submitted
+organisation information and documents.
+
+\paragraph{FR-M02-011 — Organisation Approval}
+The system shall allow an authorised administrator to approve an
+eligible organisation.
+
+\paragraph{FR-M02-012 — Organisation Rejection}
+The system shall allow an authorised administrator to reject an
+organisation request and record the reason.
+
+\paragraph{FR-M02-013 — Organisation Suspension}
+The system shall allow an authorised administrator to suspend an
+organisation and restrict new operational activity.
+
+\paragraph{FR-M02-014 — Organisation Reactivation}
+The system shall allow an authorised administrator to reactivate an
+eligible suspended organisation.
+
+\paragraph{FR-M02-015 — Branch Management}
+The system shall allow an authorised organisation manager to create and
+manage organisation branches or operating locations.
+
+\paragraph{FR-M02-016 — Staff Invitation}
+The system shall allow an authorised organisation manager to invite a
+registered or prospective user to join the organisation.
+
+\paragraph{FR-M02-017 — Membership Acceptance}
+The system shall allow an invited user to accept or reject an
+organisation membership request.
+
+\paragraph{FR-M02-018 — Staff Assignment}
+The system shall allow authorised managers to assign staff to permitted
+branches, facilities, and operational roles.
+
+\paragraph{FR-M02-019 — Membership Removal}
+The system shall allow an authorised manager to remove or deactivate an
+organisation membership.
+
+\paragraph{FR-M02-020 — Role Assignment}
+The system shall allow authorised administrators to assign approved
+roles to eligible users.
+
+\paragraph{FR-M02-021 — Permission Assignment}
+The system shall support assignment of permissions through approved
+roles or controlled user-specific exceptions.
+
+\paragraph{FR-M02-022 — Separation of Duties}
+The system shall prevent prohibited combinations of roles or permissions
+where separation-of-duty rules have been configured.
+
+\paragraph{FR-M02-023 — Service Area Management}
+The system shall allow approved organisations to define authorised
+service areas.
+
+\paragraph{FR-M02-024 — Facility Linkage}
+The system shall allow approved organisations to link permitted
+collection centres, repair centres, recycling facilities, vehicles, and
+staff.
+
+\paragraph{FR-M02-025 — Organisation Search}
+The system shall allow authorised users to search and filter
+organisations by type, status, location, service, and approval state.
+
+\paragraph{FR-M02-026 — User Search}
+The system shall allow authorised administrators to search users by
+name, organisation, role, account state, and verification state.
+
+\paragraph{FR-M02-027 — Organisation History}
+The system shall retain approval, suspension, reactivation, membership,
+document, and status history.
+
+\paragraph{FR-M02-028 — Profile Privacy}
+The system shall restrict profile fields according to role, ownership,
+organisation, and operational necessity.
+
+\paragraph{FR-M02-029 — Data Export}
+The system shall allow authorised export of permitted user or
+organisation data and shall audit the export.
+
+\paragraph{FR-M02-030 — Organisation Audit}
+The system shall audit organisation registration, review, approval,
+rejection, suspension, membership, role, permission, and document
+changes.
+
+\subsection{Principal Workflow: Organisation Registration}
+
+\begin{enumerate}
+    \item An authenticated user selects organisation registration.
+    \item The system displays organisation types and required
+    information.
+    \item The user submits organisation details.
+    \item The user uploads required documents.
+    \item The system validates the submission.
+    \item The system creates a pending organisation record.
+    \item An authorised administrator reviews the organisation.
+    \item The administrator approves, requests correction, or rejects
+    the submission.
+    \item The system records the decision and notifies the applicant.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Organisation names and identifiers shall satisfy configured
+    uniqueness rules.
+    \item Required licences shall not be expired at approval time.
+    \item Only authorised managers may add or remove staff.
+    \item A user shall not obtain a privileged role merely by
+    self-registration.
+    \item Suspended organisations shall not receive new assignments.
+    \item Uploaded documents shall have permitted formats and sizes.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M02-001}
+An authorised user can submit an organisation registration with all
+required documents.
+
+\paragraph{AC-M02-002}
+An administrator can approve or reject the organisation with a recorded
+decision.
+
+\paragraph{AC-M02-003}
+A suspended organisation cannot initiate new regulated operational
+activities.
+
+\paragraph{AC-M02-004}
+An organisation manager can invite and assign eligible staff within the
+manager's permitted scope.
+
+\paragraph{AC-M02-005}
+Role and permission changes are restricted and auditable.
+
+% =========================================================
+% MODULE 3
+% =========================================================
+
+\section{Module 3: E-Waste Pickup Request Management}
+\label{sec:module-3-pickup}
+
+\subsection{Purpose}
+
+This module shall allow households, businesses, schools, government
+institutions, and other eligible users to request, amend, schedule,
+track, cancel, and review electronic-waste collection services.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Household User;
+    \item Business or Institutional User;
+    \item Administrator;
+    \item Collection Coordinator;
+    \item Collector;
+    \item Support Agent.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The requesting user is authenticated and active.
+    \item The pickup address is within an eligible service area.
+    \item At least one e-waste item or category is supplied.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M03-001 — Create Pickup Request}
+The system shall allow an eligible user to create an e-waste pickup
+request.
+
+\paragraph{FR-M03-002 — Requesting Party}
+The system shall link the pickup request to the requesting user and,
+where applicable, the requesting organisation.
+
+\paragraph{FR-M03-003 — Pickup Address}
+The system shall capture the pickup address and available geolocation
+coordinates.
+
+\paragraph{FR-M03-004 — Address Validation}
+The system shall validate whether the pickup address is within an
+approved service area.
+
+\paragraph{FR-M03-005 — Item Details}
+The system shall allow the requester to provide item category,
+description, quantity, estimated weight, condition, and handling notes.
+
+\paragraph{FR-M03-006 — Item Photographs}
+The system shall allow the requester to upload photographs subject to
+configured file rules.
+
+\paragraph{FR-M03-007 — Preferred Date and Time}
+The system shall allow the requester to select an available preferred
+pickup date or time window.
+
+\paragraph{FR-M03-008 — Urgent Pickup}
+The system shall allow an eligible requester to identify an urgent
+pickup subject to configured approval and pricing rules.
+
+\paragraph{FR-M03-009 — Draft Request}
+The system shall allow a user to save an incomplete request as a draft.
+
+\paragraph{FR-M03-010 — Submit Request}
+The system shall validate and submit a completed request for review or
+automatic processing according to configured rules.
+
+\paragraph{FR-M03-011 — Unique Request Number}
+The system shall assign a unique human-readable reference to each
+submitted request.
+
+\paragraph{FR-M03-012 — Request Review}
+The system shall allow an authorised officer to review the pickup
+request.
+
+\paragraph{FR-M03-013 — Request Approval}
+The system shall allow an authorised officer to approve an eligible
+request.
+
+\paragraph{FR-M03-014 — Request Rejection}
+The system shall allow an authorised officer to reject a request and
+record the reason.
+
+\paragraph{FR-M03-015 — Request Correction}
+The system shall allow an authorised officer to return a request to the
+requester for correction.
+
+\paragraph{FR-M03-016 — Fee Estimation}
+The system shall calculate a provisional pickup fee using approved fee
+rules where the service is chargeable.
+
+\paragraph{FR-M03-017 — Fee Confirmation}
+The system shall display the applicable fee before the requester
+confirms a chargeable service.
+
+\paragraph{FR-M03-018 — Schedule Request}
+The system shall link an approved pickup request to a collection
+schedule.
+
+\paragraph{FR-M03-019 — Request Rescheduling}
+The system shall allow an authorised user to reschedule an eligible
+request and record the reason.
+
+\paragraph{FR-M03-020 — Request Cancellation}
+The system shall allow the requester or an authorised officer to cancel
+an eligible request.
+
+\paragraph{FR-M03-021 — Cancellation Restriction}
+The system shall prevent ordinary cancellation after collection has
+been completed or after a configured non-cancellable state.
+
+\paragraph{FR-M03-022 — Request Status}
+The system shall maintain the pickup status using approved values such
+as Draft, Submitted, Under Review, Approved, Scheduled, Assigned, In
+Progress, Collected, Failed, Cancelled, and Completed.
+
+\paragraph{FR-M03-023 — Status Timeline}
+The system shall display a chronological request-status timeline to
+authorised users.
+
+\paragraph{FR-M03-024 — Request Tracking}
+The requester shall be able to track the current permitted status of the
+request.
+
+\paragraph{FR-M03-025 — Pickup Contact}
+The system shall store an authorised pickup contact and instructions.
+
+\paragraph{FR-M03-026 — Multi-Location Organisation Request}
+The system shall allow an eligible organisation to create requests for
+approved branches or operating locations.
+
+\paragraph{FR-M03-027 — Bulk Request}
+The system shall allow an eligible organisation to submit a bulk pickup
+request with multiple item categories.
+
+\paragraph{FR-M03-028 — Duplicate Detection}
+The system shall warn the user when a potentially duplicate active
+request exists for the same user, location, and period.
+
+\paragraph{FR-M03-029 — Request Notifications}
+The system shall issue configured notifications for submission,
+approval, rejection, scheduling, assignment, rescheduling,
+cancellation, and completion.
+
+\paragraph{FR-M03-030 — Request History}
+The system shall allow authorised users to view historical pickup
+requests.
+
+\paragraph{FR-M03-031 — Service Rating}
+The system shall allow the requester to rate an eligible completed
+pickup.
+
+\paragraph{FR-M03-032 — Complaint Linkage}
+The system shall allow the requester to create a support ticket linked
+to the pickup request.
+
+\paragraph{FR-M03-033 — Collection Evidence Linkage}
+The system shall display permitted collection evidence after collection
+is recorded.
+
+\paragraph{FR-M03-034 — Pickup Report}
+The system shall allow authorised users to generate pickup request
+reports by period, status, location, category, organisation, and
+assigned provider.
+
+\paragraph{FR-M03-035 — Pickup Audit}
+The system shall audit approval, rejection, fee change, scheduling,
+assignment, cancellation, failure, and completion events.
+
+\subsection{Principal Workflow: Create and Approve Pickup}
+
+\begin{enumerate}
+    \item The user selects Request Pickup.
+    \item The system displays the pickup form.
+    \item The user selects or enters the pickup location.
+    \item The user records item details and photographs.
+    \item The user selects a preferred schedule.
+    \item The system validates service-area eligibility.
+    \item The system calculates any provisional fee.
+    \item The user confirms and submits the request.
+    \item The system assigns a unique request number.
+    \item An authorised officer reviews the request.
+    \item The officer approves, rejects, or requests correction.
+    \item The system records the decision and notifies the requester.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item A request shall include at least one item.
+    \item The pickup date shall not be in the past.
+    \item The location shall be within an active service area unless an
+    authorised override is recorded.
+    \item Uploaded files shall comply with permitted size and type.
+    \item A cancelled request shall not remain in an active schedule.
+    \item Completed requests shall not be edited as ordinary active
+    requests.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M03-001}
+An eligible user can submit a valid pickup request.
+
+\paragraph{AC-M03-002}
+The system rejects an incomplete request and identifies the missing
+fields.
+
+\paragraph{AC-M03-003}
+An authorised officer can approve or reject a submitted request.
+
+\paragraph{AC-M03-004}
+The requester can view the current status and status history.
+
+\paragraph{AC-M03-005}
+A cancelled request is removed from active assignment and scheduling.
+
+\paragraph{AC-M03-006}
+All approval, scheduling, cancellation, and completion events are
+auditable.
+
+% =========================================================
+% MODULE 4
+% =========================================================
+
+\section{Module 4: E-Waste Inventory Management}
+\label{sec:module-4-inventory}
+
+\subsection{Purpose}
+
+This module shall maintain complete inventory records for collected
+electronic-waste items, components, containers, and batches throughout
+their lifecycle.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Collector;
+    \item Collection Centre Operator;
+    \item Technician;
+    \item Recycler;
+    \item Inventory Officer;
+    \item Administrator;
+    \item Environmental Officer.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M04-001 — Register Inventory Item}
+The system shall allow an authorised user to register a collected
+e-waste item.
+
+\paragraph{FR-M04-002 — Immutable Item Identifier}
+The system shall assign an immutable internal identifier to each item.
+
+\paragraph{FR-M04-003 — Item Reference Number}
+The system shall assign a readable inventory reference.
+
+\paragraph{FR-M04-004 — Item Source}
+The system shall record the pickup, organisation, donor, or other source
+from which the item originated.
+
+\paragraph{FR-M04-005 — Item Category}
+The system shall record the configured e-waste category and subcategory.
+
+\paragraph{FR-M04-006 — Item Description}
+The system shall store brand, model, serial number, colour, device type,
+and other available identifying details.
+
+\paragraph{FR-M04-007 — Serial Number Search}
+The system shall allow authorised users to search by available serial
+number.
+
+\paragraph{FR-M04-008 — Item Quantity}
+The system shall record quantity and applicable unit.
+
+\paragraph{FR-M04-009 — Item Weight}
+The system shall record measured or estimated weight and identify the
+measurement type.
+
+\paragraph{FR-M04-010 — Weight Evidence}
+The system shall store the measuring device or evidence reference where
+required.
+
+\paragraph{FR-M04-011 — Item Condition}
+The system shall record the current approved condition status.
+
+\paragraph{FR-M04-012 — Current Location}
+The system shall record the current facility, storage zone, vehicle, or
+authorised custody location.
+
+\paragraph{FR-M04-013 — Storage Zone Assignment}
+The system shall allow a collection-centre operator to assign an item to
+an approved storage zone.
+
+\paragraph{FR-M04-014 — Item Photographs}
+The system shall support authorised item photographs.
+
+\paragraph{FR-M04-015 — Item Status}
+The system shall maintain approved inventory states such as Received,
+Awaiting Assessment, Stored, Assigned to Repair, Under Repair,
+Refurbished, Assigned to Recycling, Recycled, Donated, Sold,
+Transferred, Hazardous Treatment, Disposed, or Closed.
+
+\paragraph{FR-M04-016 — State Transition Validation}
+The system shall reject an inventory-state transition that is not
+permitted by the approved lifecycle model.
+
+\paragraph{FR-M04-017 — Item Movement}
+The system shall record every movement between approved facilities,
+storage zones, vehicles, or responsible parties.
+
+\paragraph{FR-M04-018 — Batch Assignment}
+The system shall allow authorised users to assign eligible items to a
+processing or transport batch.
+
+\paragraph{FR-M04-019 — Batch Removal}
+The system shall allow removal from an unprocessed batch where the actor
+is authorised and a reason is recorded.
+
+\paragraph{FR-M04-020 — Duplicate Item Detection}
+The system shall warn authorised users about potential duplicate items
+based on serial number, source, category, description, and collection
+event.
+
+\paragraph{FR-M04-021 — Inventory Search}
+The system shall support searching and filtering by reference, QR code,
+serial number, category, condition, status, facility, storage zone,
+source, batch, and date.
+
+\paragraph{FR-M04-022 — Inventory Count}
+The system shall calculate inventory counts and weight totals using
+defined filter criteria.
+
+\paragraph{FR-M04-023 — Capacity Update}
+The system shall update relevant facility or storage-zone capacity after
+approved check-in, check-out, transfer, processing, or closure.
+
+\paragraph{FR-M04-024 — Inventory Reservation}
+The system shall allow an authorised workflow to reserve eligible items
+for repair, recycling, donation, sale, or transfer.
+
+\paragraph{FR-M04-025 — Reservation Conflict}
+The system shall prevent an item from being reserved by incompatible
+active workflows.
+
+\paragraph{FR-M04-026 — Inventory Adjustment}
+The system shall allow authorised inventory adjustments only with a
+reason, previous value, new value, actor, and approval where required.
+
+\paragraph{FR-M04-027 — Missing Item Report}
+The system shall allow an authorised user to report a missing,
+unlocated, or damaged item.
+
+\paragraph{FR-M04-028 — Inventory Reconciliation}
+The system shall support physical inventory reconciliation against
+system records.
+
+\paragraph{FR-M04-029 — Inventory History}
+The system shall display the complete item history to authorised users.
+
+\paragraph{FR-M04-030 — Inventory Export}
+The system shall allow authorised export of filtered inventory records.
+
+\paragraph{FR-M04-031 — Inventory Certificate Linkage}
+The system shall link applicable repair, recycling, transfer, donation,
+sale, hazardous-treatment, or disposal certificates to the item.
+
+\paragraph{FR-M04-032 — Data Retention}
+The system shall retain closed inventory records according to the
+approved retention schedule.
+
+\paragraph{FR-M04-033 — Inventory Audit}
+The system shall audit item registration, weight changes, location
+changes, state changes, batch assignment, adjustment, and closure.
+
+\subsection{Principal Workflow: Item Receiving}
+
+\begin{enumerate}
+    \item The authorised operator scans or selects the relevant pickup
+    or transport record.
+    \item The operator confirms the received item.
+    \item The system creates or retrieves the item record.
+    \item The operator verifies identifying details.
+    \item The operator records measured weight and condition.
+    \item The system assigns or confirms the item identifier and QR
+    code.
+    \item The operator selects the storage zone.
+    \item The system records the receiving and custody event.
+    \item The system updates facility capacity and item status.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item An item shall have only one active current location.
+    \item An item shall not belong to incompatible active batches.
+    \item Weight shall use an approved positive numeric value and unit.
+    \item Closed items shall not return to an active state without
+    authorised reopening.
+    \item Inventory adjustments shall not replace original audit
+    history.
+    \item Hazardous items shall use approved hazardous storage.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M04-001}
+An authorised operator can register and locate an item.
+
+\paragraph{AC-M04-002}
+Every item receives an immutable identifier.
+
+\paragraph{AC-M04-003}
+The system prevents incompatible active reservations.
+
+\paragraph{AC-M04-004}
+Item status, location, custody, and processing history are traceable.
+
+\paragraph{AC-M04-005}
+Filtered inventory totals reconcile with the underlying records.
+
+% =========================================================
+% MODULE 5
+% =========================================================
+
+\section{Module 5: E-Waste Classification and Assessment}
+\label{sec:module-5-assessment}
+
+\subsection{Purpose}
+
+This module shall support structured classification, condition
+assessment, hazard identification, data-sensitivity assessment,
+repairability, reusability, treatment recommendation, valuation, and
+approval of electronic-waste items.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Collection Centre Operator;
+    \item Assessment Officer;
+    \item Repair Technician;
+    \item Recycler;
+    \item Environmental Officer;
+    \item Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The item exists in inventory.
+    \item The item has been received at an approved location.
+    \item The assessor is authorised for the applicable item category.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M05-001 — Create Assessment}
+The system shall allow an authorised assessor to create an assessment
+for an eligible item.
+
+\paragraph{FR-M05-002 — Assessment Identifier}
+The system shall assign a unique identifier to each assessment.
+
+\paragraph{FR-M05-003 — Category Classification}
+The system shall allow the assessor to classify the item using approved
+categories and subcategories.
+
+\paragraph{FR-M05-004 — Condition Assessment}
+The system shall allow the assessor to record the item's physical and
+functional condition.
+
+\paragraph{FR-M05-005 — Working Status}
+The system shall record whether the item is working, partially working,
+not working, unsafe to power, or not tested.
+
+\paragraph{FR-M05-006 — Visual Inspection}
+The system shall provide a structured visual-inspection checklist.
+
+\paragraph{FR-M05-007 — Functional Test}
+The system shall allow recording of permitted functional-test results.
+
+\paragraph{FR-M05-008 — Data-Bearing Device Identification}
+The system shall identify whether an item may contain user or
+organisational data.
+
+\paragraph{FR-M05-009 — Data Sanitisation Requirement}
+The system shall flag data-bearing devices for approved sanitisation or
+destruction procedures before reuse, sale, donation, or recycling.
+
+\paragraph{FR-M05-010 — Hazard Identification}
+The system shall allow the assessor to identify batteries, broken
+screens, mercury components, lead-containing parts, damaged capacitors,
+sharp objects, leakage, swelling, fire damage, or other hazards.
+
+\paragraph{FR-M05-011 — Hazard Escalation}
+The system shall route identified hazardous items to the hazardous-waste
+workflow.
+
+\paragraph{FR-M05-012 — Repairability Assessment}
+The system shall record whether the item is repairable.
+
+\paragraph{FR-M05-013 — Reusability Assessment}
+The system shall record whether the item can be reused without repair or
+after minor preparation.
+
+\paragraph{FR-M05-014 — Refurbishment Assessment}
+The system shall record whether the item is suitable for refurbishment.
+
+\paragraph{FR-M05-015 — Recycling Assessment}
+The system shall record whether the item should be dismantled or
+recycled.
+
+\paragraph{FR-M05-016 — Disposal Assessment}
+The system shall record whether the item or residue requires approved
+final disposal.
+
+\paragraph{FR-M05-017 — Treatment Recommendation}
+The system shall allow the assessor to recommend one treatment path:
+Reuse, Repair, Refurbishment, Donation, Resale, Recycling, Hazardous
+Treatment, Return to Owner, or Approved Disposal.
+
+\paragraph{FR-M05-018 — Recommendation Rationale}
+The system shall require a rationale for the selected treatment
+recommendation.
+
+\paragraph{FR-M05-019 — Estimated Repair Cost}
+The system shall allow recording of a provisional repair-cost estimate.
+
+\paragraph{FR-M05-020 — Estimated Recovery Value}
+The system shall allow recording of an estimated resale, reuse, or
+material-recovery value.
+
+\paragraph{FR-M05-021 — Material Composition}
+The system shall allow recording of known or estimated material
+composition.
+
+\paragraph{FR-M05-022 — Assessment Evidence}
+The system shall support photographs, test results, checklists, and
+supporting documents.
+
+\paragraph{FR-M05-023 — Assisted Classification}
+The system may provide AI-assisted category or condition suggestions
+where an approved model is available.
+
+\paragraph{FR-M05-024 — Human Confirmation}
+The system shall require an authorised human assessor to confirm or
+reject an AI-assisted recommendation before it becomes an approved
+treatment decision.
+
+\paragraph{FR-M05-025 — Confidence Information}
+The system shall display available model confidence information for
+assisted predictions.
+
+\paragraph{FR-M05-026 — Assessment Submission}
+The assessor shall be able to submit a completed assessment for review
+or approval.
+
+\paragraph{FR-M05-027 — Assessment Approval}
+An authorised approver shall be able to approve an eligible assessment.
+
+\paragraph{FR-M05-028 — Assessment Rejection}
+An authorised approver shall be able to reject an assessment and record
+the reason.
+
+\paragraph{FR-M05-029 — Assessment Revision}
+The system shall support controlled revision while retaining the
+previous version.
+
+\paragraph{FR-M05-030 — Item Status Update}
+The system shall update the item status after approval of the treatment
+decision.
+
+\paragraph{FR-M05-031 — Workflow Creation}
+The system shall create or enable the appropriate downstream workflow
+after treatment approval.
+
+\paragraph{FR-M05-032 — Assessment Search}
+The system shall allow authorised users to search assessments by item,
+assessor, category, hazard, recommendation, status, and date.
+
+\paragraph{FR-M05-033 — Assessment Report}
+The system shall generate an authorised assessment report.
+
+\paragraph{FR-M05-034 — Assessment Audit}
+The system shall audit assessment creation, revision, submission,
+approval, rejection, and treatment assignment.
+
+\subsection{Principal Workflow: Assess E-Waste Item}
+
+\begin{enumerate}
+    \item The assessor opens an eligible inventory item.
+    \item The system displays known item and source information.
+    \item The assessor completes the inspection checklist.
+    \item The assessor records condition and test results.
+    \item The assessor identifies hazards and data sensitivity.
+    \item The assessor evaluates reuse, repair, refurbishment, and
+    recycling suitability.
+    \item The assessor selects a treatment recommendation.
+    \item The assessor provides the rationale and evidence.
+    \item The assessment is submitted.
+    \item An authorised approver approves or rejects the assessment.
+    \item The system updates the item and initiates the permitted
+    downstream workflow.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item The assessor shall not approve their own assessment where
+    separation of duties is required.
+    \item Hazardous items shall not be routed directly to ordinary
+    storage, sale, or donation.
+    \item Data-bearing devices shall not be released without the
+    required data-sanitisation evidence.
+    \item AI suggestions shall not constitute final approval.
+    \item Only one approved active treatment decision shall exist for
+    an item at a time.
+    \item Revisions shall retain the previous assessment version.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M05-001}
+An authorised assessor can complete and submit an item assessment.
+
+\paragraph{AC-M05-002}
+The system routes a hazardous item into the hazardous-waste workflow.
+
+\paragraph{AC-M05-003}
+A data-bearing device is flagged for sanitisation before release.
+
+\paragraph{AC-M05-004}
+An approved assessment creates the correct downstream workflow.
+
+\paragraph{AC-M05-005}
+Assessment revisions and approval decisions remain traceable. % =========================================================
+% MODULE 6
+% =========================================================
+
+\section{Module 6: QR Code and Traceability Management}
+\label{sec:module-6-qr-traceability}
+
+\subsection{Purpose}
+
+This module shall provide unique QR-code identification, item and batch
+scanning, lifecycle-event recording, chain-of-custody management,
+label replacement, movement verification, and traceability reporting.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Collector;
+    \item Driver;
+    \item Collection Centre Operator;
+    \item Technician;
+    \item Recycler;
+    \item Inventory Officer;
+    \item Environmental Officer;
+    \item Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The user is authenticated and authorised to scan or manage the
+    applicable item or batch.
+    \item The item or batch exists in the EcoTrace inventory.
+    \item The device supports camera access or an approved external
+    scanner.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item The scan is linked to the correct item or batch.
+    \item The relevant lifecycle or custody event is recorded.
+    \item The current location, responsible party, or processing status
+    is updated where the workflow requires it.
+    \item The activity is included in the traceability and audit
+    histories.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M06-001 — Generate Item QR Code}
+The system shall generate a unique QR code for each eligible
+electronic-waste item.
+
+\paragraph{FR-M06-002 — Generate Batch QR Code}
+The system shall generate a unique QR code for each approved transport,
+repair, recycling, recovery, or storage batch.
+
+\paragraph{FR-M06-003 — QR-to-Record Association}
+The system shall associate each active QR code with exactly one
+recognised item or batch record.
+
+\paragraph{FR-M06-004 — QR Content Protection}
+The QR code shall contain only the minimum information required to
+resolve the item or batch and shall not expose unnecessary personal,
+financial, or confidential information.
+
+\paragraph{FR-M06-005 — QR Label Display}
+The system shall display an authorised printable or downloadable QR-code
+label.
+
+\paragraph{FR-M06-006 — QR Label Printing}
+The system shall support printing QR labels in an approved format and
+size.
+
+\paragraph{FR-M06-007 — Scan QR Code}
+The system shall allow an authorised user to scan an item or batch QR
+code using a supported camera or scanner.
+
+\paragraph{FR-M06-008 — Manual Code Entry}
+The system shall allow authorised manual entry of the QR reference when
+camera scanning is unavailable.
+
+\paragraph{FR-M06-009 — QR Resolution}
+The system shall resolve a valid QR code to the corresponding authorised
+item or batch record.
+
+\paragraph{FR-M06-010 — Invalid QR Handling}
+The system shall reject an unknown, corrupted, expired, inactive, or
+unauthorised QR code and display an appropriate message.
+
+\paragraph{FR-M06-011 — Scan Context}
+The system shall record the business context of each controlled scan,
+including receiving, collection, storage, repair, recycling,
+transportation, delivery, transfer, inspection, or closure.
+
+\paragraph{FR-M06-012 — Scan Timestamp}
+The system shall record a trusted timestamp for every accepted scan.
+
+\paragraph{FR-M06-013 — Scan Location}
+The system shall record available location information for scans where
+location evidence is required and permission has been granted.
+
+\paragraph{FR-M06-014 — Scan Actor}
+The system shall record the authenticated user responsible for the scan.
+
+\paragraph{FR-M06-015 — Scan Device Information}
+The system shall record available device or application metadata for
+security-sensitive scans.
+
+\paragraph{FR-M06-016 — Custody Transfer Initiation}
+The system shall allow an authorised sender to initiate a custody
+transfer by scanning the applicable item or batch.
+
+\paragraph{FR-M06-017 — Custody Transfer Acceptance}
+The system shall require the authorised receiving party to confirm
+receipt before custody is transferred.
+
+\paragraph{FR-M06-018 — Transfer Parties}
+The system shall record the sender, receiver, source location,
+destination, item or batch, date, time, and transfer evidence.
+
+\paragraph{FR-M06-019 — Transfer Rejection}
+The system shall allow an authorised receiver to reject a transfer and
+record the reason.
+
+\paragraph{FR-M06-020 — Partial Batch Receipt}
+The system shall support partial batch receipt where the received
+quantity differs from the dispatched quantity.
+
+\paragraph{FR-M06-021 — Quantity Discrepancy}
+The system shall require a discrepancy reason and evidence where the
+received item count or weight differs from the dispatch record.
+
+\paragraph{FR-M06-022 — Lifecycle Event Creation}
+The system shall create a lifecycle event after each approved
+collection, transfer, assessment, repair, recycling, recovery, donation,
+sale, hazardous treatment, or disposal action.
+
+\paragraph{FR-M06-023 — Lifecycle Timeline}
+The system shall display a chronological lifecycle timeline to
+authorised users.
+
+\paragraph{FR-M06-024 — Current Custodian}
+The system shall identify the current authorised custodian of each
+active item or batch.
+
+\paragraph{FR-M06-025 — Current Location}
+The system shall identify the current approved location of each active
+item or batch.
+
+\paragraph{FR-M06-026 — Missing Label Report}
+The system shall allow an authorised user to report a missing, damaged,
+unreadable, or detached QR label.
+
+\paragraph{FR-M06-027 — Replacement QR Code}
+The system shall allow an authorised user to issue a replacement QR code
+without changing the underlying item or batch identifier.
+
+\paragraph{FR-M06-028 — Previous QR Deactivation}
+The system shall deactivate a replaced QR code while retaining its
+history.
+
+\paragraph{FR-M06-029 — Duplicate Label Detection}
+The system shall warn authorised users when the same active QR code is
+scanned in conflicting locations or workflows.
+
+\paragraph{FR-M06-030 — Suspicious Scan Alert}
+The system shall create an alert when a scan indicates an impossible,
+duplicate, unauthorised, or geographically inconsistent lifecycle
+event.
+
+\paragraph{FR-M06-031 — Offline Scan Capture}
+The system may allow controlled offline scan capture where this
+capability is approved.
+
+\paragraph{FR-M06-032 — Offline Scan Synchronisation}
+The system shall synchronise approved offline scans when connectivity
+returns and shall identify conflicts requiring review.
+
+\paragraph{FR-M06-033 — Traceability Search}
+The system shall allow authorised search by QR code, item reference,
+batch reference, serial number, custodian, facility, location, or date.
+
+\paragraph{FR-M06-034 — Traceability Report}
+The system shall generate an authorised traceability report for an item
+or batch.
+
+\paragraph{FR-M06-035 — Traceability Certificate}
+The system shall generate a controlled traceability certificate where
+the applicable lifecycle has been completed and approved.
+
+\paragraph{FR-M06-036 — Public Verification}
+The system may provide a restricted public certificate-verification
+page that exposes only approved non-sensitive information.
+
+\paragraph{FR-M06-037 — QR Access Control}
+The system shall prevent a scanned QR code from bypassing the user's
+normal record-access permissions.
+
+\paragraph{FR-M06-038 — QR Event Audit}
+The system shall audit QR generation, printing, scanning, replacement,
+deactivation, custody transfer, rejection, discrepancy, and certificate
+generation.
+
+\subsection{Principal Workflow: Custody Transfer}
+
+\begin{enumerate}
+    \item The sender opens the approved transfer record.
+    \item The sender scans the item or batch QR code.
+    \item The system verifies the sender's authority and record state.
+    \item The system records the dispatch event.
+    \item The receiver scans the same item or batch upon arrival.
+    \item The receiver verifies quantity, weight, condition, and
+    supporting documentation.
+    \item The receiver accepts or rejects the transfer.
+    \item If accepted, the system updates custodian and location.
+    \item If a discrepancy exists, the system records the discrepancy
+    and creates an exception.
+    \item The system records the complete custody event and audit entry.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item One active QR code shall not resolve to more than one item or
+    batch.
+    \item Replacement QR codes shall remain linked to the original
+    internal identifier.
+    \item A custody transfer shall not complete without authorised
+    receiving confirmation.
+    \item A scan shall not override role, organisation, assignment, or
+    facility permissions.
+    \item Conflicting simultaneous locations shall trigger an
+    exception.
+    \item Offline scans shall not be treated as final until successful
+    synchronisation.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item unreadable or damaged QR code;
+    \item camera permission denied;
+    \item unknown or inactive code;
+    \item conflicting item location;
+    \item receiving quantity discrepancy;
+    \item unauthorised facility;
+    \item duplicate or replayed scan;
+    \item offline synchronisation conflict.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M06-001}
+Every registered item can be assigned a unique QR code.
+
+\paragraph{AC-M06-002}
+Scanning a valid QR code opens only the record information permitted for
+the authenticated user.
+
+\paragraph{AC-M06-003}
+A custody transfer is not completed until an authorised receiver
+confirms receipt.
+
+\paragraph{AC-M06-004}
+A replacement label does not create a duplicate inventory item.
+
+\paragraph{AC-M06-005}
+The item or batch lifecycle timeline displays all approved custody and
+processing events in chronological order.
+
+\paragraph{AC-M06-006}
+Conflicting or suspicious scans produce a reviewable exception and
+audit entry.
+
+% =========================================================
+% MODULE 7
+% =========================================================
+
+\section{Module 7: Collection Scheduling and Dispatch}
+\label{sec:module-7-scheduling-dispatch}
+
+\subsection{Purpose}
+
+This module shall plan, approve, schedule, prioritise, assign, dispatch,
+monitor, reschedule, and close electronic-waste collection jobs.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Administrator;
+    \item Collection Coordinator;
+    \item Dispatcher;
+    \item Collector;
+    \item Driver;
+    \item Fleet Officer;
+    \item Support Agent.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The pickup request is approved or otherwise eligible for
+    scheduling.
+    \item Required service-area, personnel, vehicle, and facility data
+    have been configured.
+    \item The user performing scheduling has the required permission.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item The pickup request is assigned to a valid collection schedule.
+    \item Eligible personnel and vehicles are assigned without
+    prohibited conflicts.
+    \item Relevant users receive dispatch or schedule notifications.
+    \item Schedule history and changes are auditable.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M07-001 — Create Collection Schedule}
+The system shall allow an authorised user to create a collection
+schedule for one or more approved pickup requests.
+
+\paragraph{FR-M07-002 — Schedule Identifier}
+The system shall assign a unique identifier to each collection schedule.
+
+\paragraph{FR-M07-003 — Schedule Date}
+The system shall record the scheduled date and time window.
+
+\paragraph{FR-M07-004 — Priority}
+The system shall allow an authorised user to assign a configured
+priority such as Normal, High, Urgent, or Emergency.
+
+\paragraph{FR-M07-005 — Priority Reason}
+The system shall require a reason when a request is assigned a
+non-standard priority.
+
+\paragraph{FR-M07-006 — Collector Assignment}
+The system shall allow an authorised dispatcher to assign an available
+collector.
+
+\paragraph{FR-M07-007 — Driver Assignment}
+The system shall allow an authorised dispatcher to assign an available
+driver where transport is required.
+
+\paragraph{FR-M07-008 — Vehicle Assignment}
+The system shall allow an authorised dispatcher to assign an eligible
+vehicle.
+
+\paragraph{FR-M07-009 — Collection Company Assignment}
+The system shall allow an approved collection company to be assigned
+where multiple service providers operate.
+
+\paragraph{FR-M07-010 — Facility Destination}
+The system shall assign an approved receiving collection centre or
+facility.
+
+\paragraph{FR-M07-011 — Availability Validation}
+The system shall validate collector, driver, and vehicle availability
+before confirming assignment.
+
+\paragraph{FR-M07-012 — Overlap Prevention}
+The system shall prevent overlapping assignments unless an authorised
+override is recorded.
+
+\paragraph{FR-M07-013 — Vehicle Capacity Validation}
+The system shall compare estimated load with vehicle capacity before
+assignment.
+
+\paragraph{FR-M07-014 — Facility Capacity Validation}
+The system shall warn the dispatcher where the destination facility has
+insufficient configured capacity.
+
+\paragraph{FR-M07-015 — Service Area Validation}
+The system shall ensure that the assigned collector, company, and
+facility are authorised for the pickup location and waste category.
+
+\paragraph{FR-M07-016 — Multi-Request Schedule}
+The system shall support grouping compatible pickup requests into one
+collection schedule.
+
+\paragraph{FR-M07-017 — Schedule Optimisation Input}
+The system shall provide the assigned pickup locations to the route
+optimisation module.
+
+\paragraph{FR-M07-018 — Dispatch Job}
+The system shall allow an authorised dispatcher to release a completed
+schedule to the assigned field team.
+
+\paragraph{FR-M07-019 — Dispatch Notification}
+The system shall notify assigned personnel when a job is dispatched.
+
+\paragraph{FR-M07-020 — Job Acceptance}
+The system shall allow assigned personnel to acknowledge or accept the
+job.
+
+\paragraph{FR-M07-021 — Assignment Rejection}
+The system shall allow assigned personnel to reject an assignment before
+the configured deadline and record the reason.
+
+\paragraph{FR-M07-022 — Reassignment}
+The system shall allow an authorised dispatcher to reassign an eligible
+job.
+
+\paragraph{FR-M07-023 — Schedule Calendar}
+The system shall provide daily, weekly, and monthly schedule views to
+authorised users.
+
+\paragraph{FR-M07-024 — Field Job List}
+The system shall provide assigned users with a list of current and
+upcoming jobs.
+
+\paragraph{FR-M07-025 — Start Job}
+The system shall allow the assigned collector or driver to start an
+eligible job.
+
+\paragraph{FR-M07-026 — Arrival Status}
+The system shall allow the assigned field user to record arrival at the
+pickup location.
+
+\paragraph{FR-M07-027 — Pickup In Progress}
+The system shall allow the assigned collector to place the job in an
+In Progress state.
+
+\paragraph{FR-M07-028 — Collection Evidence}
+The system shall require configured evidence such as photographs,
+customer confirmation, item count, QR scans, or signature before
+collection completion.
+
+\paragraph{FR-M07-029 — Complete Collection}
+The system shall allow an authorised assigned collector to mark the
+collection as collected after all required evidence is present.
+
+\paragraph{FR-M07-030 — Failed Pickup}
+The system shall allow an assigned user to record a failed pickup.
+
+\paragraph{FR-M07-031 — Failure Reason}
+The system shall require a configured reason and supporting notes for a
+failed pickup.
+
+\paragraph{FR-M07-032 — Missed Pickup}
+The system shall automatically identify a scheduled pickup that remains
+unstarted after the configured time threshold.
+
+\paragraph{FR-M07-033 — Reschedule Job}
+The system shall allow an authorised user to reschedule an eligible
+collection.
+
+\paragraph{FR-M07-034 — Cancel Job}
+The system shall allow an authorised user to cancel an eligible
+collection schedule and record the reason.
+
+\paragraph{FR-M07-035 — Customer Notification}
+The system shall notify the customer of schedule confirmation,
+rescheduling, cancellation, expected arrival, and completion.
+
+\paragraph{FR-M07-036 — Dispatch Notes}
+The system shall allow an authorised dispatcher to attach operational
+instructions.
+
+\paragraph{FR-M07-037 — Safety Instructions}
+The system shall display applicable handling and safety instructions to
+assigned field personnel.
+
+\paragraph{FR-M07-038 — Schedule Status}
+The system shall maintain approved schedule states, including Draft,
+Ready, Dispatched, Accepted, En Route, Arrived, In Progress, Collected,
+Failed, Cancelled, and Closed.
+
+\paragraph{FR-M07-039 — Status Transition Validation}
+The system shall enforce the approved schedule-state transition model.
+
+\paragraph{FR-M07-040 — Dispatch Dashboard}
+The system shall provide authorised users with a dashboard showing
+unassigned, scheduled, active, delayed, failed, and completed jobs.
+
+\paragraph{FR-M07-041 — Collection Performance}
+The system shall calculate scheduled, completed, failed, cancelled,
+delayed, and on-time collection indicators.
+
+\paragraph{FR-M07-042 — Schedule Search}
+The system shall support search and filtering by request, collector,
+driver, vehicle, company, location, date, status, priority, and facility.
+
+\paragraph{FR-M07-043 — Schedule Export}
+The system shall support authorised export of filtered schedule data.
+
+\paragraph{FR-M07-044 — Schedule Audit}
+The system shall audit creation, assignment, override, dispatch,
+reassignment, rescheduling, cancellation, failure, and completion.
+
+\subsection{Principal Workflow: Schedule and Dispatch Collection}
+
+\begin{enumerate}
+    \item The dispatcher opens an approved pickup request.
+    \item The system displays available time windows, collectors,
+    drivers, vehicles, and facilities.
+    \item The dispatcher selects the schedule date and priority.
+    \item The dispatcher assigns the collector, driver, vehicle, and
+    destination facility.
+    \item The system validates conflicts, capacity, service area, and
+    authorisation.
+    \item The system saves the schedule.
+    \item The dispatcher reviews the schedule and releases it.
+    \item The system notifies assigned personnel and the customer.
+    \item The field team acknowledges the assignment.
+    \item The system updates the job to Dispatched or Accepted.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Only approved pickup requests shall be scheduled.
+    \item Assigned personnel and vehicles shall be active and eligible.
+    \item Schedule times shall not be in the past.
+    \item Conflicting assignments shall be rejected unless an authorised
+    override exists.
+    \item Completed jobs shall not be returned to ordinary active states
+    without a controlled reopening process.
+    \item Failed jobs shall include a reason.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item no available collector;
+    \item no eligible vehicle;
+    \item insufficient vehicle capacity;
+    \item destination facility capacity warning;
+    \item service-area mismatch;
+    \item customer unavailable;
+    \item vehicle breakdown;
+    \item route disruption;
+    \item failed or missing collection evidence.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M07-001}
+An authorised dispatcher can schedule an approved request using eligible
+resources.
+
+\paragraph{AC-M07-002}
+The system prevents prohibited personnel and vehicle conflicts.
+
+\paragraph{AC-M07-003}
+Assigned field personnel receive the dispatched job.
+
+\paragraph{AC-M07-004}
+A collection cannot be completed without the configured evidence.
+
+\paragraph{AC-M07-005}
+A failed pickup records a reason and appears in the dispatch dashboard.
+
+\paragraph{AC-M07-006}
+All assignment, scheduling, and status changes are auditable.
+
+% =========================================================
+% MODULE 8
+% =========================================================
+
+\section{Module 8: Fleet and Vehicle Management}
+\label{sec:module-8-fleet}
+
+\subsection{Purpose}
+
+This module shall manage vehicles, ownership, capacity, availability,
+drivers, insurance, licensing, inspections, fuel, mileage, maintenance,
+breakdowns, utilisation, and vehicle compliance.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Fleet Officer;
+    \item Driver;
+    \item Administrator;
+    \item Collection Coordinator;
+    \item Maintenance Officer;
+    \item Environmental Officer.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The relevant organisation is approved.
+    \item The user has fleet-management permission.
+    \item Required vehicle categories and compliance document types are
+    configured.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M08-001 — Register Vehicle}
+The system shall allow an authorised user to register a vehicle.
+
+\paragraph{FR-M08-002 — Vehicle Identifier}
+The system shall assign a unique internal vehicle identifier.
+
+\paragraph{FR-M08-003 — Registration Number}
+The system shall record the vehicle registration or licence number.
+
+\paragraph{FR-M08-004 — Vehicle Type}
+The system shall record the configured vehicle type.
+
+\paragraph{FR-M08-005 — Vehicle Ownership}
+The system shall record the owning or operating organisation.
+
+\paragraph{FR-M08-006 — Vehicle Capacity}
+The system shall record approved weight, volume, and item-capacity
+information where applicable.
+
+\paragraph{FR-M08-007 — Supported Waste Categories}
+The system shall record the waste categories the vehicle is permitted to
+transport.
+
+\paragraph{FR-M08-008 — Hazardous Transport Eligibility}
+The system shall record whether the vehicle is approved for hazardous
+transport.
+
+\paragraph{FR-M08-009 — Vehicle Status}
+The system shall maintain states such as Available, Assigned, In
+Transit, Under Inspection, Under Maintenance, Out of Service, Suspended,
+or Retired.
+
+\paragraph{FR-M08-010 — Availability Calendar}
+The system shall maintain vehicle availability by date and time.
+
+\paragraph{FR-M08-011 — Driver Assignment}
+The system shall allow an authorised fleet officer to assign eligible
+drivers to vehicles.
+
+\paragraph{FR-M08-012 — Driver Eligibility}
+The system shall validate the driver's approved class, licence status,
+organisation membership, and operational status.
+
+\paragraph{FR-M08-013 — Insurance Record}
+The system shall store vehicle insurance information and supporting
+documents.
+
+\paragraph{FR-M08-014 — Licence Record}
+The system shall store vehicle licensing and registration documents.
+
+\paragraph{FR-M08-015 — Expiry Monitoring}
+The system shall monitor insurance, inspection, licence, and permit
+expiry dates.
+
+\paragraph{FR-M08-016 — Expiry Notification}
+The system shall notify authorised users before configured document
+expiry thresholds.
+
+\paragraph{FR-M08-017 — Expired Vehicle Restriction}
+The system shall prevent assignment of a vehicle with expired required
+documentation unless an authorised legal override exists.
+
+\paragraph{FR-M08-018 — Vehicle Inspection}
+The system shall support pre-trip, periodic, and special vehicle
+inspection checklists.
+
+\paragraph{FR-M08-019 — Inspection Defects}
+The system shall allow recording of inspection defects, severity, and
+required action.
+
+\paragraph{FR-M08-020 — Unsafe Vehicle Restriction}
+The system shall prevent assignment of a vehicle classified as unsafe or
+out of service.
+
+\paragraph{FR-M08-021 — Mileage Recording}
+The system shall record odometer or mileage readings.
+
+\paragraph{FR-M08-022 — Mileage Validation}
+The system shall reject a new odometer reading lower than the previous
+approved reading unless a controlled correction is recorded.
+
+\paragraph{FR-M08-023 — Fuel Record}
+The system shall record fuel purchases, quantity, cost, supplier, date,
+vehicle, and mileage where applicable.
+
+\paragraph{FR-M08-024 — Fuel Consumption}
+The system shall calculate fuel-consumption indicators from approved
+fuel and distance records.
+
+\paragraph{FR-M08-025 — Maintenance Schedule}
+The system shall support time-based, mileage-based, and condition-based
+maintenance schedules.
+
+\paragraph{FR-M08-026 — Maintenance Work Order}
+The system shall allow an authorised user to create a maintenance work
+order.
+
+\paragraph{FR-M08-027 — Maintenance Details}
+The system shall record service type, provider, parts, labour, cost,
+start date, completion date, and notes.
+
+\paragraph{FR-M08-028 — Maintenance Completion}
+The system shall require authorised confirmation before returning a
+vehicle to Available status.
+
+\paragraph{FR-M08-029 — Breakdown Report}
+The system shall allow a driver or authorised user to report a vehicle
+breakdown.
+
+\paragraph{FR-M08-030 — Breakdown Location}
+The system shall record available breakdown location information.
+
+\paragraph{FR-M08-031 — Breakdown Response}
+The system shall allow an authorised fleet officer to assign recovery,
+repair, replacement, or trip reassignment actions.
+
+\paragraph{FR-M08-032 — Accident Linkage}
+The system shall allow a vehicle to be linked to an incident or safety
+record.
+
+\paragraph{FR-M08-033 — Vehicle Document Upload}
+The system shall support secure upload and controlled access to vehicle
+documents.
+
+\paragraph{FR-M08-034 — Vehicle Search}
+The system shall support search by identifier, registration, type,
+organisation, driver, status, capacity, and compliance state.
+
+\paragraph{FR-M08-035 — Vehicle History}
+The system shall display assignment, trip, inspection, fuel,
+maintenance, breakdown, incident, and status history.
+
+\paragraph{FR-M08-036 — Utilisation Calculation}
+The system shall calculate vehicle utilisation using approved assignment
+and availability records.
+
+\paragraph{FR-M08-037 — Fleet Dashboard}
+The system shall provide fleet indicators including available vehicles,
+assigned vehicles, out-of-service vehicles, expiring documents,
+maintenance due, and utilisation.
+
+\paragraph{FR-M08-038 — Vehicle Retirement}
+The system shall allow an authorised user to retire an eligible vehicle
+while retaining its historical records.
+
+\paragraph{FR-M08-039 — Fleet Export}
+The system shall allow authorised export of filtered fleet and vehicle
+records.
+
+\paragraph{FR-M08-040 — Fleet Audit}
+The system shall audit vehicle registration, capacity changes,
+assignments, inspections, compliance changes, maintenance, breakdowns,
+and retirement.
+
+\subsection{Principal Workflow: Register and Approve Vehicle}
+
+\begin{enumerate}
+    \item The fleet officer selects Register Vehicle.
+    \item The system displays the vehicle form.
+    \item The officer records ownership, registration, type, capacity,
+    and supported waste categories.
+    \item The officer uploads insurance, licence, and inspection
+    documents.
+    \item The system validates required fields and dates.
+    \item The vehicle is saved in a pending or inactive state.
+    \item An authorised approver verifies the documentation.
+    \item The vehicle is approved and set to Available if eligible.
+    \item The system records the approval and audit event.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Vehicle registration numbers shall satisfy configured
+    uniqueness rules.
+    \item Capacity values shall be positive.
+    \item Expired mandatory documents shall restrict assignment.
+    \item Unsafe vehicles shall not be assigned.
+    \item A vehicle shall not be assigned to overlapping trips without
+    approved override.
+    \item Retired vehicles shall not return to active service without a
+    controlled reactivation process.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M08-001}
+An authorised fleet officer can register and approve an eligible
+vehicle.
+
+\paragraph{AC-M08-002}
+A vehicle with expired mandatory documentation cannot be assigned.
+
+\paragraph{AC-M08-003}
+An unsafe or out-of-service vehicle cannot be dispatched.
+
+\paragraph{AC-M08-004}
+The vehicle history displays assignments, maintenance, fuel, and
+compliance events.
+
+\paragraph{AC-M08-005}
+Fleet dashboard totals reconcile with the current vehicle records.
+
+% =========================================================
+% MODULE 9
+% =========================================================
+
+\section{Module 9: Route Optimization and GPS Tracking}
+\label{sec:module-9-route-gps}
+
+\subsection{Purpose}
+
+This module shall provide address geocoding, route planning, multi-stop
+optimisation, navigation, live or periodic location tracking,
+geofencing, estimated arrival, route deviation detection, distance
+calculation, and route-performance analytics.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Dispatcher;
+    \item Collector;
+    \item Driver;
+    \item Fleet Officer;
+    \item Administrator;
+    \item Support Agent.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item A collection or transport schedule exists.
+    \item Pickup and destination locations are available.
+    \item The assigned device has location services where tracking is
+    required.
+    \item The applicable user has granted required permission.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M09-001 — Address Geocoding}
+The system shall convert a valid pickup or facility address into
+geographic coordinates using the configured provider.
+
+\paragraph{FR-M09-002 — Reverse Geocoding}
+The system shall convert available geographic coordinates into a
+readable address where supported.
+
+\paragraph{FR-M09-003 — Manual Map Selection}
+The system shall allow an authorised user to select or correct a
+location using a map.
+
+\paragraph{FR-M09-004 — Location Validation}
+The system shall validate that a selected pickup location is within the
+permitted service area.
+
+\paragraph{FR-M09-005 — Route Creation}
+The system shall create a route between approved origin, stop, and
+destination locations.
+
+\paragraph{FR-M09-006 — Multi-Stop Route}
+The system shall support routes containing multiple pickup or delivery
+stops.
+
+\paragraph{FR-M09-007 — Stop Optimisation}
+The system shall provide an optimised stop order using configured
+distance, time, priority, capacity, and service-window constraints.
+
+\paragraph{FR-M09-008 — Manual Reordering}
+The system shall allow an authorised dispatcher to manually reorder
+route stops and record the reason where required.
+
+\paragraph{FR-M09-009 — Route Distance}
+The system shall calculate estimated route distance.
+
+\paragraph{FR-M09-010 — Route Duration}
+The system shall calculate estimated route duration.
+
+\paragraph{FR-M09-011 — Estimated Arrival}
+The system shall calculate an estimated arrival time for each stop where
+supported.
+
+\paragraph{FR-M09-012 — Route Map}
+The system shall display the route and stops on a map.
+
+\paragraph{FR-M09-013 — Navigation Launch}
+The system shall allow an authorised field user to launch supported
+navigation.
+
+\paragraph{FR-M09-014 — Current Location}
+The system shall display the user's available current location when
+permission is granted.
+
+\paragraph{FR-M09-015 — Location Tracking}
+The system shall support live or periodic location updates for active
+collection and transport operations according to the approved privacy
+and battery policy.
+
+\paragraph{FR-M09-016 — Tracking Start}
+The system shall begin operational tracking only after the relevant job
+or trip is started.
+
+\paragraph{FR-M09-017 — Tracking Stop}
+The system shall stop routine operational tracking after the job or trip
+is completed, cancelled, or ended.
+
+\paragraph{FR-M09-018 — Tracking Consent Notice}
+The system shall inform applicable users when operational location
+tracking is active.
+
+\paragraph{FR-M09-019 — Location Timestamp}
+The system shall record the timestamp associated with each accepted
+location update.
+
+\paragraph{FR-M09-020 — Location Accuracy}
+The system shall record available location accuracy information.
+
+\paragraph{FR-M09-021 — Geofence Definition}
+The system shall support configured geofences around pickup locations,
+facilities, service areas, and approved routes.
+
+\paragraph{FR-M09-022 — Arrival Detection}
+The system shall identify arrival within an approved geofence where
+supported.
+
+\paragraph{FR-M09-023 — Departure Detection}
+The system shall identify departure from an approved geofence where
+supported.
+
+\paragraph{FR-M09-024 — Route Deviation}
+The system shall detect a configured route deviation during an active
+job or trip.
+
+\paragraph{FR-M09-025 — Deviation Alert}
+The system shall notify the assigned user or dispatcher of a significant
+route deviation.
+
+\paragraph{FR-M09-026 — Deviation Reason}
+The system shall allow the assigned user to record a route-deviation
+reason.
+
+\paragraph{FR-M09-027 — Delayed Arrival}
+The system shall identify when the expected arrival is later than the
+configured tolerance.
+
+\paragraph{FR-M09-028 — Customer ETA Notification}
+The system shall notify the customer of a permitted estimated arrival
+window where configured.
+
+\paragraph{FR-M09-029 — Route Recalculation}
+The system shall allow route recalculation when a stop is added,
+cancelled, completed, delayed, or made unavailable.
+
+\paragraph{FR-M09-030 — Offline Map Limitation}
+The system shall clearly identify when live map, traffic, or routing
+information is unavailable.
+
+\paragraph{FR-M09-031 — Manual Arrival Confirmation}
+The system shall allow authorised manual arrival confirmation where
+automatic geofence detection is unavailable.
+
+\paragraph{FR-M09-032 — Service Coverage Map}
+The system shall display configured service areas to authorised users.
+
+\paragraph{FR-M09-033 — Facility Locator}
+The system shall allow users to locate approved collection centres or
+facilities.
+
+\paragraph{FR-M09-034 — Route History}
+The system shall retain permitted route, stop, arrival, departure,
+distance, duration, and deviation history.
+
+\paragraph{FR-M09-035 — Route Performance}
+The system shall calculate route performance using approved distance,
+duration, stop-completion, deviation, and on-time metrics.
+
+\paragraph{FR-M09-036 — Map Provider Failure}
+The system shall preserve the underlying pickup, trip, and custody
+records when the map provider is unavailable.
+
+\paragraph{FR-M09-037 — Location Privacy}
+The system shall restrict live and historical location data to
+authorised users and approved operational purposes.
+
+\paragraph{FR-M09-038 — Route Export}
+The system shall support authorised export of route-performance data.
+
+\paragraph{FR-M09-039 — Route Audit}
+The system shall audit route creation, manual override, deviation,
+recalculation, location-access exception, and trip closure.
+
+\subsection{Principal Workflow: Optimise Collection Route}
+
+\begin{enumerate}
+    \item The dispatcher opens a collection schedule containing
+    multiple approved stops.
+    \item The system retrieves available coordinates and time windows.
+    \item The system validates service-area and destination data.
+    \item The route provider calculates available route options.
+    \item The system applies configured priority and capacity
+    constraints.
+    \item The system displays the proposed stop order.
+    \item The dispatcher accepts or adjusts the route.
+    \item The system records the approved route and expected times.
+    \item Assigned field personnel receive the route.
+    \item The system monitors route progress after the job begins.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Routes shall contain valid approved locations.
+    \item Live tracking shall not occur outside approved operational
+    conditions.
+    \item Route deviation shall not automatically cancel a job.
+    \item Estimated arrival shall be identified as an estimate.
+    \item Location history shall follow access and retention rules.
+    \item Manual location changes shall be auditable.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item location permission denied;
+    \item GPS unavailable;
+    \item inaccurate coordinates;
+    \item map-provider failure;
+    \item no route found;
+    \item road closure;
+    \item service-area mismatch;
+    \item connectivity loss;
+    \item battery-saving restrictions.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M09-001}
+The system can create a route between valid approved locations.
+
+\paragraph{AC-M09-002}
+The system can optimise a compatible multi-stop collection schedule.
+
+\paragraph{AC-M09-003}
+Location tracking begins and ends according to the active job state.
+
+\paragraph{AC-M09-004}
+A significant route deviation generates a visible operational alert.
+
+\paragraph{AC-M09-005}
+Map-provider failure does not corrupt or delete the underlying job
+records.
+
+\paragraph{AC-M09-006}
+Only authorised users can access live or historical route information.
+
+% =========================================================
+% MODULE 10
+% =========================================================
+
+\section{Module 10: Collection Centre Management}
+\label{sec:module-10-collection-centre}
+
+\subsection{Purpose}
+
+This module shall manage approved collection centres, operating hours,
+services, accepted categories, personnel, receiving, weighing,
+inspection, storage zones, capacity, inventory movement, dispatch,
+safety checks, and facility performance.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Collection Centre Operator;
+    \item Collection Centre Manager;
+    \item Inventory Officer;
+    \item Driver;
+    \item Collector;
+    \item Administrator;
+    \item Environmental Officer;
+    \item Safety Officer.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The organisation and facility are registered.
+    \item Required facility documents and licences are available.
+    \item The user is assigned to the applicable centre or has approved
+    oversight permission.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M10-001 — Register Collection Centre}
+The system shall allow an authorised user to register a collection
+centre.
+
+\paragraph{FR-M10-002 — Centre Identifier}
+The system shall assign a unique internal identifier to each centre.
+
+\paragraph{FR-M10-003 — Centre Profile}
+The system shall record centre name, organisation, address, coordinates,
+contacts, operating status, and responsible manager.
+
+\paragraph{FR-M10-004 — Operating Hours}
+The system shall record standard and exceptional operating hours.
+
+\paragraph{FR-M10-005 — Accepted Categories}
+The system shall record the e-waste categories the centre is approved to
+receive.
+
+\paragraph{FR-M10-006 — Service Types}
+The system shall record supported services such as receiving, temporary
+storage, assessment, repair, recycling, hazardous storage, or transfer.
+
+\paragraph{FR-M10-007 — Facility Licence}
+The system shall store required licence, permit, and certification
+records.
+
+\paragraph{FR-M10-008 — Licence Expiry Monitoring}
+The system shall monitor facility document expiry dates.
+
+\paragraph{FR-M10-009 — Centre Approval}
+The system shall require authorised approval before a new centre becomes
+operational.
+
+\paragraph{FR-M10-010 — Centre Suspension}
+The system shall allow an authorised administrator or regulator to
+suspend a centre and record the reason.
+
+\paragraph{FR-M10-011 — Suspended Centre Restriction}
+The system shall prevent new receiving or dispatch assignments to a
+suspended centre except for authorised corrective actions.
+
+\paragraph{FR-M10-012 — Staff Assignment}
+The system shall allow authorised assignment of eligible staff to the
+centre.
+
+\paragraph{FR-M10-013 — Storage Zone Creation}
+The system shall allow the centre manager to define storage zones.
+
+\paragraph{FR-M10-014 — Storage Zone Category}
+The system shall define permitted waste categories and hazard classes
+for each storage zone.
+
+\paragraph{FR-M10-015 — Storage Capacity}
+The system shall record configured quantity, weight, or volume capacity
+for each zone and centre.
+
+\paragraph{FR-M10-016 — Current Capacity}
+The system shall calculate current occupied and available capacity.
+
+\paragraph{FR-M10-017 — Capacity Warning}
+The system shall issue a warning when configured capacity thresholds are
+reached.
+
+\paragraph{FR-M10-018 — Capacity Restriction}
+The system shall prevent ordinary receiving beyond an approved hard
+capacity limit unless an authorised override is recorded.
+
+\paragraph{FR-M10-019 — Receive Delivery}
+The system shall allow an authorised operator to receive a scheduled
+delivery.
+
+\paragraph{FR-M10-020 — Delivery Verification}
+The system shall verify the transport record, driver, vehicle, source,
+destination, item or batch, and expected quantity.
+
+\paragraph{FR-M10-021 — QR Receiving}
+The system shall allow the operator to scan item or batch QR codes during
+receiving.
+
+\paragraph{FR-M10-022 — Receiving Weight}
+The system shall record measured receiving weight and unit.
+
+\paragraph{FR-M10-023 — Receiving Condition}
+The system shall record visible condition, damage, packaging, leakage,
+or safety concerns.
+
+\paragraph{FR-M10-024 — Delivery Discrepancy}
+The system shall record missing items, excess items, weight differences,
+damaged goods, or documentation discrepancies.
+
+\paragraph{FR-M10-025 — Delivery Acceptance}
+The system shall allow the operator to accept an eligible complete or
+partial delivery.
+
+\paragraph{FR-M10-026 — Delivery Rejection}
+The system shall allow the operator to reject an ineligible delivery and
+record the reason.
+
+\paragraph{FR-M10-027 — Storage Assignment}
+The system shall require accepted items to be assigned to an approved
+storage zone.
+
+\paragraph{FR-M10-028 — Item Check-In}
+The system shall record item or batch check-in after receiving
+acceptance.
+
+\paragraph{FR-M10-029 — Internal Movement}
+The system shall allow authorised movement between storage zones.
+
+\paragraph{FR-M10-030 — Internal Movement Validation}
+The system shall verify that the destination zone is permitted for the
+item category and hazard class.
+
+\paragraph{FR-M10-031 — Item Check-Out}
+The system shall record item or batch check-out for an approved
+assessment, repair, recycling, transfer, donation, sale, or disposal
+workflow.
+
+\paragraph{FR-M10-032 — Dispatch Preparation}
+The system shall allow authorised users to prepare outgoing transfer
+batches.
+
+\paragraph{FR-M10-033 — Dispatch Verification}
+The system shall verify batch contents, destination, transport record,
+vehicle, driver, and documentation before dispatch.
+
+\paragraph{FR-M10-034 — Dispatch Confirmation}
+The system shall record the authorised release of the outgoing batch.
+
+\paragraph{FR-M10-035 — Centre Inventory}
+The system shall provide current inventory by category, status, storage
+zone, hazard class, batch, and age.
+
+\paragraph{FR-M10-036 — Ageing Inventory}
+The system shall identify items that exceed configured storage-duration
+thresholds.
+
+\paragraph{FR-M10-037 — Centre Inspection}
+The system shall support operational, safety, environmental, and
+regulatory inspection checklists.
+
+\paragraph{FR-M10-038 — Inspection Findings}
+The system shall record findings, evidence, severity, responsible
+party, and required corrective action.
+
+\paragraph{FR-M10-039 — Safety Checklist}
+The system shall support routine facility safety checklists.
+
+\paragraph{FR-M10-040 — Incident Linkage}
+The system shall allow a centre, storage zone, item, or batch to be
+linked to an incident record.
+
+\paragraph{FR-M10-041 — Centre Closure}
+The system shall support controlled temporary or permanent closure of a
+centre.
+
+\paragraph{FR-M10-042 — Closure Validation}
+The system shall prevent permanent centre closure while unresolved
+inventory, custody, incident, compliance, or financial records remain.
+
+\paragraph{FR-M10-043 — Centre Locator}
+The system shall allow permitted users to locate active public
+collection centres.
+
+\paragraph{FR-M10-044 — Centre Search}
+The system shall support search and filtering by organisation, location,
+service, accepted category, capacity, licence status, and operating
+status.
+
+\paragraph{FR-M10-045 — Centre Dashboard}
+The system shall provide centre indicators including received weight,
+stored items, available capacity, ageing inventory, pending assessment,
+outgoing transfers, discrepancies, incidents, and inspections.
+
+\paragraph{FR-M10-046 — Centre Performance}
+The system shall calculate receiving throughput, storage utilisation,
+processing delay, discrepancy, and transfer-performance indicators.
+
+\paragraph{FR-M10-047 — Centre Report}
+The system shall generate authorised collection-centre reports.
+
+\paragraph{FR-M10-048 — Centre Audit}
+The system shall audit centre registration, approval, capacity changes,
+receiving, rejection, movement, dispatch, inspection, suspension, and
+closure.
+
+\subsection{Principal Workflow: Receive E-Waste Delivery}
+
+\begin{enumerate}
+    \item The operator opens the expected delivery record.
+    \item The system verifies the centre and delivery eligibility.
+    \item The driver presents the transport and custody information.
+    \item The operator scans the batch or item QR codes.
+    \item The operator verifies quantity, weight, condition, and
+    documents.
+    \item The operator records any discrepancy.
+    \item The operator accepts, partially accepts, or rejects the
+    delivery.
+    \item Accepted items are assigned to approved storage zones.
+    \item The system records check-in, location, custodian, capacity,
+    and audit events.
+    \item Relevant parties receive confirmation or discrepancy
+    notification.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item A centre shall receive only approved categories.
+    \item Suspended or closed centres shall not receive ordinary new
+    deliveries.
+    \item Accepted inventory shall be assigned to a valid storage zone.
+    \item Hazardous items shall use approved hazardous storage.
+    \item Capacity limits shall be enforced.
+    \item Dispatch shall not occur without an approved destination and
+    transport record.
+    \item A centre with unresolved inventory shall not be permanently
+    closed.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item unexpected delivery;
+    \item expired centre licence;
+    \item unsupported waste category;
+    \item capacity exceeded;
+    \item quantity or weight discrepancy;
+    \item damaged or hazardous item;
+    \item invalid driver or vehicle;
+    \item missing transfer document;
+    \item QR-code mismatch;
+    \item unavailable approved storage zone.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M10-001}
+An authorised operator can receive and store an eligible delivery.
+
+\paragraph{AC-M10-002}
+The system prevents a centre from receiving an unsupported category.
+
+\paragraph{AC-M10-003}
+Accepted items update inventory, custody, location, and capacity.
+
+\paragraph{AC-M10-004}
+A delivery discrepancy is recorded and linked to the applicable
+transport and custody records.
+
+\paragraph{AC-M10-005}
+A suspended centre cannot receive ordinary new assignments.
+
+\paragraph{AC-M10-006}
+Centre dashboard totals reconcile with the current inventory and
+movement records.

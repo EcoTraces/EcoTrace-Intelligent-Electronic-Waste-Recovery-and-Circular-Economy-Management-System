@@ -1,0 +1,1142 @@
+ \chapter{Introduction}
+\label{chap:introduction}
+
+\section{Background of the Study}
+\label{sec:background}
+
+The rapid development and widespread adoption of information and
+communication technologies have transformed modern society. Electronic
+devices now play an essential role in communication, education,
+healthcare, commerce, governance, transportation, banking, agriculture,
+security, entertainment, and scientific research. Mobile phones,
+computers, printers, televisions, batteries, networking equipment,
+electrical appliances, and related accessories have consequently become
+important tools for individuals and organisations.
+
+Although increased access to electronic equipment produces considerable
+social and economic benefits, the manufacture, consumption, replacement,
+and disposal of these products also generate significant environmental
+and operational challenges. Electronic devices frequently become
+obsolete because of hardware failure, software incompatibility,
+technological advancement, changing consumer preferences, limited repair
+options, or the availability of newer products. Equipment that has
+reached the end of its useful life, or that is discarded by its owner,
+forms part of the waste stream commonly described as electronic waste or
+e-waste.
+
+Electronic waste includes discarded electrical and electronic
+equipment, components, batteries, cables, circuit boards, peripherals,
+and accessories. Typical examples include mobile phones, laptops,
+desktop computers, monitors, televisions, printers, scanners, power
+supplies, batteries, household appliances, networking devices, and
+electronic accessories. The Global E-waste Monitor 2024 reports that
+approximately 62 million tonnes of e-waste were generated globally in
+2022, but only 22.3 percent was documented as formally collected and
+recycled \parencite{gem2024}. This difference between e-waste generation
+and documented recycling demonstrates the need for improved collection,
+traceability, reuse, recycling, and reporting systems.
+
+Electronic waste differs from ordinary municipal waste because it
+contains both recoverable materials and potentially hazardous
+substances. Depending on the product, recoverable materials may include
+copper, aluminium, iron, steel, gold, silver, plastics, glass, lithium,
+cobalt, and reusable electronic components. When managed correctly,
+these materials can be returned to productive use, reducing demand for
+virgin raw materials and creating economic value.
+
+Electronic equipment may also contain substances that can be harmful
+when devices are dismantled, burned, dumped, shredded, heated, or
+chemically processed without appropriate safeguards. The World Health
+Organization identifies lead, mercury, dioxins, and other toxic
+substances among the hazards associated with environmentally unsound
+e-waste practices. It further notes that unsafe processing may
+contaminate air, soil, dust, and water and that children and pregnant
+women are particularly vulnerable to hazardous exposure
+\parencite{whoEwaste2024}.
+
+A conventional linear economy generally follows a pattern in which raw
+materials are extracted, transformed into products, consumed, and
+discarded. This model can contribute to resource depletion, waste
+generation, pollution, and the loss of recoverable value. In contrast,
+the circular economy seeks to retain the usefulness and economic value
+of products, components, and materials for as long as practicable.
+Circular strategies include maintenance, repair, reuse, refurbishment,
+remanufacturing, recycling, and resource recovery.
+
+Applying circular-economy principles to electronic equipment requires
+more than the physical collection of unwanted devices. It requires
+coordinated information about the origin, ownership, condition,
+location, custody, treatment decision, processing history, recovered
+materials, environmental outcome, and final destination of each item or
+batch. Without reliable information management, organisations may be
+unable to determine whether collected devices were repaired, donated,
+sold, recycled, exported, lost, illegally dumped, or disposed of using
+an approved method.
+
+Electronic-waste operations involve multiple stakeholders. These may
+include households, businesses, schools, universities, government
+institutions, waste collectors, drivers, collection companies,
+collection centres, repair technicians, refurbishment facilities,
+recycling companies, material buyers, non-governmental organisations,
+environmental regulators, financial service providers, and system
+administrators. Each stakeholder performs different responsibilities
+and requires access to different information.
+
+A household may need a simple mobile application for requesting a
+pickup, tracking its status, locating a collection centre, receiving
+notifications, and viewing recycling rewards. A business or institution
+may require bulk collection, multiple-site management, invoices,
+certificates, inventory history, and sustainability reports. A
+collector requires assigned jobs, route information, QR-code scanning,
+item verification, photographic evidence, and status updates. A driver
+requires trip details, navigation, load information, vehicle status,
+delivery confirmation, and incident reporting.
+
+Collection-centre personnel require functions for receiving, weighing,
+classifying, storing, locating, grouping, and transferring electronic
+waste. Repair technicians need structured workflows for diagnosis,
+repair estimates, spare parts, repair status, quality control, and
+refurbishment grading. Recycling organisations require batch
+management, dismantling records, material-balance controls, resource
+recovery records, hazardous-waste handling, and recycling certificates.
+Environmental authorities require compliance records, inspection
+information, environmental indicators, audit trails, and controlled
+reports.
+
+Where these processes depend mainly on telephone calls, handwritten
+registers, spreadsheets, social-media messages, or isolated software
+tools, important information may become fragmented. Fragmented
+information can lead to duplicated records, missed collections,
+incorrect assignments, weak inventory control, delayed reports,
+incomplete chain-of-custody evidence, and limited accountability.
+
+Modern digital technologies can improve these processes. Mobile and web
+applications can provide convenient access for different user groups.
+Cloud databases can support centralised information and real-time
+synchronisation. Global Positioning System technology can assist with
+location capture, navigation, vehicle monitoring, service-area
+management, and route planning. Quick Response codes can uniquely
+identify items and support lifecycle traceability. Digital documents and
+certificates can provide structured evidence of recycling, transfer,
+inspection, and compliance activities.
+
+Analytics and business-intelligence tools can also convert operational
+records into useful information. Authorised stakeholders may monitor
+pickup volumes, completion rates, e-waste categories, collection-centre
+capacity, repair outcomes, recycling input, recovered materials,
+hazardous-waste treatment, landfill diversion, financial performance,
+complaints, incidents, and regulatory compliance.
+
+However, technology alone does not guarantee a trustworthy system. A
+production-quality e-waste platform must also define security,
+privacy, accessibility, reliability, data integrity, performance,
+maintainability, backup, recovery, monitoring, and audit requirements.
+The requirements must be clear, consistent, feasible, uniquely
+identified, testable, and traceable from stakeholder need through
+design, implementation, verification, and acceptance.
+
+This Software Requirements Specification is therefore organised in
+accordance with internationally recognised requirements-engineering
+principles. ISO/IEC/IEEE 29148:2018 defines processes and information
+items for engineering system and software requirements throughout the
+lifecycle \parencite{iso29148}. The product-quality requirements in this
+SRS will be organised using ISO/IEC 25010:2023, which defines a product
+quality model for information and communication technology and software
+products \parencite{iso25010}.
+
+The proposed system is
+\textbf{EcoTrace: Intelligent Electronic Waste Recovery and Circular
+Economy Management System}. EcoTrace is conceived as an integrated,
+role-based digital platform that manages the complete electronic-waste
+lifecycle, from the initial pickup request to collection, transportation,
+assessment, repair, refurbishment, recycling, resource recovery,
+reporting, and final disposition.
+
+The platform will consist of mobile, web, and Windows application
+interfaces supported by cloud services. Flutter will be used as the
+principal cross-platform application framework, while approved Firebase
+services will provide authentication, database, storage, notification,
+and related backend capabilities. External services may provide
+mapping, geolocation, email, SMS, and payment functionality.
+
+EcoTrace is structured around thirty production modules:
+
+\begin{enumerate}[label=\arabic*.]
+    \item Authentication and Identity Management;
+    \item User and Organization Management;
+    \item E-Waste Pickup Request Management;
+    \item E-Waste Inventory Management;
+    \item E-Waste Classification and Assessment;
+    \item QR Code and Traceability Management;
+    \item Collection Scheduling and Dispatch;
+    \item Fleet and Vehicle Management;
+    \item Route Optimization and GPS Tracking;
+    \item Collection Centre Management;
+    \item Repair and Refurbishment Management;
+    \item Recycling Process Management;
+    \item Resource Recovery Management;
+    \item Hazardous Waste Management;
+    \item Reverse Logistics Management;
+    \item Recycling Partner and Vendor Management;
+    \item Marketplace and Circular Economy Management;
+    \item Donation and Social Impact Management;
+    \item Rewards and Incentives Management;
+    \item Payment and Billing Management;
+    \item Environmental Impact Management;
+    \item Analytics and Business Intelligence;
+    \item Reporting Management;
+    \item Notification and Communication Management;
+    \item Customer Support and Complaint Management;
+    \item Compliance and Regulatory Management;
+    \item Incident and Safety Management;
+    \item Document Management;
+    \item Audit Trail and Activity Logging; and
+    \item Administration and System Configuration.
+\end{enumerate}
+
+The complete target system is broader than the minimum implementation
+that may be achievable within the final-year project period. The SRS
+therefore distinguishes between the complete product requirements
+baseline and the prioritised deployable release. This distinction allows
+the document to remain a long-term production blueprint while enabling
+the initial implementation to focus on the most important workflows
+before the submission deadline.
+
+The first deployable release should prioritise secure authentication,
+user and organisation management, pickup requests, scheduling,
+collection operations, e-waste inventory, QR-code traceability,
+collection-centre management, recycling workflow, environmental
+reporting, notifications, administration, and audit logging. More
+advanced features may be implemented incrementally without changing the
+overall product vision.
+
+\section{Problem Statement}
+\label{sec:problem-statement}
+
+The growing use and replacement of electronic equipment creates a need
+for reliable mechanisms to collect, identify, transport, assess, repair,
+refurbish, recycle, and account for discarded devices. However,
+electronic-waste management activities are frequently distributed among
+stakeholders that use different processes, records, and communication
+methods.
+
+In a fragmented environment, a household may contact a collector
+directly, a business may maintain an internal spreadsheet, a collection
+centre may use a paper register, and a recycler may produce separate
+processing reports. Because these records are not integrated, it may be
+difficult to reconstruct the complete history of an electronic-waste
+item or batch.
+
+The absence of a centralised platform produces several related problems.
+
+\subsection{Limited Access to Formal Collection Services}
+
+Households, businesses, educational institutions, and government
+agencies may lack a convenient digital channel for requesting
+electronic-waste collection, selecting an appropriate date, describing
+the items, submitting photographs, sharing the pickup location, or
+tracking service status.
+
+This can result in electronic equipment being stored indefinitely,
+mixed with general waste, transferred through undocumented channels, or
+discarded without evidence of responsible treatment.
+
+\subsection{Inefficient Scheduling and Dispatch}
+
+Manual scheduling makes it difficult to coordinate customer requests,
+collector availability, driver availability, vehicle capacity,
+collection-centre capacity, service areas, and route distance.
+Inadequate coordination can lead to delayed pickups, duplicate
+assignments, missed appointments, unnecessary travel, increased fuel
+consumption, and reduced service reliability.
+
+\subsection{Weak Item Identification and Traceability}
+
+Without a unique electronic identifier, collected devices may be
+recorded inconsistently or become difficult to distinguish from similar
+items. A missing or incomplete chain of custody prevents stakeholders
+from determining who received an item, when it was transferred, where it
+was stored, what treatment it received, and what its final outcome was.
+
+This weakness creates opportunities for loss, unauthorised transfer,
+record manipulation, double counting, illegal dumping, and false
+recycling claims.
+
+\subsection{Inadequate Inventory and Storage Control}
+
+Paper registers and disconnected spreadsheets do not provide reliable
+real-time inventory information. Collection centres may be unable to
+determine the number, weight, category, condition, storage location,
+hazard status, custody status, or processing stage of items under their
+control.
+
+Poor inventory visibility may contribute to overcrowded storage,
+misplaced items, unrecorded movements, delayed processing, and
+inaccurate reports.
+
+\subsection{Limited Repair and Refurbishment Management}
+
+Electronic devices that could be repaired or refurbished may be
+dismantled or discarded before a structured technical assessment is
+performed. Existing processes may not consistently record diagnosis,
+repair costs, technician assignments, spare parts, quality-control
+results, refurbishment grades, warranties, donation decisions, or
+resale readiness.
+
+The absence of this information limits product-life extension and
+reduces the circular-economy value of collected equipment.
+
+\subsection{Weak Recycling and Resource-Recovery Records}
+
+Recycling operations require accurate information about input items,
+batch weights, dismantling stages, recovered materials, processing
+losses, hazardous residues, storage locations, buyers, and recycling
+certificates. Where these records are incomplete, organisations cannot
+reliably calculate material-recovery rates or verify whether batch
+outputs are consistent with the recorded inputs.
+
+\subsection{Unsafe Hazardous-Waste Handling}
+
+Batteries, mercury-containing components, lead-containing parts, damaged
+screens, circuit boards, and other hazardous materials require
+appropriate identification, segregation, storage, transport, treatment,
+and disposal. If hazardous items are processed through ordinary
+workflows, workers, communities, and the environment may be exposed to
+avoidable risk.
+
+WHO identifies dumping, open burning, heating, acid processing,
+shredding, and unsafe manual dismantling among practices capable of
+releasing harmful substances from e-waste
+\parencite{whoEwaste2024}. A production system must therefore ensure
+that hazardous items cannot bypass required safety controls.
+
+\subsection{Fragmented Reverse Logistics}
+
+Electronic waste moves in the reverse direction of a conventional
+product supply chain. It travels from the user to a collector, from the
+collector to a collection centre, and from the collection centre to a
+repair facility, recycler, buyer, donation recipient, or approved
+disposal facility.
+
+When these movements are not coordinated, transport documents,
+custody records, delivery evidence, vehicle assignments, and receiving
+confirmations may be incomplete. This weakens accountability and can
+cause disputes between organisations.
+
+\subsection{Inadequate Regulatory and Environmental Reporting}
+
+Regulators and environmental managers require reliable information on
+collection volumes, categories, sources, storage capacity, recycling
+rates, hazardous-waste treatment, inspections, violations, corrective
+actions, licences, certificates, and final destinations.
+
+Manual reports may be delayed, inconsistent, incomplete, or difficult to
+verify against the underlying transactions. Environmental indicators may
+also be misleading when formulas, coefficients, units, reporting
+periods, and source data are not clearly defined.
+
+\subsection{Limited Stakeholder Communication}
+
+Users require timely information about request submission, approval,
+scheduling, collector arrival, collection completion, payments,
+recycling outcomes, rewards, and complaints. Operational personnel
+require notifications about assignments, route changes, capacity
+limitations, incidents, licence expiry, maintenance, and regulatory
+actions.
+
+Dependence on informal communication increases the likelihood of missed
+messages, delayed responses, and inconsistent instructions.
+
+\subsection{Security, Privacy, and Accountability Risks}
+
+An e-waste management platform handles personal data, addresses,
+geolocation, organisation records, photographs, financial transactions,
+documents, licences, safety incidents, and regulatory information.
+Without strong authentication, authorisation, data protection, audit
+logging, and retention controls, unauthorised users may view, alter,
+delete, or export information outside their permitted responsibility.
+
+Administrative and operational actions must therefore be attributable
+to authenticated users. High-risk changes, including role assignment,
+payment adjustment, custody transfer, report publication, certificate
+issuance, and system configuration, require reliable audit evidence.
+
+\subsection{Absence of Integrated Decision Support}
+
+When information is distributed across multiple records, managers cannot
+easily determine collection performance, service demand, recycling
+efficiency, facility utilisation, financial status, complaint trends,
+environmental impact, or compliance risk.
+
+The absence of reliable dashboards and reports limits evidence-based
+planning and makes it difficult to identify operational problems before
+they become severe.
+
+These problems demonstrate the need for a secure, integrated,
+role-based, traceable, and scalable information system. The proposed
+EcoTrace platform will address the identified gaps by connecting all
+major actors and providing controlled workflows for the complete
+electronic-waste lifecycle.
+
+\section{Aim of the Project}
+\label{sec:aim}
+
+The aim of this project is to design and develop
+\textbf{EcoTrace: Intelligent Electronic Waste Recovery and Circular
+Economy Management System}, a secure, accessible, scalable, and
+traceable digital platform that supports the collection,
+transportation, assessment, repair, refurbishment, recycling, resource
+recovery, environmental monitoring, regulatory compliance, and
+administration of electronic waste.
+
+The system is intended to improve operational efficiency, data
+integrity, stakeholder coordination, lifecycle visibility,
+accountability, circular-economy participation, and evidence-based
+decision-making.
+
+\section{Specific Objectives}
+\label{sec:objectives}
+
+The specific objectives are to:
+
+\begin{enumerate}[label=\arabic*.]
+
+    \item design and implement secure authentication, identity
+    verification, account recovery, session management, and account
+    lifecycle controls;
+
+    \item implement user, organisation, branch, staff, role, permission,
+    approval, and service-area management;
+
+    \item provide households, businesses, schools, government
+    institutions, and other authorised users with electronic-waste
+    pickup request and tracking functions;
+
+    \item implement collection scheduling, prioritisation, dispatch,
+    collector assignment, driver assignment, and evidence management;
+
+    \item provide fleet, vehicle, inspection, maintenance, fuel,
+    mileage, and utilisation management;
+
+    \item integrate geolocation, mapping, routing, navigation,
+    geofencing, estimated-arrival, and route-performance capabilities;
+
+    \item register every collected electronic-waste item using a unique
+    system identifier;
+
+    \item implement QR-code generation, scanning, replacement,
+    lifecycle-event recording, and chain-of-custody tracking;
+
+    \item provide electronic-waste classification, condition assessment,
+    hazard identification, repairability assessment, treatment
+    recommendation, and approval;
+
+    \item implement collection-centre receiving, weighing, storage-zone,
+    capacity, inspection, check-in, and check-out management;
+
+    \item support device diagnosis, repair quotation, technician
+    assignment, spare-parts use, quality control, refurbishment grading,
+    warranty, donation, and resale readiness;
+
+    \item support recycling-batch creation, facility assignment,
+    dismantling, material separation, processing stages, loss recording,
+    completion verification, and certification;
+
+    \item record recovered material type, quantity, grade, storage,
+    estimated value, transfer, sale readiness, and recovery efficiency;
+
+    \item provide controlled workflows for hazardous-waste
+    identification, segregation, safety checks, storage, transport,
+    treatment, disposal, and certification;
+
+    \item implement reverse-logistics orders, dispatch, transport
+    status, proof of delivery, receipt confirmation, exceptions, and
+    custody history;
+
+    \item manage recycling partners, repair facilities, vendors,
+    licences, certifications, contracts, capacity, pricing, service
+    areas, service-level agreements, and performance;
+
+    \item provide a controlled marketplace for refurbished devices,
+    reusable components, and recovered materials;
+
+    \item support beneficiary registration, eligibility assessment,
+    approval, allocation, delivery, acceptance, and impact reporting for
+    donated devices;
+
+    \item provide configurable rewards, points, campaigns, referrals,
+    levels, redemption, expiry, leaderboards, and fraud controls;
+
+    \item support fees, invoices, payments, transaction confirmation,
+    refunds, payouts, receipts, and financial reconciliation;
+
+    \item calculate and report approved environmental indicators,
+    including e-waste collected, recycling output, resource recovery,
+    landfill diversion, reuse, hazardous-waste treatment, and estimated
+    emissions or energy benefits;
+
+    \item provide role-based dashboards, trends, key performance
+    indicators, regional analysis, filtering, drill-down, and authorised
+    data export;
+
+    \item generate controlled operational, environmental, financial,
+    regulatory, safety, inventory, and compliance reports;
+
+    \item provide push, email, SMS, and in-application notifications with
+    templates, delivery tracking, retry controls, and communication
+    preferences;
+
+    \item support customer enquiries, complaints, tickets, agent
+    assignment, escalation, resolution, knowledge-base information, and
+    satisfaction feedback;
+
+    \item manage regulators, licences, inspections, compliance
+    checklists, violations, corrective actions, penalties, submissions,
+    and compliance scores;
+
+    \item support incident reporting, immediate response, evidence,
+    investigation, root-cause analysis, corrective action, and closure;
+
+    \item provide secure document upload, metadata, classification,
+    versioning, access control, review, approval, expiry, archival, and
+    retention management;
+
+    \item maintain tamper-resistant audit records of security,
+    administrative, financial, custody, operational, reporting, and
+    configuration activities;
+
+    \item provide centralised administration of master data, workflow
+    rules, fees, service areas, templates, integrations, feature flags,
+    platform health, and maintenance status;
+
+    \item define measurable functional and non-functional requirements
+    that can be traced to design components, implementation artefacts,
+    test cases, and acceptance evidence; and
+
+    \item evaluate the extent to which EcoTrace improves collection
+    efficiency, traceability, recycling management, resource recovery,
+    stakeholder coordination, reporting, security, and environmental
+    accountability.
+
+\end{enumerate}
+
+\section{Research Questions}
+\label{sec:research-questions}
+
+The project seeks to answer the following questions:
+
+\begin{enumerate}[label=\arabic*.]
+
+    \item What operational and information-management weaknesses affect
+    the collection, tracking, treatment, and reporting of electronic
+    waste?
+
+    \item How can a centralised digital platform improve coordination
+    among households, organisations, collectors, drivers, collection
+    centres, technicians, recyclers, and regulators?
+
+    \item How can unique identifiers and QR codes improve item-level
+    traceability and chain-of-custody accountability?
+
+    \item How can collection scheduling, fleet management, GPS, and
+    route information improve field operations?
+
+    \item How can a structured assessment process improve decisions
+    concerning reuse, repair, refurbishment, recycling, hazardous
+    treatment, and final disposal?
+
+    \item How can digital inventory and batch-management controls
+    improve the accuracy of recycling and resource-recovery records?
+
+    \item How can EcoTrace support circular-economy activities,
+    including refurbishment, resale, donation, rewards, and recovered
+    material exchange?
+
+    \item What controls are required to protect personal,
+    organisational, financial, operational, safety, and regulatory data?
+
+    \item What dashboards, reports, and environmental indicators are
+    required for operational and regulatory decision-making?
+
+    \item How can Flutter and Firebase be used to implement a modular,
+    maintainable, and scalable cross-platform system?
+
+    \item What non-functional requirements are necessary to make the
+    system secure, reliable, usable, accessible, performant, and
+    maintainable?
+
+    \item How can the requirements for all thirty modules be verified
+    and traced throughout design, implementation, testing, and
+    acceptance?
+
+\end{enumerate}
+
+\section{Scope of the Project}
+\label{sec:scope}
+
+The scope defines the product boundary for EcoTrace and distinguishes
+the complete target product from capabilities excluded from the initial
+release.
+
+\subsection{Organisational Scope}
+\label{subsec:organisational-scope}
+
+The system is intended to support:
+
+\begin{itemize}
+    \item households and individual electronic-device owners;
+    \item private businesses and commercial organisations;
+    \item schools, colleges, universities, and training institutions;
+    \item government ministries, departments, and agencies;
+    \item registered collection companies and independent collectors;
+    \item authorised drivers and vehicle operators;
+    \item collection centres and temporary storage facilities;
+    \item repair technicians and refurbishment centres;
+    \item recycling companies and material-recovery facilities;
+    \item hazardous-waste handlers and approved disposal facilities;
+    \item marketplace buyers, material buyers, and vendors;
+    \item non-governmental organisations and donation beneficiaries;
+    \item environmental regulators and inspection officers;
+    \item customer-support and finance personnel; and
+    \item platform administrators and technical support personnel.
+\end{itemize}
+
+\subsection{Functional Scope}
+\label{subsec:functional-scope}
+
+The complete target product includes all thirty production modules
+listed in Section~\ref{sec:background}. Each module will be specified in
+detail in Chapter~\ref{chap:functional-requirements} using uniquely
+identified, testable functional requirements.
+
+The functional scope covers:
+
+\begin{itemize}
+    \item identity, authentication, authorisation, and account control;
+    \item user, organisation, branch, staff, and permission management;
+    \item pickup request creation, review, approval, scheduling,
+    rescheduling, cancellation, tracking, and completion;
+    \item item registration, weighing, classification, assessment,
+    inventory, storage, and status management;
+    \item QR-code identification and complete lifecycle traceability;
+    \item collection scheduling, dispatch, field evidence, fleet,
+    vehicle, GPS, route, and trip management;
+    \item collection-centre receiving, inspection, storage, capacity,
+    transfer, and release;
+    \item repair, refurbishment, quality assurance, grading, warranty,
+    donation, and resale;
+    \item recycling batches, dismantling, processing, material balance,
+    losses, recovered materials, and certificates;
+    \item hazardous-waste safety, storage, transfer, treatment, disposal,
+    and certification;
+    \item reverse logistics, partner, vendor, contract, licence, and
+    service-level management;
+    \item marketplace, donation, rewards, payments, billing, and
+    reconciliation;
+    \item environmental indicators, analytics, dashboards, reports, and
+    controlled exports;
+    \item notifications, complaints, customer support, incidents,
+    compliance, and inspections;
+    \item document management, audit trails, system configuration,
+    integration control, and system health monitoring.
+\end{itemize}
+
+\subsection{Platform Scope}
+\label{subsec:platform-scope}
+
+The product will support:
+
+\begin{itemize}
+    \item an Android mobile application;
+    \item a responsive web application;
+    \item a Windows desktop application where required Flutter plugins
+    and integrations are compatible;
+    \item role-specific dashboards and workflows;
+    \item Firebase Authentication;
+    \item Cloud Firestore;
+    \item Firebase Storage;
+    \item Firebase Cloud Messaging;
+    \item protected server-side or cloud functions where privileged
+    processing is required;
+    \item map, geolocation, QR-code, camera, email, SMS, and payment
+    integrations where configured.
+\end{itemize}
+
+\subsection{Geographical Scope}
+\label{subsec:geographical-scope}
+
+The initial implementation is intended for pilot deployment in Sierra
+Leone. The application architecture should nevertheless avoid
+unnecessary assumptions that would prevent future use in other
+countries.
+
+Country-specific requirements such as address formats, currencies,
+languages, environmental regulations, payment providers, retention
+periods, licence types, and reporting obligations should be
+configurable where practicable.
+
+\subsection{Initial Deployable Release}
+\label{subsec:initial-release}
+
+The complete SRS defines the long-term production product. Because the
+final-year project has a fixed submission deadline, the initial
+deployable release shall prioritise:
+
+\begin{enumerate}
+    \item authentication and role-based access control;
+    \item user and organisation management;
+    \item pickup requests;
+    \item collection scheduling and assignment;
+    \item collector and driver operations;
+    \item e-waste inventory;
+    \item QR-code tracking;
+    \item collection-centre receiving and storage;
+    \item basic classification and assessment;
+    \item recycling workflow and resource-recovery records;
+    \item notifications;
+    \item environmental and operational dashboards;
+    \item standard reports;
+    \item administration; and
+    \item audit logging.
+\end{enumerate}
+
+Modules not completed in the initial release shall remain part of the
+approved product roadmap and shall not be represented as implemented
+until they satisfy their defined acceptance criteria.
+
+\subsection{Out-of-Scope Capabilities}
+\label{subsec:out-of-scope}
+
+The following capabilities are excluded from the initial product
+baseline unless they are subsequently approved through formal change
+control:
+
+\begin{itemize}
+    \item autonomous collection vehicles;
+    \item drone-based collection or inspection;
+    \item industrial robotic dismantling or automated physical sorting;
+    \item manufacture of custom IoT sensors or weighing hardware;
+    \item cryptocurrency payments;
+    \item carbon-credit issuance or trading;
+    \item customs management for international hazardous-waste shipment;
+    \item production blockchain deployment;
+    \item automated regulatory approval without authorised human review;
+    \item fully autonomous AI decisions concerning hazardous treatment;
+    \item direct integration with unspecified government databases;
+    \item operation of a physical recycling plant by the software
+    project itself.
+\end{itemize}
+
+\section{Significance of the Project}
+\label{sec:significance}
+
+EcoTrace is significant because it applies computer-science and
+software-engineering methods to a complex environmental and operational
+problem.
+
+\subsection{Significance to Households}
+
+Household users will gain a structured method for requesting e-waste
+collection, providing item details, selecting a location, receiving
+notifications, tracking progress, viewing recycling history, and
+participating in reward programmes.
+
+\subsection{Significance to Businesses and Institutions}
+
+Businesses, educational institutions, and government organisations will
+be able to manage multiple pickup locations, request bulk collection,
+view item and collection histories, download invoices, obtain
+certificates, and generate evidence for internal sustainability
+reporting.
+
+\subsection{Significance to Collection Operations}
+
+Collectors and drivers will receive authorised assignments, route
+information, customer details, item data, QR-code tools, collection
+evidence, trip status, and issue-reporting functions. This can reduce
+informal coordination and improve operational accountability.
+
+\subsection{Significance to Collection Centres}
+
+Collection centres will gain controlled procedures for receiving,
+weighing, identifying, storing, locating, transferring, and releasing
+electronic-waste items. Capacity information can assist managers in
+avoiding excessive storage and planning transfers.
+
+\subsection{Significance to Repair and Refurbishment Facilities}
+
+Technicians will be able to assess devices, document faults, estimate
+costs, record parts, update repair stages, perform quality checks, assign
+refurbishment grades, and determine whether a device should be reused,
+donated, sold, or recycled.
+
+\subsection{Significance to Recycling Companies}
+
+Recycling companies will gain structured records for receiving batches,
+tracking processing stages, recording recovered materials, identifying
+losses, handling hazardous components, calculating recovery performance,
+and issuing controlled certificates.
+
+\subsection{Significance to Environmental Authorities}
+
+Authorised officers will be able to monitor licences, inspections,
+violations, corrective actions, hazardous-waste treatment, recycling
+volumes, environmental indicators, and regulatory reports. Audit trails
+can improve verification and accountability.
+
+\subsection{Significance to Management and Decision-Makers}
+
+Dashboards and reports can provide evidence about demand, collection
+performance, facility utilisation, repair outcomes, recycling output,
+resource recovery, financial status, complaints, incidents, and
+compliance risks.
+
+\subsection{Significance to Research and Education}
+
+The project provides a practical case study involving requirements
+engineering, cross-platform development, cloud computing, databases,
+security, GIS, QR-code technology, user-interface design, analytics,
+testing, deployment, and environmental information systems.
+
+\subsection{Significance to Society and the Environment}
+
+By encouraging formal collection, repair, refurbishment, reuse,
+recycling, and responsible treatment, the platform may support reduced
+illegal disposal, improved resource recovery, greater awareness, safer
+handling, and increased participation in circular-economy activities.
+
+\section{Project Justification}
+\label{sec:justification}
+
+EcoTrace is justified by the mismatch between the increasing generation
+of electronic waste and the limited proportion that is formally
+documented as collected and recycled. The Global E-waste Monitor 2024
+reported that only 22.3 percent of the estimated global e-waste
+generated in 2022 was formally collected and recycled
+\parencite{gem2024}.
+
+The system is also justified by the need to protect health and the
+environment. WHO identifies unsafe e-waste activities as potential
+sources of toxic pollution and emphasises the vulnerability of children
+and pregnant women \parencite{whoEwaste2024}.
+
+A generic waste-collection application would not adequately address the
+complete problem. E-waste requires item-level identification, condition
+assessment, repair and refurbishment decisions, hazardous-component
+controls, reverse logistics, recycling batches, material recovery,
+certificates, and environmental reporting.
+
+The project is technically justified because Flutter supports a shared
+cross-platform development approach, while Firebase services can provide
+managed authentication, database, storage, and notification
+capabilities. However, the architecture will not assume that all
+business logic can safely execute on the client. Privileged
+calculations, payment verification, certificate generation, and
+security-sensitive validation shall occur at trusted boundaries.
+
+The project is academically justified because it demonstrates the
+application of internationally recognised requirements-engineering
+practices. ISO/IEC/IEEE 29148:2018 provides the principal structure for
+requirements definition and traceability \parencite{iso29148}.
+ISO/IEC 25010:2023 provides the quality model used to define and evaluate
+the non-functional requirements \parencite{iso25010}.
+
+\section{Project Deliverables}
+\label{sec:deliverables}
+
+The project will produce the following deliverables.
+
+\subsection{Requirements and Planning Deliverables}
+
+\begin{itemize}
+    \item approved project proposal;
+    \item Software Requirements Specification;
+    \item stakeholder and user-role catalogue;
+    \item functional requirements for modules 1--30;
+    \item non-functional requirements;
+    \item business rules;
+    \item requirements prioritisation;
+    \item requirements traceability matrix;
+    \item project milestone and implementation plan;
+    \item risk register.
+\end{itemize}
+
+\subsection{Design Deliverables}
+
+\begin{itemize}
+    \item system-context diagram;
+    \item use-case model;
+    \item data-flow diagrams;
+    \item application architecture;
+    \item component diagram;
+    \item deployment diagram;
+    \item domain and class models;
+    \item activity diagrams;
+    \item sequence diagrams;
+    \item state-transition diagrams;
+    \item Firestore database design;
+    \item data dictionary;
+    \item role and permission matrix;
+    \item user-interface designs and prototypes.
+\end{itemize}
+
+\subsection{Software Deliverables}
+
+\begin{itemize}
+    \item Flutter mobile application;
+    \item responsive web application;
+    \item Windows application where supported;
+    \item Super Administrator dashboard;
+    \item administrator dashboard;
+    \item household-user dashboard;
+    \item business and institution dashboard;
+    \item collector application;
+    \item driver application;
+    \item collection-centre interface;
+    \item technician interface;
+    \item recycler interface;
+    \item environmental-officer interface;
+    \item Firebase backend configuration;
+    \item Firestore security rules;
+    \item Storage security rules;
+    \item notification integration;
+    \item QR-code generation and scanning;
+    \item reporting and analytics functions;
+    \item audit logging.
+\end{itemize}
+
+\subsection{Verification Deliverables}
+
+\begin{itemize}
+    \item unit-test specifications and results;
+    \item integration-test specifications and results;
+    \item security-rule tests;
+    \item user-interface and accessibility tests;
+    \item performance-test results;
+    \item system-test cases;
+    \item user-acceptance test cases;
+    \item defect register;
+    \item acceptance report.
+\end{itemize}
+
+\subsection{Operational and Academic Deliverables}
+
+\begin{itemize}
+    \item source-code repository;
+    \item installation and configuration guide;
+    \item Firebase configuration guide;
+    \item deployment guide;
+    \item administrator manual;
+    \item user manual;
+    \item backup and recovery procedure;
+    \item maintenance guide;
+    \item final project report;
+    \item presentation slides;
+    \item system demonstration.
+\end{itemize}
+
+\section{Project Limitations}
+\label{sec:limitations}
+
+The following limitations apply to the initial project:
+
+\begin{itemize}
+    \item the project has a fixed academic development period and
+    submission deadline;
+
+    \item implementing all thirty modules at full production depth may
+    exceed the available time and resources;
+
+    \item some external integrations may require provider registration,
+    commercial plans, credentials, or institutional approval;
+
+    \item field testing may be limited by access to collectors,
+    collection centres, repair facilities, recyclers, vehicles, and
+    environmental authorities;
+
+    \item realistic operational data may be unavailable, incomplete, or
+    confidential;
+
+    \item internet connectivity may be inconsistent in some operating
+    locations;
+
+    \item GPS accuracy depends on the device, environment, network, and
+    map provider;
+
+    \item Firebase costs and usage quotas may constrain large-scale
+    testing;
+
+    \item environmental calculations may initially rely on published
+    conversion factors rather than direct physical measurement;
+
+    \item country-specific regulatory requirements require validation
+    by authorised legal and environmental professionals;
+
+    \item payment, SMS, email, and map integrations depend on third-party
+    service availability;
+
+    \item AI classification is not considered reliable for autonomous
+    treatment decisions without suitable training data, validation, and
+    human oversight;
+
+    \item the software cannot replace physical safety procedures,
+    trained personnel, protective equipment, recycling infrastructure,
+    or regulatory enforcement.
+\end{itemize}
+
+\section{Assumptions and Dependencies}
+\label{sec:assumptions}
+
+The requirements are based on the following assumptions:
+
+\begin{itemize}
+    \item users have access to a supported mobile device, computer, or
+    web browser;
+
+    \item field devices used for collection support camera and location
+    services;
+
+    \item authorised users have sufficient training for their assigned
+    functions;
+
+    \item registered organisations provide truthful and current
+    information;
+
+    \item collection centres, repair facilities, and recycling
+    organisations maintain approved operating procedures;
+
+    \item authorised collectors, drivers, technicians, and environmental
+    officers are available for the relevant workflows;
+
+    \item Firebase services and configured third-party providers are
+    available within their service conditions;
+
+    \item internet access is normally available for synchronisation;
+
+    \item offline functions, where provided, synchronise when
+    connectivity is restored;
+
+    \item environmental coefficients, service fees, licences,
+    categories, statuses, and retention periods can be configured;
+
+    \item regulatory requirements will be confirmed before production
+    deployment;
+
+    \item the application will undergo controlled testing before use
+    with real financial, hazardous-waste, or regulatory data;
+
+    \item implementation progress will be managed through prioritised
+    releases rather than representing incomplete modules as complete.
+\end{itemize}
+
+The system depends on:
+
+\begin{itemize}
+    \item Flutter and Dart;
+    \item Firebase Authentication;
+    \item Cloud Firestore;
+    \item Firebase Storage;
+    \item Firebase Cloud Messaging;
+    \item protected backend functions or equivalent trusted services;
+    \item approved map and geolocation services;
+    \item camera and QR-code libraries;
+    \item configured email and SMS providers;
+    \item configured payment providers;
+    \item Android, web, and Windows platform support;
+    \item secure internet communication.
+\end{itemize}
+
+\section{Requirement Conventions}
+\label{sec:requirement-conventions}
+
+The following conventions apply throughout this SRS:
+
+\begin{itemize}
+    \item \textbf{shall} identifies a mandatory and verifiable
+    requirement;
+
+    \item \textbf{should} identifies a recommended requirement;
+
+    \item \textbf{may} identifies an optional or permitted capability;
+
+    \item functional requirement identifiers use the format
+    \texttt{FR-Mxx-nnn};
+
+    \item non-functional requirement identifiers use a category prefix,
+    such as \texttt{NFR-SE-nnn} for security;
+
+    \item business rules use the format \texttt{BR-nnn};
+
+    \item user roles use the format \texttt{USR-nnn};
+
+    \item constraints use the format \texttt{CON-nnn};
+
+    \item risks use the format \texttt{RSK-nnn};
+
+    \item test cases use the format \texttt{TC-nnn};
+
+    \item each mandatory requirement shall be mapped to a verification
+    method and acceptance evidence;
+
+    \item implementation status shall not alter the meaning of an
+    approved requirement without change control.
+\end{itemize}
+
+\section{Organisation of the SRS}
+\label{sec:srs-organisation}
+
+This SRS is organised into fourteen chapters.
+
+\textbf{Chapter One} introduces the project, its problem, purpose,
+scope, objectives, significance, justification, limitations,
+assumptions, conventions, and deliverables.
+
+\textbf{Chapter Two} describes the product perspective, stakeholders,
+user classes, operating environment, product functions, constraints,
+dependencies, business rules, workflows, and success criteria.
+
+\textbf{Chapter Three} defines the detailed functional requirements for
+all thirty EcoTrace modules. Each module contains purpose, actors,
+preconditions, requirements, validation rules, exception conditions, and
+acceptance criteria.
+
+\textbf{Chapter Four} defines the non-functional and product-quality
+requirements using the ISO/IEC 25010:2023 quality model.
+
+\textbf{Chapter Five} specifies the mobile, web, Windows, hardware,
+software, communication, Firebase, mapping, payment, notification,
+camera, GPS, and QR-code interfaces.
+
+\textbf{Chapter Six} defines the system architecture, application
+layers, components, trusted processing boundaries, deployment
+environment, and integration architecture.
+
+\textbf{Chapter Seven} describes the database architecture, Firestore
+collections, entities, relationships, data dictionary, indexing,
+validation, retention, archival, and integrity requirements.
+
+\textbf{Chapter Eight} specifies the required UML, state, behavioural,
+data-flow, component, and deployment models.
+
+\textbf{Chapter Nine} defines security, privacy, access control,
+encryption, audit, monitoring, incident response, and compliance
+requirements.
+
+\textbf{Chapter Ten} specifies dashboards, reports, key performance
+indicators, environmental metrics, analytics, exports, and controlled
+report publication.
+
+\textbf{Chapter Eleven} defines the verification strategy, testing
+levels, test-case structure, traceability, quality gates, and acceptance
+criteria.
+
+\textbf{Chapter Twelve} defines environment configuration, release,
+deployment, monitoring, backup, recovery, support, and maintenance
+requirements.
+
+\textbf{Chapter Thirteen} identifies technical, security, operational,
+financial, environmental, legal, adoption, data-quality, and schedule
+risks together with mitigation actions.
+
+\textbf{Chapter Fourteen} records future enhancements and the conditions
+under which they may be added to the approved product baseline.

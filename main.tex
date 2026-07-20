@@ -1,0 +1,192 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% -------------------------------------------------
+% PAGE AND DOCUMENT FORMATTING
+% -------------------------------------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\usepackage{microtype}
+\usepackage{ragged2e}
+\justifying
+
+\usepackage{indentfirst}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+
+% -------------------------------------------------
+% TABLES
+% -------------------------------------------------
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+
+% -------------------------------------------------
+% FIGURES AND DIAGRAMS
+% -------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{images/}}
+
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% -------------------------------------------------
+% LISTS AND ENUMERATION
+% -------------------------------------------------
+\usepackage{enumitem}
+
+% -------------------------------------------------
+% COLORS
+% -------------------------------------------------
+\usepackage{xcolor}
+
+\definecolor{EcoGreen}{HTML}{0B6B3A}
+\definecolor{EcoDark}{HTML}{12372A}
+\definecolor{EcoLight}{HTML}{EAF5EE}
+
+% -------------------------------------------------
+% HEADINGS
+% -------------------------------------------------
+\usepackage{titlesec}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}
+  {\Large CHAPTER \thechapter}
+  {10pt}
+  {\Large}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries}
+  {\thesection}
+  {1em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+% -------------------------------------------------
+% HEADERS AND FOOTERS
+% -------------------------------------------------
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{EcoTrace SRS}
+\fancyhead[R]{\leftmark}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% -------------------------------------------------
+% LINKS AND REFERENCES
+% -------------------------------------------------
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=EcoGreen,
+    urlcolor=blue
+]{hyperref}
+
+% -------------------------------------------------
+% BIBLIOGRAPHY
+% -------------------------------------------------
+\usepackage[
+    backend=biber,
+    style=apa,
+    sorting=nyt
+]{biblatex}
+
+\addbibresource{references.bib}
+
+% -------------------------------------------------
+% CODE LISTINGS
+% -------------------------------------------------
+\usepackage{listings}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny
+}
+
+% -------------------------------------------------
+% DOCUMENT INFORMATION
+% -------------------------------------------------
+\title{
+    \textbf{SOFTWARE REQUIREMENTS SPECIFICATION}\\[0.4cm]
+    \textbf{EcoTrace: Intelligent Electronic Waste Recovery and}\\
+    \textbf{Circular Economy Management System}
+}
+
+\author{Abass David Komeh}
+\date{August 2026}
+
+% -------------------------------------------------
+% DOCUMENT
+% -------------------------------------------------
+\begin{document}
+
+% FRONT MATTER
+\pagenumbering{roman}
+
+\input{frontmatter/titlepage}
+\input{frontmatter/document-control}
+\input{frontmatter/approval}
+
+\tableofcontents
+\clearpage
+
+\listoffigures
+\clearpage
+
+\listoftables
+\clearpage
+
+\input{frontmatter/glossary}
+\input{frontmatter/acronyms}
+
+% MAIN MATTER
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/chapter5}
+\input{chapters/chapter6}
+\input{chapters/chapter7}
+\input{chapters/chapter8}
+\input{chapters/chapter9}
+\input{chapters/chapter10}
+\input{chapters/chapter11}
+\input{chapters/chapter12}
+\input{chapters/chapter13}
+\input{chapters/chapter14}
+
+% REFERENCES
+\clearpage
+\printbibliography[heading=bibintoc,title={References}]
+
+% APPENDICES
+\appendix
+\input{appendices/appendix-a}
+\input{appendices/appendix-b}
+\input{appendices/appendix-c}
+
+\end{document}
