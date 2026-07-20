@@ -14919,3 +14919,3664 @@ investigation hold cannot be disposed of.
 Incident creation, severity change, emergency response, evidence access,
 investigation, action, regulatory reporting, closure, reopening, export,
 archive, and disposal actions remain traceable through audit records.
+% =========================================================
+% MODULE 28
+% =========================================================
+
+\section{Module 28: Document Management}
+\label{sec:module-28-document-management}
+
+\subsection{Purpose}
+
+This module shall provide secure, centralised, version-controlled, and
+traceable management of electronic documents used throughout EcoTrace.
+
+It shall support document creation, upload, classification, metadata,
+review, approval, rejection, versioning, access control, digital
+signatures, expiry monitoring, distribution, retention, archival,
+restoration, legal hold, and controlled disposal.
+
+The module shall manage documents associated with users, organisations,
+facilities, vehicles, pickup requests, inventory items, repairs,
+recycling batches, hazardous waste, partners, contracts, payments,
+donations, marketplace transactions, environmental records, compliance
+cases, incidents, reports, and system administration.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Household User;
+    \item Business or Institutional User;
+    \item Organisation Manager;
+    \item Document Controller;
+    \item Compliance Officer;
+    \item Environmental Officer;
+    \item Safety Officer;
+    \item Finance Officer;
+    \item Partner Manager;
+    \item Support Agent;
+    \item Administrator;
+    \item Super Administrator;
+    \item External Reviewer or Regulatory Officer.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The user is authenticated and authorised to create, upload,
+    view, review, approve, distribute, archive, or dispose of the
+    applicable document.
+    \item Document categories, metadata requirements, file formats,
+    classifications, approval workflows, retention periods, and access
+    rules have been configured.
+    \item The related user, organisation, facility, item, transaction,
+    incident, compliance case, or operational record exists where
+    linkage is required.
+    \item Approved cloud storage and document-processing services are
+    available.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item The document is stored with a unique identifier and controlled
+    metadata.
+    \item The active version, ownership, classification, access scope,
+    status, and retention category are recorded.
+    \item Review, approval, expiry, distribution, archive, and disposal
+    actions remain traceable.
+    \item Previous versions are preserved according to policy.
+    \item Unauthorised users cannot access document content or metadata.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M28-001 — Create Document Record}
+The system shall allow an authorised user to create a document record.
+
+\paragraph{FR-M28-002 — Document Identifier}
+The system shall assign a unique immutable internal identifier to each
+document.
+
+\paragraph{FR-M28-003 — Human-Readable Reference}
+The system shall assign a controlled human-readable document reference
+where configured.
+
+\paragraph{FR-M28-004 — Document Title}
+The system shall require a clear document title.
+
+\paragraph{FR-M28-005 — Document Description}
+The system shall allow a description of the document's purpose,
+contents, owner, scope, and intended use.
+
+\paragraph{FR-M28-006 — Document Category}
+The system shall require selection of an approved document category.
+
+\paragraph{FR-M28-007 — Document Categories}
+The system shall support configured categories including:
+
+\begin{itemize}
+    \item Identity Document;
+    \item Organisation Registration Document;
+    \item Licence or Permit;
+    \item Certificate;
+    \item Contract or Agreement;
+    \item Invoice or Receipt;
+    \item Inspection Report;
+    \item Compliance Evidence;
+    \item Incident Evidence;
+    \item Safety Procedure;
+    \item Environmental Report;
+    \item Vehicle Document;
+    \item Repair Record;
+    \item Recycling Certificate;
+    \item Hazardous-Waste Manifest;
+    \item Donation Agreement;
+    \item Marketplace Document;
+    \item Policy;
+    \item Standard Operating Procedure;
+    \item User Guide;
+    \item Technical Document;
+    \item System Configuration Document;
+    \item Other Approved Category.
+\end{itemize}
+
+\paragraph{FR-M28-008 — Document Type}
+The system shall support configured document types within each category.
+
+\paragraph{FR-M28-009 — Document Owner}
+The system shall record the responsible user, organisation, department,
+facility, partner, or authority.
+
+\paragraph{FR-M28-010 — Document Creator}
+The system shall record the authenticated user or trusted process that
+created the document record.
+
+\paragraph{FR-M28-011 — Document Source}
+The system shall record whether the document was uploaded, generated,
+imported, scanned, received externally, or created by the system.
+
+\paragraph{FR-M28-012 — Source Organisation}
+The system shall record the issuing or originating organisation where
+applicable.
+
+\paragraph{FR-M28-013 — Issuing Authority}
+The system shall record the issuing authority for licences,
+certificates, permits, and regulatory documents.
+
+\paragraph{FR-M28-014 — Official Reference Number}
+The system shall record an external document or authority reference where
+applicable.
+
+\paragraph{FR-M28-015 — Issue Date}
+The system shall record the document issue date where applicable.
+
+\paragraph{FR-M28-016 — Effective Date}
+The system shall support an effective date.
+
+\paragraph{FR-M28-017 — Expiry Date}
+The system shall support an expiry date.
+
+\paragraph{FR-M28-018 — Review Date}
+The system shall support a scheduled review date.
+
+\paragraph{FR-M28-019 — Document Language}
+The system shall record the document language.
+
+\paragraph{FR-M28-020 — Document Classification}
+The system shall support classifications including Public, Internal,
+Confidential, Restricted, Regulatory, Financial, Personal, Medical,
+Security Sensitive, and Executive.
+
+\paragraph{FR-M28-021 — Classification Approval}
+The system shall require authorised approval for configured sensitive
+classifications.
+
+\paragraph{FR-M28-022 — Classification Change}
+The system shall allow an authorised user to change document
+classification and record the reason.
+
+\paragraph{FR-M28-023 — Upload Document}
+The system shall allow an authorised user to upload a document file.
+
+\paragraph{FR-M28-024 — Supported File Types}
+The system shall accept only configured file types.
+
+\paragraph{FR-M28-025 — File-Size Validation}
+The system shall enforce configured maximum file-size limits.
+
+\paragraph{FR-M28-026 — File-Name Validation}
+The system shall validate file names and prevent unsafe or unsupported
+characters where required.
+
+\paragraph{FR-M28-027 — Malware and Safety Check}
+The system shall subject uploaded files to approved security checks
+where such services are available.
+
+\paragraph{FR-M28-028 — Upload Failure}
+The system shall not create a completed document version when file upload
+fails.
+
+\paragraph{FR-M28-029 — Upload Progress}
+The system shall display upload progress where supported.
+
+\paragraph{FR-M28-030 — File Integrity Reference}
+The system shall store a checksum, hash, or equivalent integrity value
+where configured.
+
+\paragraph{FR-M28-031 — MIME-Type Validation}
+The system shall validate the detected file type against the declared
+file type.
+
+\paragraph{FR-M28-032 — Duplicate Document Warning}
+The system shall warn users when a potentially duplicate document exists
+based on hash, reference, title, owner, or metadata.
+
+\paragraph{FR-M28-033 — Document Metadata}
+The system shall store required metadata according to document type.
+
+\paragraph{FR-M28-034 — Mandatory Metadata}
+The system shall prevent submission where required metadata is missing.
+
+\paragraph{FR-M28-035 — Custom Metadata}
+The system shall support configured custom metadata fields.
+
+\paragraph{FR-M28-036 — Metadata Validation}
+The system shall validate dates, references, ownership, classification,
+and configured field formats.
+
+\paragraph{FR-M28-037 — Related Record Linkage}
+The system shall link a document to one or more authorised EcoTrace
+records.
+
+\paragraph{FR-M28-038 — User Linkage}
+The system shall allow linkage to a user profile.
+
+\paragraph{FR-M28-039 — Organisation Linkage}
+The system shall allow linkage to an organisation or branch.
+
+\paragraph{FR-M28-040 — Facility Linkage}
+The system shall allow linkage to a facility.
+
+\paragraph{FR-M28-041 — Vehicle Linkage}
+The system shall allow linkage to a vehicle.
+
+\paragraph{FR-M28-042 — Inventory Linkage}
+The system shall allow linkage to an item, batch, material, or
+certificate.
+
+\paragraph{FR-M28-043 — Financial Linkage}
+The system shall allow linkage to an invoice, payment, refund, payout, or
+settlement record.
+
+\paragraph{FR-M28-044 — Incident Linkage}
+The system shall allow linkage to an incident, investigation, or
+evidence record.
+
+\paragraph{FR-M28-045 — Compliance Linkage}
+The system shall allow linkage to a licence, inspection, violation,
+obligation, submission, or corrective action.
+
+\paragraph{FR-M28-046 — Contract Linkage}
+The system shall allow linkage to a partner, vendor, contract, or service
+agreement.
+
+\paragraph{FR-M28-047 — Multiple Linkage}
+The system shall support controlled linkage of one document to multiple
+related records.
+
+\paragraph{FR-M28-048 — Linkage Access Control}
+The system shall not grant document access merely because a user can see
+one related record.
+
+\paragraph{FR-M28-049 — Draft Document}
+The system shall allow a document record to remain in Draft status.
+
+\paragraph{FR-M28-050 — Submit for Review}
+The system shall allow an authorised user to submit a complete document
+for review.
+
+\paragraph{FR-M28-051 — Document Status}
+The system shall maintain states including:
+
+\begin{itemize}
+    \item Draft;
+    \item Submitted;
+    \item Under Review;
+    \item Correction Required;
+    \item Approved;
+    \item Active;
+    \item Rejected;
+    \item Suspended;
+    \item Expired;
+    \item Superseded;
+    \item Withdrawn;
+    \item Archived;
+    \item Disposed.
+\end{itemize}
+
+\paragraph{FR-M28-052 — State Transition Validation}
+The system shall enforce the approved document-status transition model.
+
+\paragraph{FR-M28-053 — Review Assignment}
+The system shall allow a document to be assigned to an authorised
+reviewer.
+
+\paragraph{FR-M28-054 — Reviewer Eligibility}
+The system shall verify reviewer role, organisation, category,
+classification, and conflict-of-interest rules.
+
+\paragraph{FR-M28-055 — Review Checklist}
+The system shall support configured review checklists.
+
+\paragraph{FR-M28-056 — Review Comment}
+The system shall allow a reviewer to add comments and requested
+corrections.
+
+\paragraph{FR-M28-057 — Approve Document}
+The system shall allow an authorised approver to approve an eligible
+document.
+
+\paragraph{FR-M28-058 — Reject Document}
+The system shall allow an authorised approver to reject a document and
+record the reason.
+
+\paragraph{FR-M28-059 — Return for Correction}
+The system shall allow a reviewer to return a document for correction.
+
+\paragraph{FR-M28-060 — Separation of Duties}
+The system shall support separation between uploader, reviewer, and
+approver.
+
+\paragraph{FR-M28-061 — Approval Timestamp}
+The system shall record the trusted approval date and time.
+
+\paragraph{FR-M28-062 — Approval Actor}
+The system shall record the approving user.
+
+\paragraph{FR-M28-063 — Approval Conditions}
+The system shall allow approval conditions or limitations to be recorded.
+
+\paragraph{FR-M28-064 — Activate Document}
+The system shall allow an approved document to become Active according
+to its effective date.
+
+\paragraph{FR-M28-065 — Future Effective Document}
+The system shall support documents approved before their effective date.
+
+\paragraph{FR-M28-066 — Automatic Expiry}
+The system shall mark a document Expired after its approved expiry date.
+
+\paragraph{FR-M28-067 — Expiry Reminder}
+The system shall notify responsible users before configured expiry
+thresholds.
+
+\paragraph{FR-M28-068 — Review Reminder}
+The system shall notify owners and reviewers before a scheduled review
+date.
+
+\paragraph{FR-M28-069 — Expired Document Restriction}
+The system shall communicate expired mandatory-document status to
+affected operational modules.
+
+\paragraph{FR-M28-070 — Document Renewal}
+The system shall support controlled renewal of an expiring document.
+
+\paragraph{FR-M28-071 — Renewal Linkage}
+The new document version or replacement shall reference the previous
+document.
+
+\paragraph{FR-M28-072 — Create New Version}
+The system shall allow an authorised user to create a new version of an
+existing document.
+
+\paragraph{FR-M28-073 — Version Identifier}
+The system shall assign a version number or identifier to each version.
+
+\paragraph{FR-M28-074 — Version Comment}
+The system shall require a summary of changes for controlled new
+versions.
+
+\paragraph{FR-M28-075 — Previous-Version Preservation}
+The system shall preserve previous versions according to retention
+rules.
+
+\paragraph{FR-M28-076 — Active Version}
+The system shall identify one current active version where the document
+type requires a single active version.
+
+\paragraph{FR-M28-077 — Version Comparison}
+The system may provide metadata or content comparison between supported
+document versions.
+
+\paragraph{FR-M28-078 — Supersede Document}
+The system shall mark a previous version Superseded after activation of
+its approved replacement.
+
+\paragraph{FR-M28-079 — Supersession Reason}
+The system shall record the supersession reason and replacement
+reference.
+
+\paragraph{FR-M28-080 — Withdraw Document}
+The system shall allow an authorised user to withdraw a document and
+record the reason.
+
+\paragraph{FR-M28-081 — Suspension}
+The system shall allow an authorised user to suspend an active document.
+
+\paragraph{FR-M28-082 — Suspension Scope}
+The system shall record the operations, facilities, organisations,
+categories, or services affected.
+
+\paragraph{FR-M28-083 — Reinstate Document}
+The system shall allow authorised reinstatement after the suspension
+condition is resolved.
+
+\paragraph{FR-M28-084 — Document View}
+The system shall allow authorised users to view document metadata and
+content.
+
+\paragraph{FR-M28-085 — Document Preview}
+The system shall support preview of compatible file formats.
+
+\paragraph{FR-M28-086 — Download Document}
+The system shall allow authorised users to download permitted documents.
+
+\paragraph{FR-M28-087 — Download Restriction}
+The system shall block downloads where classification, policy, legal
+hold, or access rules prohibit them.
+
+\paragraph{FR-M28-088 — Print Document}
+The system shall support printing of permitted documents.
+
+\paragraph{FR-M28-089 — Controlled Copy Marking}
+The system shall support watermarks or copy markings for printed or
+downloaded controlled documents.
+
+\paragraph{FR-M28-090 — Watermark}
+The system shall support markings such as Draft, Confidential,
+Restricted, Superseded, Expired, Uncontrolled Copy, or Copy Number.
+
+\paragraph{FR-M28-091 — Access Permission}
+The system shall control document access by role, user, organisation,
+facility, record ownership, classification, assignment, and purpose.
+
+\paragraph{FR-M28-092 — View Permission}
+The system shall support separate permission to view metadata and file
+content.
+
+\paragraph{FR-M28-093 — Upload Permission}
+The system shall restrict upload permission by document type and scope.
+
+\paragraph{FR-M28-094 — Edit Metadata Permission}
+The system shall restrict metadata editing.
+
+\paragraph{FR-M28-095 — Approval Permission}
+The system shall restrict review and approval permission.
+
+\paragraph{FR-M28-096 — Distribution Permission}
+The system shall restrict document distribution permission.
+
+\paragraph{FR-M28-097 — Disposal Permission}
+The system shall restrict archival and disposal permission.
+
+\paragraph{FR-M28-098 — Temporary Access}
+The system shall support time-limited document access where approved.
+
+\paragraph{FR-M28-099 — External Access}
+The system may support controlled access for approved external reviewers,
+auditors, regulators, or partners.
+
+\paragraph{FR-M28-100 — External Link}
+The system shall support secure, non-guessable, time-limited links where
+external access is permitted.
+
+\paragraph{FR-M28-101 — External Link Revocation}
+The system shall allow an authorised user to revoke an external link.
+
+\paragraph{FR-M28-102 — Link Authentication}
+The system shall require authentication or approved verification for
+protected external access.
+
+\paragraph{FR-M28-103 — Link Expiry}
+The system shall automatically expire external links.
+
+\paragraph{FR-M28-104 — Folder or Collection}
+The system shall support logical folders, libraries, collections, or
+workspaces.
+
+\paragraph{FR-M28-105 — Folder Access}
+The system shall apply configured permissions to document collections.
+
+\paragraph{FR-M28-106 — Folder Inheritance}
+The system may support permission inheritance subject to document-level
+restrictions.
+
+\paragraph{FR-M28-107 — Inheritance Override}
+The system shall allow authorised document-specific restrictions to
+override broader folder permissions.
+
+\paragraph{FR-M28-108 — Document Tag}
+The system shall support approved tags and keywords.
+
+\paragraph{FR-M28-109 — Full-Text Search}
+The system may support full-text search for compatible documents.
+
+\paragraph{FR-M28-110 — Metadata Search}
+The system shall support search by title, reference, category, type,
+owner, organisation, status, issue date, expiry date, classification,
+version, and linked record.
+
+\paragraph{FR-M28-111 — Search Access Control}
+The system shall exclude unauthorised documents from search results.
+
+\paragraph{FR-M28-112 — Search Filter}
+The system shall support filtering by approved metadata fields.
+
+\paragraph{FR-M28-113 — Saved Search}
+The system shall allow authorised users to save permitted searches.
+
+\paragraph{FR-M28-114 — Recent Documents}
+The system shall display recently accessed permitted documents.
+
+\paragraph{FR-M28-115 — Favourite Document}
+The system shall allow users to save permitted documents as favourites.
+
+\paragraph{FR-M28-116 — Check-Out}
+The system may allow an authorised user to check out a document for
+controlled editing.
+
+\paragraph{FR-M28-117 — Check-In}
+The system shall allow the user to check in a revised version.
+
+\paragraph{FR-M28-118 — Concurrent Editing Control}
+The system shall prevent conflicting controlled edits where check-out is
+enabled.
+
+\paragraph{FR-M28-119 — Check-Out Expiry}
+The system shall allow an administrator to release an abandoned
+check-out.
+
+\paragraph{FR-M28-120 — Document Annotation}
+The system may allow authorised annotations without changing the
+original file.
+
+\paragraph{FR-M28-121 — Annotation Attribution}
+The system shall record annotation author, date, content, and access
+scope.
+
+\paragraph{FR-M28-122 — Digital Signature}
+The system may support approved digital signing.
+
+\paragraph{FR-M28-123 — Signature Request}
+The system shall allow an authorised user to request signatures from
+eligible signatories.
+
+\paragraph{FR-M28-124 — Signature Order}
+The system shall support sequential or parallel signature workflows.
+
+\paragraph{FR-M28-125 — Signatory Verification}
+The system shall verify signatory identity and permission.
+
+\paragraph{FR-M28-126 — Signature Timestamp}
+The system shall record signature date and time.
+
+\paragraph{FR-M28-127 — Signature Status}
+The system shall maintain states including Requested, Viewed, Signed,
+Declined, Expired, Cancelled, and Invalidated.
+
+\paragraph{FR-M28-128 — Signature Decline}
+The system shall allow a signatory to decline and record the reason.
+
+\paragraph{FR-M28-129 — Signature Integrity}
+The system shall detect or identify changes that invalidate a supported
+digital signature.
+
+\paragraph{FR-M28-130 — Signature Certificate}
+The system shall retain applicable signature-verification metadata.
+
+\paragraph{FR-M28-131 — Manual Signature Record}
+The system shall support upload of a manually signed document where
+approved.
+
+\paragraph{FR-M28-132 — Document Distribution}
+The system shall allow authorised distribution to permitted recipients.
+
+\paragraph{FR-M28-133 — Distribution List}
+The system shall support users, roles, organisations, partners,
+regulators, and approved external contacts.
+
+\paragraph{FR-M28-134 — Recipient Validation}
+The system shall verify recipient eligibility for the document
+classification and scope.
+
+\paragraph{FR-M28-135 — Distribution Channel}
+The system shall support in-application access, secure link, email
+notification, report attachment, or controlled external submission.
+
+\paragraph{FR-M28-136 — Distribution Evidence}
+The system shall record recipient, channel, time, status, and applicable
+delivery evidence.
+
+\paragraph{FR-M28-137 — Distribution Acknowledgement}
+The system shall support acknowledgement of receipt or reading.
+
+\paragraph{FR-M28-138 — Mandatory Acknowledgement}
+The system shall support required acknowledgement for policies,
+procedures, safety instructions, or regulatory documents.
+
+\paragraph{FR-M28-139 — Acknowledgement Deadline}
+The system shall support a deadline and escalation for required
+acknowledgement.
+
+\paragraph{FR-M28-140 — Distribution Recall}
+The system shall allow an authorised user to recall or revoke future
+access where technically possible.
+
+\paragraph{FR-M28-141 — Distribution Restriction}
+The system shall prevent distribution to unauthorised recipients.
+
+\paragraph{FR-M28-142 — Public Document}
+The system may publish approved public documents.
+
+\paragraph{FR-M28-143 — Public Publication Approval}
+The system shall require authorised approval before public publication.
+
+\paragraph{FR-M28-144 — Public Metadata}
+The system shall display only approved public metadata.
+
+\paragraph{FR-M28-145 — Confidential Data Removal}
+The system shall prevent confidential or personal content from appearing
+in public publication.
+
+\paragraph{FR-M28-146 — Retention Category}
+The system shall assign a configured retention category to each
+document.
+
+\paragraph{FR-M28-147 — Retention Start Date}
+The system shall calculate or record the date from which retention is
+measured.
+
+\paragraph{FR-M28-148 — Retention Period}
+The system shall apply the approved retention duration.
+
+\paragraph{FR-M28-149 — Retention Review}
+The system shall identify documents approaching the end of their
+retention period.
+
+\paragraph{FR-M28-150 — Legal Hold}
+The system shall allow an authorised user to place a document under
+legal, regulatory, investigation, complaint, incident, or audit hold.
+
+\paragraph{FR-M28-151 — Hold Identifier}
+The system shall assign a unique identifier to each hold.
+
+\paragraph{FR-M28-152 — Hold Scope}
+The system shall record the documents, categories, users, organisations,
+periods, or linked cases affected.
+
+\paragraph{FR-M28-153 — Hold Reason}
+The system shall require a reason, authority, owner, start date, and
+review date.
+
+\paragraph{FR-M28-154 — Hold Restriction}
+The system shall prevent disposal or unauthorised alteration of a held
+document.
+
+\paragraph{FR-M28-155 — Release Hold}
+The system shall allow authorised release of an eligible hold.
+
+\paragraph{FR-M28-156 — Hold History}
+The system shall retain hold placement, review, modification, and release
+history.
+
+\paragraph{FR-M28-157 — Archive Document}
+The system shall support archival of inactive or superseded documents.
+
+\paragraph{FR-M28-158 — Archive Metadata}
+The system shall retain document metadata and searchability after
+archival.
+
+\paragraph{FR-M28-159 — Archived Document Retrieval}
+The system shall allow authorised retrieval of archived documents.
+
+\paragraph{FR-M28-160 — Restore Document}
+The system shall allow authorised restoration from archive.
+
+\paragraph{FR-M28-161 — Controlled Disposal}
+The system shall support controlled disposal after expiry of the
+retention period.
+
+\paragraph{FR-M28-162 — Disposal Review}
+The system shall require review of retention, legal hold, regulatory
+need, ownership, and linked records before disposal.
+
+\paragraph{FR-M28-163 — Disposal Approval}
+The system shall require authorised approval before disposal of
+regulated, financial, incident, safety, environmental, compliance, or
+contractual documents.
+
+\paragraph{FR-M28-164 — Disposal Method}
+The system shall record the approved disposal method.
+
+\paragraph{FR-M28-165 — Disposal Certificate}
+The system shall generate or store disposal evidence where required.
+
+\paragraph{FR-M28-166 — Disposal Restriction}
+The system shall prevent disposal where an active hold or unresolved
+legal requirement exists.
+
+\paragraph{FR-M28-167 — Document Notification}
+The system shall notify relevant users of submission, review,
+correction, approval, rejection, activation, expiry, supersession,
+signature, acknowledgement, archive, and disposal events.
+
+\paragraph{FR-M28-168 — Expiry Dashboard}
+The system shall provide indicators for expiring and expired documents.
+
+\paragraph{FR-M28-169 — Document Dashboard}
+The system shall provide indicators including drafts, pending review,
+correction required, approved, active, expiring, expired, suspended,
+superseded, archived, held, and awaiting signature.
+
+\paragraph{FR-M28-170 — Document Usage Analysis}
+The system shall provide authorised indicators for views, downloads,
+distribution, acknowledgements, and external access.
+
+\paragraph{FR-M28-171 — Storage Analysis}
+The system shall provide authorised file-count, file-size, category,
+owner, and storage-utilisation indicators.
+
+\paragraph{FR-M28-172 — Document Report}
+The system shall generate authorised document-management reports.
+
+\paragraph{FR-M28-173 — Expiry Report}
+The system shall generate expiry, renewal, review, and overdue reports.
+
+\paragraph{FR-M28-174 — Approval Report}
+The system shall generate review, approval, rejection, and processing
+time reports.
+
+\paragraph{FR-M28-175 — Distribution Report}
+The system shall generate distribution and acknowledgement reports.
+
+\paragraph{FR-M28-176 — Retention Report}
+The system shall generate retention, hold, archive, restoration, and
+disposal reports.
+
+\paragraph{FR-M28-177 — Document Export}
+The system shall support authorised export of document metadata.
+
+\paragraph{FR-M28-178 — Bulk Download}
+The system shall support controlled bulk download where authorised.
+
+\paragraph{FR-M28-179 — Bulk Download Approval}
+The system shall require additional approval for configured sensitive or
+large bulk downloads.
+
+\paragraph{FR-M28-180 — Export Audit}
+The system shall audit document metadata exports and bulk downloads.
+
+\paragraph{FR-M28-181 — Access History}
+The system shall record configured document view, preview, download,
+print, link, signature, distribution, and modification events.
+
+\paragraph{FR-M28-182 — Sensitive Access Alert}
+The system shall support alerts for unusual access to confidential,
+personal, financial, medical, security, or regulatory documents.
+
+\paragraph{FR-M28-183 — Version History}
+The system shall display document version, author, date, change summary,
+status, reviewer, approver, and effective period.
+
+\paragraph{FR-M28-184 — Document History}
+The system shall display permitted creation, upload, metadata,
+classification, review, approval, signature, distribution, expiry,
+supersession, archive, hold, and disposal history.
+
+\paragraph{FR-M28-185 — Data Residency}
+The system shall support configured storage-location and residency
+requirements where applicable.
+
+\paragraph{FR-M28-186 — Encryption}
+The system shall protect stored and transmitted document data using
+approved encryption controls.
+
+\paragraph{FR-M28-187 — Storage Access Rule}
+The system shall enforce file access independently of knowledge of the
+storage path.
+
+\paragraph{FR-M28-188 — Temporary Download Link}
+The system shall use time-limited download access where configured.
+
+\paragraph{FR-M28-189 — Offline Document Access}
+The system may allow controlled offline access to approved documents.
+
+\paragraph{FR-M28-190 — Offline Protection}
+Offline documents shall remain subject to configured encryption,
+expiry, device, and access controls where supported.
+
+\paragraph{FR-M28-191 — Offline Synchronisation}
+The system shall synchronise controlled offline document actions when
+connectivity returns.
+
+\paragraph{FR-M28-192 — Synchronisation Conflict}
+The system shall identify and prevent conflicting offline metadata or
+version changes.
+
+\paragraph{FR-M28-193 — Document API Access}
+The system shall expose document functions only through approved and
+authorised interfaces.
+
+\paragraph{FR-M28-194 — External-System Import}
+The system may support controlled import of documents from approved
+external systems.
+
+\paragraph{FR-M28-195 — Import Validation}
+Imported documents shall satisfy normal classification, metadata,
+security, versioning, and access requirements.
+
+\paragraph{FR-M28-196 — Broken Link Detection}
+The system shall identify document links whose target record no longer
+exists or is inaccessible.
+
+\paragraph{FR-M28-197 — Orphan Document Detection}
+The system shall identify documents that require but lack a valid
+business-record linkage.
+
+\paragraph{FR-M28-198 — Document Correction}
+The system shall allow correction of metadata through a controlled
+process.
+
+\paragraph{FR-M28-199 — File Replacement Restriction}
+The system shall prevent silent replacement of an approved document
+file.
+
+\paragraph{FR-M28-200 — Document Audit}
+The system shall audit document creation, upload, classification,
+metadata change, linkage, review, approval, rejection, versioning,
+signature, access, download, distribution, acknowledgement, expiry,
+hold, archive, restoration, disposal, import, and export.
+
+\subsection{Principal Workflow: Upload and Approve Document}
+
+\begin{enumerate}
+    \item The authorised user selects Create Document.
+    \item The user selects the document category and type.
+    \item The system displays the required metadata and file rules.
+    \item The user enters title, owner, issue date, expiry date,
+    classification, and related-record information.
+    \item The user uploads the file.
+    \item The system validates file type, size, integrity, metadata, and
+    access scope.
+    \item The document is saved as Draft.
+    \item The user submits the document for review.
+    \item The system assigns an eligible reviewer.
+    \item The reviewer examines the file and metadata.
+    \item The reviewer approves, rejects, or requests correction.
+    \item Where further approval is required, an authorised approver
+    completes the decision.
+    \item The approved document becomes Active according to its
+    effective date.
+    \item Notifications and audit records are created.
+\end{enumerate}
+
+\subsection{Principal Workflow: Create New Document Version}
+
+\begin{enumerate}
+    \item An authorised user opens the current active document.
+    \item The user selects Create New Version.
+    \item The system copies permitted metadata into a draft version.
+    \item The user uploads the revised file and records a change summary.
+    \item The revised version follows the configured review and approval
+    workflow.
+    \item After approval, the revised version becomes Active.
+    \item The previous version becomes Superseded.
+    \item Both versions remain linked and retrievable to authorised
+    users.
+\end{enumerate}
+
+\subsection{Principal Workflow: Renew Expiring Licence Document}
+
+\begin{enumerate}
+    \item The system identifies a licence approaching expiry.
+    \item The document owner and responsible officers receive a reminder.
+    \item The owner opens the current licence record.
+    \item Renewal details and the new file are submitted.
+    \item The system validates issue date, expiry date, authority,
+    reference, and supporting evidence.
+    \item An authorised reviewer verifies the renewal.
+    \item The renewal is approved or rejected.
+    \item The approved renewal becomes the active version.
+    \item The previous licence remains in history.
+    \item Applicable operational modules receive the updated validity
+    status.
+\end{enumerate}
+
+\subsection{Principal Workflow: Distribute Controlled Procedure}
+
+\begin{enumerate}
+    \item An approved procedure becomes Active.
+    \item The document controller selects the required recipients.
+    \item The system validates recipient roles, organisations,
+    facilities, and classification access.
+    \item The controller selects required acknowledgement and deadline.
+    \item The system distributes the document through approved channels.
+    \item Recipients access and acknowledge the document.
+    \item The system records delivery, access, acknowledgement, and
+    overdue status.
+    \item Unacknowledged mandatory recipients are reminded or escalated.
+\end{enumerate}
+
+\subsection{Principal Workflow: Archive and Dispose of Document}
+
+\begin{enumerate}
+    \item A document becomes inactive, superseded, expired, or no longer
+    operationally required.
+    \item The authorised document controller archives the document.
+    \item The document remains searchable and protected.
+    \item The system monitors the applicable retention period.
+    \item At retention expiry, the document enters disposal review.
+    \item The system checks legal holds, investigations, linked records,
+    and regulatory requirements.
+    \item An authorised approver approves or rejects disposal.
+    \item If approved, the document is disposed of using the configured
+    method.
+    \item Disposal evidence and audit history are retained.
+\end{enumerate}
+
+\subsection{Alternative Workflow: Reject Invalid Upload}
+
+\begin{enumerate}
+    \item The user attempts to upload a document.
+    \item The system detects an unsupported file type, excessive size,
+    unsafe content, metadata error, or access violation.
+    \item The upload is rejected.
+    \item The system displays the reason without creating an approved
+    document version.
+    \item The user may correct the issue and submit again.
+\end{enumerate}
+
+\subsection{Alternative Workflow: Place Document on Legal Hold}
+
+\begin{enumerate}
+    \item An authorised legal, compliance, incident, or audit officer
+    identifies documents relevant to a case.
+    \item The officer creates a legal-hold record.
+    \item The affected documents, users, categories, dates, and linked
+    cases are identified.
+    \item The hold is approved where required.
+    \item The system prevents disposal or unauthorised alteration.
+    \item The hold is periodically reviewed.
+    \item When the case ends, an authorised officer releases the hold.
+    \item Normal retention processing resumes.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Every document shall have a unique identifier.
+    \item Required metadata shall be completed before submission.
+    \item Only configured file types and sizes shall be accepted.
+    \item An approved document file shall not be silently replaced.
+    \item A revised controlled document shall create a new version.
+    \item Only one active version shall exist where the document type
+    requires it.
+    \item Unapproved documents shall not be represented as official.
+    \item Expired or suspended mandatory documents shall not be
+    represented as valid.
+    \item Document links shall not bypass normal access control.
+    \item External access links shall be time-limited and revocable.
+    \item Sensitive documents shall not be publicly published.
+    \item A document under legal hold shall not be disposed of.
+    \item Disposal shall require retention and linked-record validation.
+    \item Signature status shall be invalidated where supported content
+    is modified after signing.
+    \item Search results shall exclude documents the user cannot access.
+    \item Download and bulk export shall respect classification and
+    approval rules.
+    \item Previous versions shall remain available according to
+    retention policy.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item unsupported file format;
+    \item file exceeds permitted size;
+    \item upload interrupted;
+    \item security validation fails;
+    \item required metadata missing;
+    \item duplicate document detected;
+    \item reviewer unavailable;
+    \item approval rejected;
+    \item digital signature fails;
+    \item external recipient not authorised;
+    \item document expires before renewal;
+    \item storage service unavailable;
+    \item legal hold conflicts with disposal request;
+    \item version conflict;
+    \item linked record unavailable;
+    \item external link expires;
+    \item archived document cannot be restored;
+    \item bulk download exceeds authorised limit.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M28-001}
+An authorised user can upload a supported document with the required
+metadata.
+
+\paragraph{AC-M28-002}
+The system rejects invalid file formats, excessive file sizes, and
+incomplete mandatory metadata.
+
+\paragraph{AC-M28-003}
+A controlled document cannot become Active before required review and
+approval.
+
+\paragraph{AC-M28-004}
+A new approved document version supersedes the previous version without
+deleting its history.
+
+\paragraph{AC-M28-005}
+A user cannot access document content outside the user's permitted role,
+organisation, classification, or linked-record scope.
+
+\paragraph{AC-M28-006}
+An expired mandatory document is identified and communicated to affected
+modules.
+
+\paragraph{AC-M28-007}
+Document distribution records recipient, channel, access, and required
+acknowledgement.
+
+\paragraph{AC-M28-008}
+A document subject to legal hold cannot be disposed of.
+
+\paragraph{AC-M28-009}
+Archived documents remain retrievable by authorised users.
+
+\paragraph{AC-M28-010}
+An approved disposal process records the reason, authority, method, and
+evidence.
+
+\paragraph{AC-M28-011}
+Search results exclude unauthorised documents.
+
+\paragraph{AC-M28-012}
+Document dashboard totals reconcile with active, expired, superseded,
+archived, and held document records.
+
+\paragraph{AC-M28-013}
+Document creation, upload, review, approval, versioning, signature,
+distribution, access, expiry, hold, archive, disposal, and export actions
+remain traceable through audit records.
+% =========================================================
+% MODULE 29
+% =========================================================
+
+\section{Module 29: Audit Trail and Activity Logging}
+\label{sec:module29}
+
+\subsection{Purpose}
+
+The Audit Trail and Activity Logging Module shall provide a secure,
+tamper-resistant, comprehensive, and centralized auditing mechanism for
+all activities performed within the EcoTrace platform.
+
+The module shall automatically record, preserve, monitor, analyse, and
+report significant system events generated by users, administrators,
+services, application programming interfaces (APIs), background
+processes, artificial intelligence services, external integrations,
+databases, and infrastructure components.
+
+The primary objectives of this module are to:
+
+\begin{itemize}
+    \item ensure accountability for every operation performed within the system;
+    \item support cybersecurity monitoring and threat detection;
+    \item provide digital forensic evidence;
+    \item facilitate regulatory compliance;
+    \item support incident investigations;
+    \item detect unauthorized activities;
+    \item preserve historical system activities;
+    \item maintain complete traceability of business transactions;
+    \item assist system administrators during troubleshooting;
+    \item provide immutable records for legal and regulatory purposes.
+\end{itemize}
+
+The module shall integrate with every functional module of EcoTrace,
+including authentication, user management, pickup management,
+transportation, recycling operations, inventory management, financial
+transactions, AI services, compliance management, incident management,
+document management, and system administration.
+
+The audit subsystem shall operate automatically without requiring user
+intervention and shall remain active throughout the entire lifecycle of
+the application.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Super Administrator
+    \item System Administrator
+    \item Security Administrator
+    \item Compliance Officer
+    \item Internal Auditor
+    \item External Auditor
+    \item Incident Investigator
+    \item Environmental Officer
+    \item Finance Officer
+    \item Support Engineer
+    \item AI Administrator
+    \item API Administrator
+    \item Database Administrator
+    \item Government Regulatory Officer
+    \item Household User
+    \item Business User
+    \item Collector
+    \item Driver
+    \item Technician
+    \item Recycler
+    \item Third-party Systems
+    \item Background Services
+    \item Artificial Intelligence Services
+    \item Scheduled Jobs
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Preconditions}
+
+\begin{itemize}
+
+\item The EcoTrace platform is operational.
+
+\item Audit logging has been enabled by the Super Administrator.
+
+\item Authorized users have successfully authenticated where
+authentication is required.
+
+\item System clocks are synchronized using the approved time source.
+
+\item Audit storage repositories are available.
+
+\item Security policies have been configured.
+
+\item User roles and permissions exist.
+
+\item Required business modules are operational.
+
+\item Encryption services are available.
+
+\item Database connectivity is available.
+
+\item Backup services are operational.
+
+\item Log retention policies have been configured.
+
+\item Monitoring services are running.
+
+\item Notification services are available.
+
+\item Audit integrity verification services are enabled.
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Postconditions}
+
+Upon completion of an auditable activity:
+
+\begin{itemize}
+
+\item An immutable audit record shall be created.
+
+\item The audit record shall receive a unique identifier.
+
+\item The event shall be timestamped.
+
+\item User identity shall be recorded.
+
+\item Session information shall be recorded.
+
+\item Device information shall be recorded where available.
+
+\item Network information shall be recorded where permitted.
+
+\item Business entity references shall be stored.
+
+\item The audit record shall become searchable.
+
+\item The record shall remain protected against unauthorized
+modification.
+
+\item Audit analytics shall be updated.
+
+\item Alerts shall be generated where required.
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Functional Requirements}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{General Audit Requirements}
+
+\paragraph{FR-M29-001 Audit Logging}
+
+The system shall automatically record every auditable event performed
+within EcoTrace.
+
+\paragraph{FR-M29-002 Audit Identifier}
+
+The system shall assign every audit record a globally unique identifier.
+
+\paragraph{FR-M29-003 Timestamp}
+
+The system shall record the exact date and time of every audit event.
+
+\paragraph{FR-M29-004 Time Standard}
+
+The system shall store timestamps using Coordinated Universal Time (UTC)
+while displaying local time according to user preferences.
+
+\paragraph{FR-M29-005 Event Type}
+
+The system shall classify every audit record using an approved event
+type.
+
+\paragraph{FR-M29-006 Event Category}
+
+The system shall classify events into categories including:
+
+\begin{itemize}
+
+\item Authentication
+
+\item Authorization
+
+\item User Management
+
+\item Inventory
+
+\item Pickup Operations
+
+\item Transportation
+
+\item Recycling
+
+\item Marketplace
+
+\item Payments
+
+\item Rewards
+
+\item AI Operations
+
+\item Document Management
+
+\item Compliance
+
+\item Incident Management
+
+\item Administration
+
+\item System Events
+
+\item API Events
+
+\item Database Events
+
+\item Notification Events
+
+\end{itemize}
+
+\paragraph{FR-M29-007 Severity}
+
+The system shall classify audit events according to severity levels.
+
+\paragraph{FR-M29-008 Severity Levels}
+
+Supported severity levels shall include:
+
+\begin{itemize}
+
+\item Informational
+
+\item Low
+
+\item Medium
+
+\item High
+
+\item Critical
+
+\end{itemize}
+
+\paragraph{FR-M29-009 User Identification}
+
+Every audit record shall contain the responsible user's identifier where
+available.
+
+\paragraph{FR-M29-010 Username}
+
+The audit record shall store the authenticated username.
+
+\paragraph{FR-M29-011 User Role}
+
+The audit record shall record the user's role at the time of the event.
+
+\paragraph{FR-M29-012 Organization}
+
+The audit record shall include the user's organization where applicable.
+
+\paragraph{FR-M29-013 Session Identifier}
+
+The system shall record the active session identifier.
+
+\paragraph{FR-M29-014 Device Identifier}
+
+The system shall record the device identifier where available.
+
+\paragraph{FR-M29-015 Device Type}
+
+The system shall identify whether the event originated from:
+
+\begin{itemize}
+
+\item Android
+
+\item iOS
+
+\item Windows
+
+\item Web Browser
+
+\item API Client
+
+\item Background Service
+
+\end{itemize}
+
+\paragraph{FR-M29-016 Browser Information}
+
+The system shall record browser information for web requests.
+
+\paragraph{FR-M29-017 Operating System}
+
+The system shall record the operating system where available.
+
+\paragraph{FR-M29-018 IP Address}
+
+The system shall record the originating IP address where permitted.
+
+\paragraph{FR-M29-019 Geographic Location}
+
+The system may record approximate geographic location where authorized
+and legally permitted.
+
+\paragraph{FR-M29-020 Module Identification}
+
+The system shall identify the originating EcoTrace module.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Authentication Audit}
+
+\paragraph{FR-M29-021 Successful Login}
+
+The system shall audit every successful login.
+
+\paragraph{FR-M29-022 Failed Login}
+
+The system shall audit every failed login attempt.
+
+\paragraph{FR-M29-023 Logout}
+
+The system shall audit every logout operation.
+
+\paragraph{FR-M29-024 Password Change}
+
+The system shall audit every password change.
+
+\paragraph{FR-M29-025 Password Reset}
+
+The system shall audit password reset requests.
+
+\paragraph{FR-M29-026 MFA Verification}
+
+The system shall audit multi-factor authentication verification events.
+
+\paragraph{FR-M29-027 Account Lock}
+
+The system shall record account lockout events.
+
+\paragraph{FR-M29-028 Account Unlock}
+
+The system shall record account unlock events.
+
+\paragraph{FR-M29-029 Session Timeout}
+
+The system shall audit automatic session expiration.
+
+\paragraph{FR-M29-030 Session Revocation}
+
+The system shall audit forced session termination initiated by
+administrators.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Authorization Audit}
+
+\paragraph{FR-M29-031 Permission Check}
+
+The system shall audit authorization decisions for protected resources.
+
+\paragraph{FR-M29-032 Access Denied}
+
+The system shall record unauthorized access attempts.
+
+\paragraph{FR-M29-033 Privilege Escalation}
+
+The system shall audit all privilege escalation events.
+
+\paragraph{FR-M29-034 Role Assignment}
+
+The system shall audit assignment of user roles.
+
+\paragraph{FR-M29-035 Role Removal}
+
+The system shall audit removal of user roles.
+
+\paragraph{FR-M29-036 Permission Modification}
+
+The system shall audit changes to user permissions.
+
+\paragraph{FR-M29-037 Administrative Access}
+
+The system shall audit all administrative access to protected functions.
+
+\paragraph{FR-M29-038 Super Administrator Access}
+
+The system shall classify all Super Administrator activities as High
+priority audit events.
+
+\paragraph{FR-M29-039 Security Policy Changes}
+
+The system shall audit modifications to security policies.
+
+\paragraph{FR-M29-040 Authentication Configuration}
+
+The system shall audit changes to authentication configuration.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{CRUD Activity Logging}
+
+\paragraph{FR-M29-041 Record Creation}
+
+The system shall audit creation of business records.
+
+\paragraph{FR-M29-042 Record Viewing}
+
+The system shall audit viewing of protected records where required.
+
+\paragraph{FR-M29-043 Record Update}
+
+The system shall audit modifications of business records.
+
+\paragraph{FR-M29-044 Record Deletion}
+
+The system shall audit logical and physical deletion of records.
+
+\paragraph{FR-M29-045 Previous Values}
+
+The system shall retain previous values for audited modifications where
+applicable.
+
+\paragraph{FR-M29-046 New Values}
+
+The system shall retain updated values where permitted.
+
+\paragraph{FR-M29-047 Business Object}
+
+The system shall identify the affected business object.
+
+\paragraph{FR-M29-048 Object Identifier}
+
+The system shall record the unique identifier of the affected record.
+
+\paragraph{FR-M29-049 Transaction Identifier}
+
+The system shall associate related audit records using a transaction
+identifier.
+
+\paragraph{FR-M29-050 Correlation Identifier}
+
+The system shall support correlation identifiers for distributed system
+transactions.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{User Management Audit}
+
+\paragraph{FR-M29-051 User Registration}
+The system shall audit every user registration event.
+
+\paragraph{FR-M29-052 User Profile Update}
+The system shall audit modifications made to user profile information.
+
+\paragraph{FR-M29-053 User Deactivation}
+The system shall audit user account deactivation events.
+
+\paragraph{FR-M29-054 User Reactivation}
+The system shall audit restoration of previously deactivated accounts.
+
+\paragraph{FR-M29-055 User Deletion}
+The system shall audit logical and physical deletion of user accounts.
+
+\paragraph{FR-M29-056 Role Change}
+The system shall audit every modification to assigned user roles.
+
+\paragraph{FR-M29-057 Permission Assignment}
+The system shall audit assignment of permissions to users and roles.
+
+\paragraph{FR-M29-058 Permission Revocation}
+The system shall audit revocation of permissions.
+
+\paragraph{FR-M29-059 Organization Transfer}
+The system shall audit transfer of users between organizations or branches.
+
+\paragraph{FR-M29-060 Account Status Change}
+The system shall audit every account status modification including Active,
+Inactive, Suspended, Locked, and Archived.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Document Management Audit}
+
+\paragraph{FR-M29-061 Document Upload}
+The system shall audit every uploaded document.
+
+\paragraph{FR-M29-062 Document Download}
+The system shall audit document downloads.
+
+\paragraph{FR-M29-063 Document Preview}
+The system shall audit preview operations for controlled documents.
+
+\paragraph{FR-M29-064 Document Modification}
+The system shall audit modifications made to document metadata.
+
+\paragraph{FR-M29-065 Document Version}
+The system shall audit creation of every new document version.
+
+\paragraph{FR-M29-066 Document Approval}
+The system shall audit document approval events.
+
+\paragraph{FR-M29-067 Document Rejection}
+The system shall audit rejected documents.
+
+\paragraph{FR-M29-068 Digital Signature}
+The system shall audit electronic signature operations.
+
+\paragraph{FR-M29-069 Document Archive}
+The system shall audit document archival activities.
+
+\paragraph{FR-M29-070 Document Disposal}
+The system shall audit document disposal according to retention policy.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Inventory Audit}
+
+\paragraph{FR-M29-071 Inventory Registration}
+The system shall audit registration of inventory items.
+
+\paragraph{FR-M29-072 Inventory Update}
+The system shall audit inventory modifications.
+
+\paragraph{FR-M29-073 Inventory Transfer}
+The system shall audit movement of inventory between locations.
+
+\paragraph{FR-M29-074 Inventory Disposal}
+The system shall audit inventory disposal operations.
+
+\paragraph{FR-M29-075 Inventory Verification}
+The system shall audit inventory verification and reconciliation activities.
+
+\paragraph{FR-M29-076 Barcode Scan}
+The system shall audit barcode scanning events.
+
+\paragraph{FR-M29-077 QR Code Scan}
+The system shall audit QR code scanning events.
+
+\paragraph{FR-M29-078 Warehouse Assignment}
+The system shall audit assignment of inventory to warehouses.
+
+\paragraph{FR-M29-079 Inventory Adjustment}
+The system shall audit manual inventory adjustments.
+
+\paragraph{FR-M29-080 Stock Count}
+The system shall audit stock counting activities.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Pickup and Collection Audit}
+
+\paragraph{FR-M29-081 Pickup Request}
+The system shall audit creation of pickup requests.
+
+\paragraph{FR-M29-082 Pickup Assignment}
+The system shall audit assignment of pickup jobs.
+
+\paragraph{FR-M29-083 Pickup Acceptance}
+The system shall audit collector acceptance of assigned pickups.
+
+\paragraph{FR-M29-084 Pickup Rejection}
+The system shall audit rejection of assigned pickup tasks.
+
+\paragraph{FR-M29-085 Pickup Commencement}
+The system shall audit commencement of pickup operations.
+
+\paragraph{FR-M29-086 Pickup Completion}
+The system shall audit successful completion of pickups.
+
+\paragraph{FR-M29-087 Pickup Cancellation}
+The system shall audit cancelled pickup requests.
+
+\paragraph{FR-M29-088 Route Modification}
+The system shall audit changes made to collection routes.
+
+\paragraph{FR-M29-089 GPS Tracking}
+The system shall audit GPS tracking events during collection.
+
+\paragraph{FR-M29-090 Collection Confirmation}
+The system shall audit confirmation of collected electronic waste.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Vehicle and Fleet Audit}
+
+\paragraph{FR-M29-091 Vehicle Registration}
+The system shall audit registration of fleet vehicles.
+
+\paragraph{FR-M29-092 Driver Assignment}
+The system shall audit assignment of drivers to vehicles.
+
+\paragraph{FR-M29-093 Vehicle Inspection}
+The system shall audit vehicle inspection activities.
+
+\paragraph{FR-M29-094 Fuel Record}
+The system shall audit fuel consumption records.
+
+\paragraph{FR-M29-095 Maintenance Record}
+The system shall audit scheduled and corrective maintenance activities.
+
+\paragraph{FR-M29-096 Breakdown Report}
+The system shall audit vehicle breakdown reports.
+
+\paragraph{FR-M29-097 Accident Record}
+The system shall audit vehicle accident records.
+
+\paragraph{FR-M29-098 Vehicle Location}
+The system shall audit vehicle location updates.
+
+\paragraph{FR-M29-099 Trip Completion}
+The system shall audit completion of transportation trips.
+
+\paragraph{FR-M29-100 Fleet Status Change}
+The system shall audit fleet operational status changes.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Financial Audit}
+
+\paragraph{FR-M29-101 Payment Creation}
+The system shall audit creation of every payment transaction.
+
+\paragraph{FR-M29-102 Payment Approval}
+The system shall audit approval of payment transactions.
+
+\paragraph{FR-M29-103 Payment Rejection}
+The system shall audit rejected payment transactions.
+
+\paragraph{FR-M29-104 Refund Processing}
+The system shall audit all refund requests and completed refunds.
+
+\paragraph{FR-M29-105 Reward Point Allocation}
+The system shall audit allocation of reward points.
+
+\paragraph{FR-M29-106 Reward Point Redemption}
+The system shall audit redemption of reward points.
+
+\paragraph{FR-M29-107 Wallet Transaction}
+The system shall audit every digital wallet transaction.
+
+\paragraph{FR-M29-108 Invoice Generation}
+The system shall audit invoice creation events.
+
+\paragraph{FR-M29-109 Financial Adjustment}
+The system shall audit authorized financial adjustments.
+
+\paragraph{FR-M29-110 Financial Record Export}
+The system shall audit export of financial information.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Marketplace Audit}
+
+\paragraph{FR-M29-111 Product Listing}
+The system shall audit creation of marketplace listings.
+
+\paragraph{FR-M29-112 Product Modification}
+The system shall audit modifications to marketplace listings.
+
+\paragraph{FR-M29-113 Product Removal}
+The system shall audit removal of marketplace listings.
+
+\paragraph{FR-M29-114 Marketplace Purchase}
+The system shall audit marketplace purchase transactions.
+
+\paragraph{FR-M29-115 Marketplace Cancellation}
+The system shall audit cancelled marketplace orders.
+
+\paragraph{FR-M29-116 Marketplace Shipment}
+The system shall audit shipment initiation.
+
+\paragraph{FR-M29-117 Marketplace Delivery}
+The system shall audit successful deliveries.
+
+\paragraph{FR-M29-118 Marketplace Return}
+The system shall audit returned marketplace items.
+
+\paragraph{FR-M29-119 Marketplace Review}
+The system shall audit customer reviews and ratings.
+
+\paragraph{FR-M29-120 Marketplace Dispute}
+The system shall audit disputes arising from marketplace transactions.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Donation and Reward Audit}
+
+\paragraph{FR-M29-121 Donation Registration}
+The system shall audit donation registrations.
+
+\paragraph{FR-M29-122 Donation Approval}
+The system shall audit approval of donated items.
+
+\paragraph{FR-M29-123 Donation Distribution}
+The system shall audit distribution of donated equipment.
+
+\paragraph{FR-M29-124 Donation Recipient}
+The system shall audit assignment of donation recipients.
+
+\paragraph{FR-M29-125 Donation Completion}
+The system shall audit completed donation activities.
+
+\paragraph{FR-M29-126 Reward Campaign}
+The system shall audit creation of reward campaigns.
+
+\paragraph{FR-M29-127 Reward Modification}
+The system shall audit modifications to reward campaigns.
+
+\paragraph{FR-M29-128 Reward Expiration}
+The system shall audit expired rewards.
+
+\paragraph{FR-M29-129 Coupon Generation}
+The system shall audit coupon generation.
+
+\paragraph{FR-M29-130 Coupon Redemption}
+The system shall audit redemption of promotional coupons.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Repair and Refurbishment Audit}
+
+\paragraph{FR-M29-131 Repair Request}
+The system shall audit repair requests.
+
+\paragraph{FR-M29-132 Technician Assignment}
+The system shall audit assignment of technicians.
+
+\paragraph{FR-M29-133 Diagnostic Result}
+The system shall audit diagnostic reports.
+
+\paragraph{FR-M29-134 Repair Activity}
+The system shall audit repair operations.
+
+\paragraph{FR-M29-135 Spare Part Usage}
+The system shall audit usage of spare parts.
+
+\paragraph{FR-M29-136 Refurbishment Activity}
+The system shall audit refurbishment processes.
+
+\paragraph{FR-M29-137 Quality Inspection}
+The system shall audit quality inspections.
+
+\paragraph{FR-M29-138 Repair Completion}
+The system shall audit completion of repair work.
+
+\paragraph{FR-M29-139 Repair Rejection}
+The system shall audit rejected repairs.
+
+\paragraph{FR-M29-140 Device Certification}
+The system shall audit certification of refurbished devices.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Recycling Audit}
+
+\paragraph{FR-M29-141 Recycling Batch Creation}
+The system shall audit creation of recycling batches.
+
+\paragraph{FR-M29-142 Material Classification}
+The system shall audit classification of recyclable materials.
+
+\paragraph{FR-M29-143 Material Processing}
+The system shall audit recycling processing activities.
+
+\paragraph{FR-M29-144 Hazardous Waste Processing}
+The system shall audit hazardous waste handling operations.
+
+\paragraph{FR-M29-145 Material Recovery}
+The system shall audit recovered materials.
+
+\paragraph{FR-M29-146 Recovery Yield}
+The system shall audit recovery yield calculations.
+
+\paragraph{FR-M29-147 Recycling Certificate}
+The system shall audit issuance of recycling certificates.
+
+\paragraph{FR-M29-148 Carbon Reduction Record}
+The system shall audit carbon reduction calculations.
+
+\paragraph{FR-M29-149 Environmental Report}
+The system shall audit environmental reporting activities.
+
+\paragraph{FR-M29-150 Recycling Completion}
+The system shall audit successful completion of recycling operations.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Artificial Intelligence Audit}
+
+\paragraph{FR-M29-151 AI Model Invocation}
+The system shall audit every invocation of an artificial intelligence
+model.
+
+\paragraph{FR-M29-152 AI Model Version}
+The system shall record the version identifier of the AI model used for
+each inference.
+
+\paragraph{FR-M29-153 Dataset Version}
+The system shall record the dataset version associated with the deployed
+AI model where applicable.
+
+\paragraph{FR-M29-154 Prediction Request}
+The system shall audit every prediction request submitted to the AI
+service.
+
+\paragraph{FR-M29-155 Prediction Result}
+The system shall audit prediction results returned by the AI model.
+
+\paragraph{FR-M29-156 Confidence Score}
+The system shall record the confidence score associated with every AI
+prediction.
+
+\paragraph{FR-M29-157 Processing Duration}
+The system shall record the inference processing time.
+
+\paragraph{FR-M29-158 Input Source}
+The system shall record the origin of AI input including mobile, web,
+desktop, API, or batch processing.
+
+\paragraph{FR-M29-159 Manual Override}
+The system shall audit manual overrides of AI-generated recommendations.
+
+\paragraph{FR-M29-160 AI Feedback}
+The system shall audit user feedback submitted for AI predictions.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{API Audit}
+
+\paragraph{FR-M29-161 API Request}
+The system shall audit every API request.
+
+\paragraph{FR-M29-162 API Response}
+The system shall audit every API response.
+
+\paragraph{FR-M29-163 HTTP Method}
+The system shall record the HTTP method used for every API request.
+
+\paragraph{FR-M29-164 Endpoint}
+The system shall record the accessed API endpoint.
+
+\paragraph{FR-M29-165 Response Status}
+The system shall record the HTTP response status code.
+
+\paragraph{FR-M29-166 API Client}
+The system shall identify the requesting client application.
+
+\paragraph{FR-M29-167 API Key}
+The system shall audit API key usage where applicable.
+
+\paragraph{FR-M29-168 Request Size}
+The system shall record request payload size.
+
+\paragraph{FR-M29-169 Response Size}
+The system shall record response payload size.
+
+\paragraph{FR-M29-170 API Failure}
+The system shall audit failed API requests including the associated
+error code and reason.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Notification Audit}
+
+\paragraph{FR-M29-171 Email Notification}
+The system shall audit email notifications generated by the platform.
+
+\paragraph{FR-M29-172 SMS Notification}
+The system shall audit SMS notifications.
+
+\paragraph{FR-M29-173 Push Notification}
+The system shall audit push notifications.
+
+\paragraph{FR-M29-174 In-App Notification}
+The system shall audit in-application notifications.
+
+\paragraph{FR-M29-175 Notification Delivery}
+The system shall record notification delivery status.
+
+\paragraph{FR-M29-176 Notification Failure}
+The system shall audit notification delivery failures.
+
+\paragraph{FR-M29-177 Notification Retry}
+The system shall audit notification retry operations.
+
+\paragraph{FR-M29-178 Notification Read}
+The system shall audit notification read acknowledgements.
+
+\paragraph{FR-M29-179 Notification Dismissal}
+The system shall audit dismissed notifications.
+
+\paragraph{FR-M29-180 Notification Template}
+The system shall audit creation, modification, and deletion of
+notification templates.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{System Configuration Audit}
+
+\paragraph{FR-M29-181 Configuration Change}
+The system shall audit modifications to system configuration.
+
+\paragraph{FR-M29-182 Feature Flag}
+The system shall audit activation and deactivation of feature flags.
+
+\paragraph{FR-M29-183 System Parameter}
+The system shall audit modifications to configurable system parameters.
+
+\paragraph{FR-M29-184 Maintenance Mode}
+The system shall audit enabling and disabling of maintenance mode.
+
+\paragraph{FR-M29-185 Scheduler Configuration}
+The system shall audit modifications to scheduled jobs.
+
+\paragraph{FR-M29-186 Integration Configuration}
+The system shall audit changes to third-party integration settings.
+
+\paragraph{FR-M29-187 Security Configuration}
+The system shall audit security configuration changes.
+
+\paragraph{FR-M29-188 Backup Configuration}
+The system shall audit backup configuration modifications.
+
+\paragraph{FR-M29-189 Restore Configuration}
+The system shall audit restore configuration changes.
+
+\paragraph{FR-M29-190 Audit Policy}
+The system shall audit modifications to audit logging policies.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Database and Infrastructure Audit}
+
+\paragraph{FR-M29-191 Database Backup}
+The system shall audit database backup operations.
+
+\paragraph{FR-M29-192 Database Restore}
+The system shall audit database restoration activities.
+
+\paragraph{FR-M29-193 Database Connection}
+The system shall audit database connection failures.
+
+\paragraph{FR-M29-194 Data Import}
+The system shall audit data import operations.
+
+\paragraph{FR-M29-195 Data Export}
+The system shall audit data export operations.
+
+\paragraph{FR-M29-196 Bulk Data Modification}
+The system shall audit bulk updates affecting multiple records.
+
+\paragraph{FR-M29-197 Scheduled Job}
+The system shall audit execution of scheduled background jobs.
+
+\paragraph{FR-M29-198 System Startup}
+The system shall audit application startup events.
+
+\paragraph{FR-M29-199 System Shutdown}
+The system shall audit application shutdown events.
+
+\paragraph{FR-M29-200 Service Failure}
+The system shall audit failures of application services,
+microservices, queues, storage services, databases, or infrastructure
+components.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Security Monitoring and Threat Detection}
+
+\paragraph{FR-M29-201 Security Alert}
+The system shall automatically generate audit events for detected
+security alerts.
+
+\paragraph{FR-M29-202 Brute Force Detection}
+The system shall audit repeated failed authentication attempts that
+exceed configured thresholds.
+
+\paragraph{FR-M29-203 Suspicious Login}
+The system shall audit suspicious login attempts based on configured
+security policies.
+
+\paragraph{FR-M29-204 Privilege Abuse}
+The system shall audit suspected privilege abuse activities.
+
+\paragraph{FR-M29-205 Unauthorized Access}
+The system shall audit unauthorized attempts to access protected
+resources.
+
+\paragraph{FR-M29-206 Account Compromise}
+The system shall record suspected account compromise events.
+
+\paragraph{FR-M29-207 Data Tampering}
+The system shall audit detected attempts to alter protected business
+records or audit logs.
+
+\paragraph{FR-M29-208 File Integrity Monitoring}
+The system shall audit file integrity verification failures.
+
+\paragraph{FR-M29-209 Malware Detection}
+The system shall audit malware detection events reported by integrated
+security services.
+
+\paragraph{FR-M29-210 Incident Correlation}
+The system shall correlate related security events using correlation
+identifiers.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Audit Search and Investigation}
+
+\paragraph{FR-M29-211 Audit Search}
+The system shall provide advanced searching of audit records.
+
+\paragraph{FR-M29-212 Search Filters}
+The system shall support filtering by user, module, event type,
+severity, organization, device, IP address, date, time, entity,
+transaction identifier, and status.
+
+\paragraph{FR-M29-213 Audit Timeline}
+The system shall display chronological timelines for related audit
+events.
+
+\paragraph{FR-M29-214 Audit Correlation}
+The system shall correlate events across multiple modules involved in
+the same business transaction.
+
+\paragraph{FR-M29-215 Investigation Workspace}
+The system shall provide investigators with a dedicated audit review
+workspace.
+
+\paragraph{FR-M29-216 Audit Export}
+The system shall allow authorized export of audit records.
+
+\paragraph{FR-M29-217 Export Restriction}
+The system shall restrict audit exports according to role,
+classification, and applicable legal requirements.
+
+\paragraph{FR-M29-218 Audit Evidence}
+The system shall preserve exported audit records as admissible
+investigation evidence where applicable.
+
+\paragraph{FR-M29-219 Investigation Notes}
+The system shall allow authorized investigators to record investigation
+notes linked to audit events.
+
+\paragraph{FR-M29-220 Investigation Report}
+The system shall generate investigation reports from selected audit
+records.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Audit Analytics and Reporting}
+
+\paragraph{FR-M29-221 Audit Dashboard}
+The system shall provide role-based audit dashboards.
+
+\paragraph{FR-M29-222 User Activity Dashboard}
+The dashboard shall summarize user activities.
+
+\paragraph{FR-M29-223 Security Dashboard}
+The dashboard shall summarize security events.
+
+\paragraph{FR-M29-224 Administrative Dashboard}
+The dashboard shall summarize administrative activities.
+
+\paragraph{FR-M29-225 Operational Dashboard}
+The dashboard shall summarize operational business events.
+
+\paragraph{FR-M29-226 Trend Analysis}
+The system shall analyze historical audit trends.
+
+\paragraph{FR-M29-227 Anomaly Detection}
+The system may identify unusual activity patterns using configured
+analytics.
+
+\paragraph{FR-M29-228 Audit Metrics}
+The system shall calculate configurable audit performance metrics.
+
+\paragraph{FR-M29-229 Compliance Report}
+The system shall generate compliance audit reports.
+
+\paragraph{FR-M29-230 Executive Report}
+The system shall generate executive audit summaries.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Retention and Archiving}
+
+\paragraph{FR-M29-231 Audit Retention}
+The system shall retain audit records according to configured
+retention policies.
+
+\paragraph{FR-M29-232 Legal Hold}
+The system shall prevent deletion of audit records under legal,
+regulatory, or investigative hold.
+
+\paragraph{FR-M29-233 Audit Archive}
+The system shall archive eligible audit records.
+
+\paragraph{FR-M29-234 Archive Retrieval}
+The system shall permit authorized retrieval of archived audit records.
+
+\paragraph{FR-M29-235 Audit Disposal}
+The system shall dispose of audit records only after retention
+requirements have been satisfied.
+
+\paragraph{FR-M29-236 Disposal Approval}
+The system shall require authorized approval before disposing of audit
+records.
+
+\paragraph{FR-M29-237 Tamper Protection}
+The system shall protect audit records against unauthorized
+modification or deletion.
+
+\paragraph{FR-M29-238 Integrity Verification}
+The system shall periodically verify the integrity of stored audit
+records.
+
+\paragraph{FR-M29-239 Digital Hash}
+The system shall maintain cryptographic hashes for protected audit
+records where configured.
+
+\paragraph{FR-M29-240 Immutable Storage}
+The system shall support immutable storage technologies for audit
+records where configured.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Principal Workflow: Record Audit Event}
+
+\begin{enumerate}
+\item A user, service, API, or scheduled process performs an auditable
+operation.
+\item The system validates the operation.
+\item The operation is executed.
+\item The Audit Module automatically captures the event.
+\item User identity, timestamp, module, entity, action, device,
+location, session, and transaction identifiers are recorded.
+\item The audit record receives a unique identifier.
+\item Integrity metadata is generated.
+\item The audit record is securely stored.
+\item Audit dashboards and analytics are updated.
+\item Security alerts are generated where required.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Principal Workflow: Investigate Security Event}
+
+\begin{enumerate}
+\item An investigator searches audit records.
+\item The system applies search filters.
+\item Matching audit records are displayed.
+\item Related transactions are correlated.
+\item The investigator reviews timelines and evidence.
+\item Investigation notes are recorded.
+\item Required reports are generated.
+\item Investigation records remain linked to the audit history.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Principal Workflow: Generate Audit Report}
+
+\begin{enumerate}
+\item The authorized user selects the report type.
+\item Report parameters are specified.
+\item The system retrieves eligible audit records.
+\item Security filtering is applied.
+\item The report is generated.
+\item The report is exported or distributed where authorized.
+\item The report generation activity itself is audited.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Alternative Workflow: Failed Login}
+
+\begin{enumerate}
+\item A user submits invalid credentials.
+\item Authentication fails.
+\item The failed attempt is audited.
+\item Failed-attempt counters are updated.
+\item Security alerts are generated if configured thresholds are
+reached.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+\item Every audit record shall have a unique identifier.
+\item Audit timestamps shall use a trusted synchronized time source.
+\item Audit records shall not be modified by ordinary users.
+\item Audit deletion shall require authorized approval.
+\item Every export shall itself generate an audit record.
+\item Audit logs shall remain searchable throughout the retention
+period.
+\item Protected audit records shall be encrypted at rest and during
+transmission.
+\item Audit records under legal hold shall not be disposed of.
+\item Audit integrity verification shall detect unauthorized changes.
+\item Every security event shall include severity classification.
+\item Every administrative action shall be audited.
+\item Every financial transaction shall be auditable.
+\item AI inference events shall be traceable to the deployed model
+version.
+\item Distributed transactions shall support correlation identifiers.
+\item Audit logging shall continue automatically without user
+intervention.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+\item audit storage unavailable;
+\item database unavailable;
+\item insufficient storage capacity;
+\item corrupted audit repository;
+\item timestamp synchronization failure;
+\item integrity verification failure;
+\item unauthorized audit access;
+\item export exceeds authorization;
+\item archive retrieval failure;
+\item digital signature verification failure;
+\item network interruption during audit submission;
+\item scheduled retention process failure;
+\item duplicate correlation identifier detected;
+\item audit analytics service unavailable;
+\item backup restoration failure.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M29-001}
+Every auditable system event produces a unique audit record.
+
+\paragraph{AC-M29-002}
+Authentication, authorization, administrative, operational, financial,
+AI, API, and security events are completely traceable.
+
+\paragraph{AC-M29-003}
+Authorized investigators can search, correlate, and review audit
+records.
+
+\paragraph{AC-M29-004}
+Audit records cannot be modified without detection.
+
+\paragraph{AC-M29-005}
+Audit exports comply with configured authorization policies.
+
+\paragraph{AC-M29-006}
+Audit dashboards accurately summarize recorded activities.
+
+\paragraph{AC-M29-007}
+Security alerts are generated for configured critical events.
+
+\paragraph{AC-M29-008}
+Audit records remain available throughout the configured retention
+period.
+
+\paragraph{AC-M29-009}
+Archived audit records are retrievable by authorized users.
+
+\paragraph{AC-M29-010}
+The system maintains complete accountability for all significant
+activities performed within EcoTrace.
+% =========================================================
+% MODULE 30
+% =========================================================
+
+\section{Module 30: Administration and System Configuration}
+\label{sec:module30}
+
+\subsection{Purpose}
+
+The Administration and System Configuration Module shall provide
+centralized governance, configuration, administration, monitoring,
+security management, operational control, and platform maintenance for
+the EcoTrace Intelligent Electronic Waste Recovery and Circular Economy
+Management System.
+
+This module shall enable authorized administrators to configure,
+monitor, manage, optimize, secure, and maintain every component of the
+EcoTrace ecosystem, including mobile applications, web applications,
+Windows desktop applications, cloud infrastructure, Firebase services,
+AI services, external integrations, business rules, organizational
+settings, security policies, workflow engines, notifications, system
+parameters, scheduled services, backups, monitoring tools, and platform
+maintenance.
+
+The module shall provide enterprise-level administration capabilities
+while ensuring confidentiality, integrity, availability,
+accountability, traceability, and regulatory compliance throughout the
+entire platform.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+
+\item Super Administrator
+
+\item System Administrator
+
+\item Security Administrator
+
+\item Database Administrator
+
+\item AI Administrator
+
+\item Network Administrator
+
+\item Compliance Administrator
+
+\item Environmental Administrator
+
+\item Finance Administrator
+
+\item Organization Administrator
+
+\item Technical Support Engineer
+
+\item DevOps Engineer
+
+\item Cloud Infrastructure Administrator
+
+\item System Auditor
+
+\item Disaster Recovery Administrator
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Preconditions}
+
+\begin{itemize}
+
+\item The administrator has successfully authenticated.
+
+\item Multi-factor authentication has been completed where required.
+
+\item The administrator possesses the required permissions.
+
+\item Core platform services are operational.
+
+\item System configuration repositories are available.
+
+\item Audit logging is enabled.
+
+\item Database connectivity is available.
+
+\item Cloud infrastructure is operational.
+
+\item Required administrative services are running.
+
+\item Backup services are available.
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Postconditions}
+
+Upon successful completion of an administrative operation:
+
+\begin{itemize}
+
+\item Configuration changes shall be validated.
+
+\item Changes shall be stored securely.
+
+\item Audit records shall be created.
+
+\item Affected services shall receive updated configurations.
+
+\item Authorized administrators shall receive confirmation.
+
+\item Notifications shall be generated where required.
+
+\item Previous configuration versions shall remain recoverable.
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Functional Requirements}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Administrative Dashboard}
+
+\paragraph{FR-M30-001 Administrative Dashboard}
+
+The system shall provide an enterprise administrative dashboard.
+
+\paragraph{FR-M30-002 Dashboard Widgets}
+
+The dashboard shall support configurable widgets.
+
+\paragraph{FR-M30-003 System Overview}
+
+The dashboard shall display overall system status.
+
+\paragraph{FR-M30-004 Platform Statistics}
+
+The dashboard shall summarize operational statistics.
+
+\paragraph{FR-M30-005 Service Health}
+
+The dashboard shall display health status of all major platform
+services.
+
+\paragraph{FR-M30-006 User Statistics}
+
+The dashboard shall summarize registered users.
+
+\paragraph{FR-M30-007 Organization Statistics}
+
+The dashboard shall summarize registered organizations.
+
+\paragraph{FR-M30-008 Operational Statistics}
+
+The dashboard shall summarize pickup, recycling, repair, inventory,
+marketplace, and donation statistics.
+
+\paragraph{FR-M30-009 AI Statistics}
+
+The dashboard shall summarize AI model usage.
+
+\paragraph{FR-M30-010 Security Statistics}
+
+The dashboard shall summarize security events.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{System Configuration}
+
+\paragraph{FR-M30-011 Configuration Management}
+
+The system shall support centralized configuration management.
+
+\paragraph{FR-M30-012 Configuration Repository}
+
+The system shall maintain a secure configuration repository.
+
+\paragraph{FR-M30-013 Configuration Version}
+
+Every configuration shall maintain version history.
+
+\paragraph{FR-M30-014 Configuration Approval}
+
+Critical configuration changes shall require approval.
+
+\paragraph{FR-M30-015 Configuration Rollback}
+
+The system shall support rollback to previous configuration versions.
+
+\paragraph{FR-M30-016 Global Settings}
+
+The system shall support global application settings.
+
+\paragraph{FR-M30-017 Regional Settings}
+
+The system shall support regional configurations.
+
+\paragraph{FR-M30-018 Localization}
+
+The system shall support language localization settings.
+
+\paragraph{FR-M30-019 Time Zone}
+
+The system shall support configurable time zones.
+
+\paragraph{FR-M30-020 Currency}
+
+The system shall support configurable currencies.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{User Administration}
+
+\paragraph{FR-M30-021 User Management}
+The system shall provide centralized administration of all user
+accounts within the EcoTrace platform.
+
+\paragraph{FR-M30-022 User Search}
+The system shall allow administrators to search users using name,
+email address, phone number, organization, role, account status, and
+unique user identifier.
+
+\paragraph{FR-M30-023 User Profile}
+The system shall display complete administrative user profiles.
+
+\paragraph{FR-M30-024 User Creation}
+The system shall allow authorized administrators to create new user
+accounts.
+
+\paragraph{FR-M30-025 User Modification}
+The system shall allow authorized administrators to update user
+information.
+
+\paragraph{FR-M30-026 User Suspension}
+The system shall allow authorized administrators to suspend user
+accounts.
+
+\paragraph{FR-M30-027 User Reactivation}
+The system shall allow restoration of suspended user accounts.
+
+\paragraph{FR-M30-028 User Lock}
+The system shall allow immediate locking of compromised user accounts.
+
+\paragraph{FR-M30-029 User Unlock}
+The system shall allow unlocking of previously locked accounts.
+
+\paragraph{FR-M30-030 Password Reset}
+The system shall allow administrators to initiate secure password reset
+procedures.
+
+\paragraph{FR-M30-031 Account Verification}
+The system shall display account verification status.
+
+\paragraph{FR-M30-032 Email Verification}
+The system shall allow administrators to verify email status.
+
+\paragraph{FR-M30-033 Phone Verification}
+The system shall allow administrators to verify phone number status.
+
+\paragraph{FR-M30-034 Multi-Factor Authentication}
+The system shall allow administrators to enforce multi-factor
+authentication requirements.
+
+\paragraph{FR-M30-035 User Session Management}
+The system shall display active user sessions.
+
+\paragraph{FR-M30-036 Session Revocation}
+The system shall allow administrators to terminate active sessions.
+
+\paragraph{FR-M30-037 Device Management}
+The system shall display registered user devices.
+
+\paragraph{FR-M30-038 Device Revocation}
+The system shall allow administrators to revoke trusted devices.
+
+\paragraph{FR-M30-039 Login History}
+The system shall display user authentication history.
+
+\paragraph{FR-M30-040 Administrative Audit}
+The system shall audit all administrative user-management activities.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Role Management}
+
+\paragraph{FR-M30-041 Role Administration}
+The system shall provide centralized role administration.
+
+\paragraph{FR-M30-042 Role Creation}
+The system shall allow creation of custom roles.
+
+\paragraph{FR-M30-043 Role Modification}
+The system shall allow modification of existing roles.
+
+\paragraph{FR-M30-044 Role Deletion}
+The system shall allow deletion of unused custom roles.
+
+\paragraph{FR-M30-045 System Roles}
+The system shall protect predefined system roles from unauthorized
+modification.
+
+\paragraph{FR-M30-046 Role Description}
+Each role shall include a unique name and descriptive metadata.
+
+\paragraph{FR-M30-047 Role Assignment}
+The system shall allow assignment of roles to users.
+
+\paragraph{FR-M30-048 Multiple Roles}
+The system shall support assignment of multiple roles where permitted.
+
+\paragraph{FR-M30-049 Role Revocation}
+The system shall allow removal of assigned roles.
+
+\paragraph{FR-M30-050 Role Hierarchy}
+The system shall support hierarchical role relationships.
+
+\paragraph{FR-M30-051 Organizational Roles}
+The system shall support organization-specific administrative roles.
+
+\paragraph{FR-M30-052 Regional Roles}
+The system shall support region-level administration roles.
+
+\paragraph{FR-M30-053 Facility Roles}
+The system shall support facility-specific administrative roles.
+
+\paragraph{FR-M30-054 Temporary Roles}
+The system shall support temporary role assignments.
+
+\paragraph{FR-M30-055 Role Expiration}
+Temporary administrative roles shall automatically expire according to
+configured policies.
+
+\paragraph{FR-M30-056 Role Approval}
+High-privilege role assignments shall require approval.
+
+\paragraph{FR-M30-057 Separation of Duties}
+The system shall enforce configured separation-of-duty policies.
+
+\paragraph{FR-M30-058 Administrative Delegation}
+The system shall support delegated administrative authority.
+
+\paragraph{FR-M30-059 Delegation Expiration}
+Delegated authority shall automatically expire.
+
+\paragraph{FR-M30-060 Role Audit}
+All role administration activities shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Permission Management}
+
+\paragraph{FR-M30-061 Permission Repository}
+The system shall maintain a centralized permission repository.
+
+\paragraph{FR-M30-062 Permission Categories}
+Permissions shall be grouped by functional modules.
+
+\paragraph{FR-M30-063 Read Permission}
+The system shall support read permissions.
+
+\paragraph{FR-M30-064 Create Permission}
+The system shall support create permissions.
+
+\paragraph{FR-M30-065 Update Permission}
+The system shall support update permissions.
+
+\paragraph{FR-M30-066 Delete Permission}
+The system shall support delete permissions.
+
+\paragraph{FR-M30-067 Export Permission}
+The system shall support export permissions.
+
+\paragraph{FR-M30-068 Import Permission}
+The system shall support import permissions.
+
+\paragraph{FR-M30-069 Approval Permission}
+The system shall support approval permissions.
+
+\paragraph{FR-M30-070 Administrative Permission}
+The system shall support administrative permissions.
+
+\paragraph{FR-M30-071 Permission Assignment}
+The system shall allow assignment of permissions to roles.
+
+\paragraph{FR-M30-072 Permission Revocation}
+The system shall allow removal of permissions from roles.
+
+\paragraph{FR-M30-073 Permission Inheritance}
+The system shall support hierarchical permission inheritance.
+
+\paragraph{FR-M30-074 Permission Validation}
+The system shall validate permissions before execution of protected
+operations.
+
+\paragraph{FR-M30-075 Dynamic Authorization}
+Permission evaluation shall occur during every protected transaction.
+
+\paragraph{FR-M30-076 Restricted Permission}
+The system shall protect privileged permissions from unauthorized
+assignment.
+
+\paragraph{FR-M30-077 Permission Templates}
+The system shall support reusable permission templates.
+
+\paragraph{FR-M30-078 Permission Preview}
+Administrators shall be able to preview effective permissions before
+assignment.
+
+\paragraph{FR-M30-079 Permission Conflict}
+The system shall detect conflicting permission assignments.
+
+\paragraph{FR-M30-080 Permission Audit}
+All permission modifications shall be recorded by Module 29.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Organization Administration}
+
+\paragraph{FR-M30-081 Organization Repository}
+The system shall maintain a centralized repository of all registered
+organizations participating in the EcoTrace platform.
+
+\paragraph{FR-M30-082 Organization Registration}
+The system shall allow authorized administrators to register new
+organizations.
+
+\paragraph{FR-M30-083 Organization Profile}
+The system shall maintain organizational profile information including
+legal name, registration number, address, contact information,
+organization type, and operational status.
+
+\paragraph{FR-M30-084 Organization Classification}
+The system shall classify organizations according to approved business
+categories including Government Agency, Recycling Company, Educational
+Institution, Healthcare Facility, Commercial Enterprise, NGO, Collection
+Partner, Manufacturer, Retailer, and Other Approved Categories.
+
+\paragraph{FR-M30-085 Organization Verification}
+The system shall support administrative verification of registered
+organizations.
+
+\paragraph{FR-M30-086 Organization Approval}
+The system shall require approval before activating newly registered
+organizations.
+
+\paragraph{FR-M30-087 Organization Suspension}
+The system shall allow authorized administrators to suspend
+organizations.
+
+\paragraph{FR-M30-088 Organization Reactivation}
+The system shall allow reinstatement of suspended organizations.
+
+\paragraph{FR-M30-089 Organization Deactivation}
+The system shall support permanent deactivation of organizations
+according to approved policies.
+
+\paragraph{FR-M30-090 Organization Search}
+The system shall allow administrators to search organizations using
+multiple criteria.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Branch Administration}
+
+\paragraph{FR-M30-091 Branch Management}
+The system shall support administration of organizational branches.
+
+\paragraph{FR-M30-092 Branch Registration}
+The system shall allow authorized administrators to register new
+branches.
+
+\paragraph{FR-M30-093 Branch Update}
+The system shall allow modification of branch information.
+
+\paragraph{FR-M30-094 Branch Closure}
+The system shall support closure of organizational branches.
+
+\paragraph{FR-M30-095 Branch Assignment}
+The system shall allow assignment of users to branches.
+
+\paragraph{FR-M30-096 Branch Manager}
+The system shall support designation of branch managers.
+
+\paragraph{FR-M30-097 Branch Status}
+The system shall maintain operational status for every branch.
+
+\paragraph{FR-M30-098 Branch Location}
+The system shall maintain geographic location information for branches.
+
+\paragraph{FR-M30-099 Branch Capacity}
+The system shall maintain operational capacity information for branches.
+
+\paragraph{FR-M30-100 Branch Audit}
+All branch administration activities shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Facility Administration}
+
+\paragraph{FR-M30-101 Facility Registration}
+The system shall allow registration of operational facilities.
+
+\paragraph{FR-M30-102 Facility Categories}
+The system shall support categories including Collection Centre,
+Warehouse, Recycling Plant, Repair Centre, Refurbishment Centre,
+Administrative Office, Laboratory, and Disposal Facility.
+
+\paragraph{FR-M30-103 Facility Information}
+The system shall maintain facility profile information.
+
+\paragraph{FR-M30-104 Facility Status}
+The system shall maintain facility operational status.
+
+\paragraph{FR-M30-105 Facility Capacity}
+The system shall maintain facility processing capacity.
+
+\paragraph{FR-M30-106 Facility Manager}
+The system shall support assignment of facility managers.
+
+\paragraph{FR-M30-107 Facility Operating Hours}
+The system shall maintain operating schedules for facilities.
+
+\paragraph{FR-M30-108 Facility Services}
+The system shall maintain services provided by each facility.
+
+\paragraph{FR-M30-109 Facility Closure}
+The system shall support temporary or permanent facility closure.
+
+\paragraph{FR-M30-110 Facility Audit}
+All facility administration activities shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Business Rules Engine}
+
+\paragraph{FR-M30-111 Business Rule Repository}
+The system shall maintain a centralized business rule repository.
+
+\paragraph{FR-M30-112 Rule Creation}
+The system shall allow authorized administrators to create business
+rules.
+
+\paragraph{FR-M30-113 Rule Modification}
+The system shall allow modification of existing business rules.
+
+\paragraph{FR-M30-114 Rule Deletion}
+The system shall allow removal of obsolete business rules.
+
+\paragraph{FR-M30-115 Rule Versioning}
+Every business rule shall maintain version history.
+
+\paragraph{FR-M30-116 Rule Validation}
+Business rules shall be validated before activation.
+
+\paragraph{FR-M30-117 Rule Activation}
+Authorized administrators shall activate approved business rules.
+
+\paragraph{FR-M30-118 Rule Deactivation}
+The system shall support temporary deactivation of business rules.
+
+\paragraph{FR-M30-119 Rule Priority}
+The system shall support configurable rule priorities.
+
+\paragraph{FR-M30-120 Rule Conflict Detection}
+The system shall detect conflicting business rules before activation.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Workflow Configuration}
+
+\paragraph{FR-M30-121 Workflow Repository}
+The system shall maintain a repository of workflow definitions.
+
+\paragraph{FR-M30-122 Workflow Creation}
+The system shall allow administrators to create business workflows.
+
+\paragraph{FR-M30-123 Workflow Modification}
+The system shall allow modification of workflow definitions.
+
+\paragraph{FR-M30-124 Workflow Versioning}
+Workflow definitions shall maintain version history.
+
+\paragraph{FR-M30-125 Workflow Activation}
+Authorized administrators shall activate approved workflows.
+
+\paragraph{FR-M30-126 Workflow Deactivation}
+The system shall support deactivation of workflows.
+
+\paragraph{FR-M30-127 Workflow Validation}
+The system shall validate workflow integrity before activation.
+
+\paragraph{FR-M30-128 Workflow Simulation}
+The system shall support workflow simulation prior to deployment.
+
+\paragraph{FR-M30-129 Workflow Monitoring}
+The system shall monitor execution of configured workflows.
+
+\paragraph{FR-M30-130 Workflow Audit}
+All workflow administration activities shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection*{Approval Workflow Configuration}
+
+\paragraph{FR-M30-131 Approval Levels}
+The system shall support configurable multi-level approval workflows.
+
+\paragraph{FR-M30-132 Approval Roles}
+The system shall allow assignment of approval responsibilities to
+authorized roles.
+
+\paragraph{FR-M30-133 Sequential Approval}
+The system shall support sequential approval processes.
+
+\paragraph{FR-M30-134 Parallel Approval}
+The system shall support parallel approval processes.
+
+\paragraph{FR-M30-135 Conditional Approval}
+The system shall support conditional approval routing.
+
+\paragraph{FR-M30-136 Escalation Rules}
+The system shall support configurable approval escalation rules.
+
+\paragraph{FR-M30-137 Approval Time Limits}
+The system shall support configurable approval deadlines.
+
+\paragraph{FR-M30-138 Automatic Approval}
+The system shall support automatic approval according to configured
+business policies where permitted.
+
+\paragraph{FR-M30-139 Automatic Rejection}
+The system shall support automatic rejection according to configured
+business rules where permitted.
+
+\paragraph{FR-M30-140 Approval Workflow Audit}
+The system shall audit all approval workflow configuration changes.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Notification Configuration}
+
+\paragraph{FR-M30-141 Notification Management}
+The system shall provide centralized administration of all notification
+services.
+
+\paragraph{FR-M30-142 Notification Channels}
+The system shall support configuration of Email, SMS, Push
+Notifications, In-App Notifications, and Web Notifications.
+
+\paragraph{FR-M30-143 Notification Templates}
+The system shall allow administrators to create notification templates.
+
+\paragraph{FR-M30-144 Template Modification}
+The system shall allow modification of existing notification templates.
+
+\paragraph{FR-M30-145 Template Versioning}
+The system shall maintain version history for notification templates.
+
+\paragraph{FR-M30-146 Template Categories}
+Notification templates shall be organized by functional module and event
+type.
+
+\paragraph{FR-M30-147 Notification Scheduling}
+The system shall support scheduled notification delivery.
+
+\paragraph{FR-M30-148 Notification Priority}
+The system shall support configurable notification priorities.
+
+\paragraph{FR-M30-149 Retry Policy}
+The system shall support configurable retry policies for failed
+notifications.
+
+\paragraph{FR-M30-150 Notification Audit}
+All notification configuration activities shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Artificial Intelligence Configuration}
+
+\paragraph{FR-M30-151 AI Configuration}
+The system shall provide centralized administration of AI services.
+
+\paragraph{FR-M30-152 Model Repository}
+The system shall maintain a repository of approved AI models.
+
+\paragraph{FR-M30-153 Model Registration}
+The system shall allow registration of AI models.
+
+\paragraph{FR-M30-154 Model Deployment}
+Authorized administrators shall deploy approved AI models.
+
+\paragraph{FR-M30-155 Model Rollback}
+The system shall support rollback to previous AI model versions.
+
+\paragraph{FR-M30-156 Confidence Threshold}
+Administrators shall configure minimum confidence thresholds.
+
+\paragraph{FR-M30-157 Inference Configuration}
+The system shall support configuration of AI inference parameters.
+
+\paragraph{FR-M30-158 Dataset Configuration}
+The system shall maintain AI dataset configuration.
+
+\paragraph{FR-M30-159 AI Performance Monitoring}
+The system shall monitor AI model performance.
+
+\paragraph{FR-M30-160 AI Audit}
+All AI configuration activities shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{API Management}
+
+\paragraph{FR-M30-161 API Administration}
+The system shall provide centralized administration of APIs.
+
+\paragraph{FR-M30-162 API Registration}
+The system shall support registration of API services.
+
+\paragraph{FR-M30-163 API Versioning}
+The system shall maintain version history for APIs.
+
+\paragraph{FR-M30-164 API Documentation}
+The system shall maintain API documentation.
+
+\paragraph{FR-M30-165 API Authentication}
+The system shall support configuration of API authentication mechanisms.
+
+\paragraph{FR-M30-166 API Authorization}
+The system shall support configuration of API authorization policies.
+
+\paragraph{FR-M30-167 API Rate Limiting}
+The system shall support configurable API rate limits.
+
+\paragraph{FR-M30-168 API Key Management}
+The system shall provide secure management of API keys.
+
+\paragraph{FR-M30-169 API Monitoring}
+The system shall monitor API performance and availability.
+
+\paragraph{FR-M30-170 API Audit}
+All API administration activities shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{External Integration Management}
+
+\paragraph{FR-M30-171 Integration Repository}
+The system shall maintain a repository of external integrations.
+
+\paragraph{FR-M30-172 Integration Registration}
+The system shall allow registration of external services.
+
+\paragraph{FR-M30-173 Integration Activation}
+Authorized administrators shall activate configured integrations.
+
+\paragraph{FR-M30-174 Integration Deactivation}
+The system shall support temporary deactivation of integrations.
+
+\paragraph{FR-M30-175 Integration Validation}
+The system shall validate external integration connectivity.
+
+\paragraph{FR-M30-176 Integration Credentials}
+The system shall securely manage integration credentials.
+
+\paragraph{FR-M30-177 Integration Health}
+The system shall continuously monitor integration health.
+
+\paragraph{FR-M30-178 Integration Failure}
+The system shall notify administrators of integration failures.
+
+\paragraph{FR-M30-179 Integration Recovery}
+The system shall support recovery of failed integrations.
+
+\paragraph{FR-M30-180 Integration Audit}
+All integration management activities shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Firebase Administration}
+
+\paragraph{FR-M30-181 Firebase Project}
+The system shall support administration of connected Firebase projects.
+
+\paragraph{FR-M30-182 Authentication Configuration}
+The system shall support Firebase Authentication configuration.
+
+\paragraph{FR-M30-183 Firestore Configuration}
+The system shall support Cloud Firestore administration.
+
+\paragraph{FR-M30-184 Storage Configuration}
+The system shall support Firebase Storage configuration.
+
+\paragraph{FR-M30-185 Cloud Messaging}
+The system shall support Firebase Cloud Messaging administration.
+
+\paragraph{FR-M30-186 Cloud Functions}
+The system shall support Cloud Functions configuration.
+
+\paragraph{FR-M30-187 Firebase Monitoring}
+The system shall monitor Firebase service availability.
+
+\paragraph{FR-M30-188 Firebase Backup}
+The system shall support Firebase backup operations.
+
+\paragraph{FR-M30-189 Firebase Restore}
+The system shall support restoration of Firebase data.
+
+\paragraph{FR-M30-190 Firebase Audit}
+All Firebase administrative operations shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Cloud Infrastructure Configuration}
+
+\paragraph{FR-M30-191 Cloud Environment}
+The system shall support administration of cloud environments.
+
+\paragraph{FR-M30-192 Resource Monitoring}
+The system shall monitor cloud resource utilization.
+
+\paragraph{FR-M30-193 Compute Configuration}
+The system shall support compute resource configuration.
+
+\paragraph{FR-M30-194 Storage Configuration}
+The system shall support cloud storage configuration.
+
+\paragraph{FR-M30-195 Network Configuration}
+The system shall support cloud networking configuration.
+
+\paragraph{FR-M30-196 Security Groups}
+The system shall support management of cloud security groups.
+
+\paragraph{FR-M30-197 Secret Management}
+The system shall securely manage application secrets.
+
+\paragraph{FR-M30-198 Environment Variables}
+The system shall securely manage environment variables.
+
+\paragraph{FR-M30-199 Infrastructure Monitoring}
+The system shall continuously monitor infrastructure health.
+
+\paragraph{FR-M30-200 Cloud Audit}
+All cloud infrastructure administration activities shall be audited.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Monitoring and System Health}
+
+\paragraph{FR-M30-201 System Monitoring}
+The system shall provide centralized monitoring of all EcoTrace services.
+
+\paragraph{FR-M30-202 Service Availability}
+The system shall continuously monitor the availability of all critical
+application services.
+
+\paragraph{FR-M30-203 Health Dashboard}
+The system shall display a real-time system health dashboard.
+
+\paragraph{FR-M30-204 Service Status}
+The system shall indicate whether each service is Online, Offline,
+Degraded, Starting, Stopping, or Under Maintenance.
+
+\paragraph{FR-M30-205 Resource Utilization}
+The system shall monitor CPU, memory, storage, and network utilization.
+
+\paragraph{FR-M30-206 Application Health}
+The system shall monitor application responsiveness.
+
+\paragraph{FR-M30-207 Database Health}
+The system shall continuously monitor database health.
+
+\paragraph{FR-M30-208 Queue Monitoring}
+The system shall monitor background job queues.
+
+\paragraph{FR-M30-209 AI Service Monitoring}
+The system shall monitor AI inference services.
+
+\paragraph{FR-M30-210 Monitoring Alerts}
+The system shall notify administrators when monitoring thresholds are
+exceeded.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Performance Monitoring}
+
+\paragraph{FR-M30-211 Performance Metrics}
+The system shall collect application performance metrics.
+
+\paragraph{FR-M30-212 Response Time}
+The system shall monitor response time for all major services.
+
+\paragraph{FR-M30-213 API Performance}
+The system shall monitor API response times.
+
+\paragraph{FR-M30-214 Database Performance}
+The system shall monitor database query performance.
+
+\paragraph{FR-M30-215 AI Performance}
+The system shall monitor AI inference performance.
+
+\paragraph{FR-M30-216 Storage Performance}
+The system shall monitor cloud storage performance.
+
+\paragraph{FR-M30-217 Network Performance}
+The system shall monitor network latency.
+
+\paragraph{FR-M30-218 Trend Analysis}
+The system shall maintain historical performance trends.
+
+\paragraph{FR-M30-219 Capacity Forecasting}
+The system shall support capacity planning using historical metrics.
+
+\paragraph{FR-M30-220 Performance Audit}
+All performance configuration changes shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Logging Configuration}
+
+\paragraph{FR-M30-221 Centralized Logging}
+The system shall support centralized log management.
+
+\paragraph{FR-M30-222 Log Categories}
+The system shall categorize logs according to functional modules.
+
+\paragraph{FR-M30-223 Log Levels}
+The system shall support Debug, Information, Warning, Error, and Critical
+log levels.
+
+\paragraph{FR-M30-224 Log Retention}
+The system shall support configurable log-retention periods.
+
+\paragraph{FR-M30-225 Log Rotation}
+The system shall automatically rotate application logs.
+
+\paragraph{FR-M30-226 Log Compression}
+Archived logs shall be compressed where configured.
+
+\paragraph{FR-M30-227 Log Encryption}
+Protected logs shall be encrypted during storage.
+
+\paragraph{FR-M30-228 Log Search}
+Administrators shall be able to search centralized logs.
+
+\paragraph{FR-M30-229 Log Export}
+Authorized administrators shall export application logs.
+
+\paragraph{FR-M30-230 Logging Audit}
+Changes to logging configuration shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Backup Management}
+
+\paragraph{FR-M30-231 Backup Scheduling}
+The system shall support scheduled backups.
+
+\paragraph{FR-M30-232 Manual Backup}
+Authorized administrators shall initiate manual backups.
+
+\paragraph{FR-M30-233 Full Backup}
+The system shall support complete system backups.
+
+\paragraph{FR-M30-234 Incremental Backup}
+The system shall support incremental backups.
+
+\paragraph{FR-M30-235 Backup Verification}
+The system shall verify backup integrity.
+
+\paragraph{FR-M30-236 Backup Encryption}
+Backups shall be encrypted before storage.
+
+\paragraph{FR-M30-237 Backup Repository}
+The system shall maintain secure backup repositories.
+
+\paragraph{FR-M30-238 Backup Notification}
+Administrators shall receive notifications of completed or failed
+backups.
+
+\paragraph{FR-M30-239 Backup History}
+The system shall maintain backup history.
+
+\paragraph{FR-M30-240 Backup Audit}
+All backup operations shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Restore Management}
+
+\paragraph{FR-M30-241 Restore Operations}
+The system shall support restoration from authorized backups.
+
+\paragraph{FR-M30-242 Restore Validation}
+The system shall validate backup integrity before restoration.
+
+\paragraph{FR-M30-243 Partial Restore}
+The system shall support restoration of selected datasets.
+
+\paragraph{FR-M30-244 Complete Restore}
+The system shall support full system restoration.
+
+\paragraph{FR-M30-245 Restore Preview}
+Administrators shall preview restoration contents.
+
+\paragraph{FR-M30-246 Restore Confirmation}
+Critical restoration operations shall require confirmation.
+
+\paragraph{FR-M30-247 Restore Progress}
+The system shall display restoration progress.
+
+\paragraph{FR-M30-248 Restore Notification}
+Administrators shall receive restoration status notifications.
+
+\paragraph{FR-M30-249 Restore Verification}
+The system shall verify restored data integrity.
+
+\paragraph{FR-M30-250 Restore Audit}
+All restoration operations shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Disaster Recovery}
+
+\paragraph{FR-M30-251 Disaster Recovery Plan}
+The system shall maintain a configurable disaster recovery plan.
+
+\paragraph{FR-M30-252 Recovery Procedures}
+The system shall maintain documented recovery procedures.
+
+\paragraph{FR-M30-253 Recovery Point Objective}
+The system shall support configurable Recovery Point Objectives (RPO).
+
+\paragraph{FR-M30-254 Recovery Time Objective}
+The system shall support configurable Recovery Time Objectives (RTO).
+
+\paragraph{FR-M30-255 Disaster Recovery Testing}
+The system shall support scheduled disaster recovery testing.
+
+\paragraph{FR-M30-256 Failover}
+The system shall support controlled failover to standby infrastructure.
+
+\paragraph{FR-M30-257 Failback}
+The system shall support controlled failback to primary infrastructure.
+
+\paragraph{FR-M30-258 Recovery Notification}
+The system shall notify administrators during disaster recovery events.
+
+\paragraph{FR-M30-259 Recovery Reporting}
+The system shall generate disaster recovery reports.
+
+\paragraph{FR-M30-260 Disaster Recovery Audit}
+All disaster recovery operations shall be recorded by the Audit Trail
+and Activity Logging Module.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Maintenance Mode}
+
+\paragraph{FR-M30-261 Maintenance Mode}
+The system shall support placing the entire EcoTrace platform into
+maintenance mode.
+
+\paragraph{FR-M30-262 Scheduled Maintenance}
+The system shall allow administrators to schedule maintenance windows.
+
+\paragraph{FR-M30-263 Emergency Maintenance}
+The system shall allow authorized administrators to initiate emergency
+maintenance mode immediately.
+
+\paragraph{FR-M30-264 Maintenance Notification}
+The system shall notify users before scheduled maintenance begins.
+
+\paragraph{FR-M30-265 Maintenance Message}
+The system shall display configurable maintenance messages to users.
+
+\paragraph{FR-M30-266 Service Exemption}
+The system shall allow designated services to remain operational during
+maintenance.
+
+\paragraph{FR-M30-267 Maintenance Approval}
+Critical maintenance activities shall require administrative approval.
+
+\paragraph{FR-M30-268 Maintenance Completion}
+The system shall notify users when maintenance activities have been
+completed.
+
+\paragraph{FR-M30-269 Maintenance History}
+The system shall maintain a history of maintenance activities.
+
+\paragraph{FR-M30-270 Maintenance Audit}
+All maintenance activities shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Feature Flag Management}
+
+\paragraph{FR-M30-271 Feature Flags}
+The system shall support feature flag management.
+
+\paragraph{FR-M30-272 Feature Activation}
+Authorized administrators shall activate platform features.
+
+\paragraph{FR-M30-273 Feature Deactivation}
+Authorized administrators shall deactivate platform features.
+
+\paragraph{FR-M30-274 Feature Scope}
+Feature flags shall support Global, Organization, Branch, Facility,
+Role, and User scopes.
+
+\paragraph{FR-M30-275 Feature Rollout}
+The system shall support gradual rollout of new features.
+
+\paragraph{FR-M30-276 Feature Rollback}
+The system shall support immediate rollback of newly deployed features.
+
+\paragraph{FR-M30-277 Beta Features}
+The system shall support beta feature deployment.
+
+\paragraph{FR-M30-278 Experimental Features}
+Experimental features shall be isolated from production features.
+
+\paragraph{FR-M30-279 Feature Dependencies}
+The system shall validate feature dependencies before activation.
+
+\paragraph{FR-M30-280 Feature Audit}
+All feature flag modifications shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Scheduled Job Administration}
+
+\paragraph{FR-M30-281 Job Scheduler}
+The system shall provide centralized scheduled-job management.
+
+\paragraph{FR-M30-282 Job Creation}
+Authorized administrators shall create scheduled jobs.
+
+\paragraph{FR-M30-283 Job Modification}
+The system shall allow modification of scheduled jobs.
+
+\paragraph{FR-M30-284 Job Execution}
+The system shall execute scheduled jobs according to configured
+schedules.
+
+\paragraph{FR-M30-285 Job Suspension}
+Administrators shall suspend scheduled jobs.
+
+\paragraph{FR-M30-286 Job Resumption}
+The system shall resume suspended jobs.
+
+\paragraph{FR-M30-287 Job History}
+The system shall maintain execution history.
+
+\paragraph{FR-M30-288 Failed Job}
+The system shall identify failed scheduled jobs.
+
+\paragraph{FR-M30-289 Job Retry}
+The system shall retry failed jobs according to configured retry
+policies.
+
+\paragraph{FR-M30-290 Scheduler Audit}
+Scheduled-job administration shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{System Licensing and Version Management}
+
+\paragraph{FR-M30-291 License Management}
+The system shall support software license administration.
+
+\paragraph{FR-M30-292 License Validation}
+The system shall validate installed licenses.
+
+\paragraph{FR-M30-293 License Expiration}
+The system shall monitor software license expiration dates.
+
+\paragraph{FR-M30-294 Version Repository}
+The system shall maintain application version information.
+
+\paragraph{FR-M30-295 Version Deployment}
+The system shall record deployed software versions.
+
+\paragraph{FR-M30-296 Version Rollback}
+The system shall support rollback to previous software versions where
+approved.
+
+\paragraph{FR-M30-297 Environment Management}
+The system shall support Development, Testing, Staging, and Production
+environments.
+
+\paragraph{FR-M30-298 Environment Isolation}
+System environments shall remain logically isolated.
+
+\paragraph{FR-M30-299 Configuration Synchronization}
+The system shall support controlled synchronization of approved
+configuration between environments.
+
+\paragraph{FR-M30-300 Administration Audit}
+All licensing, version management, and environment administration
+activities shall be audited.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Principal Workflow: Configure System}
+
+\begin{enumerate}
+\item The administrator authenticates.
+\item The administrator opens the System Configuration module.
+\item The administrator selects the configuration category.
+\item Current configuration values are displayed.
+\item The administrator modifies permitted settings.
+\item The system validates the proposed configuration.
+\item Approval is requested where required.
+\item The configuration is saved.
+\item Changes are distributed to affected services.
+\item An audit record is created.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Principal Workflow: User Administration}
+
+\begin{enumerate}
+\item The administrator searches for a user.
+\item The system displays the user profile.
+\item The administrator updates user information, roles, or permissions.
+\item Validation rules are applied.
+\item Changes are saved.
+\item Notifications are generated where applicable.
+\item Audit records are created.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Principal Workflow: Backup and Restore}
+
+\begin{enumerate}
+\item The administrator selects Backup or Restore.
+\item The system validates permissions.
+\item Backup or restoration begins.
+\item Progress is monitored.
+\item Integrity verification is performed.
+\item Completion notifications are generated.
+\item Audit records are created.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Principal Workflow: Disaster Recovery}
+
+\begin{enumerate}
+\item A disaster event is declared.
+\item Recovery procedures are initiated.
+\item Backup integrity is verified.
+\item Recovery infrastructure is activated.
+\item System services are restored.
+\item Health checks are performed.
+\item Recovery is confirmed.
+\item Audit records and recovery reports are generated.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Alternative Workflow: Configuration Validation Failure}
+
+\begin{enumerate}
+\item An administrator submits an invalid configuration.
+\item Validation fails.
+\item The system identifies the validation errors.
+\item The configuration is rejected.
+\item Existing configuration remains active.
+\item Audit records are created.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+\item Only authorized administrators shall modify system configuration.
+\item Critical configuration changes shall require approval.
+\item Every administrative operation shall generate an audit record.
+\item Previous configuration versions shall remain recoverable.
+\item Environment isolation shall be enforced.
+\item Scheduled jobs shall execute according to approved schedules.
+\item Feature flags shall be validated before activation.
+\item Backup integrity shall be verified before restoration.
+\item Disaster recovery testing shall not affect production data.
+\item All configuration changes shall maintain system consistency.
+\item Role and permission assignments shall comply with separation-of-duty policies.
+\item Configuration rollback shall restore the last approved configuration.
+\item System health monitoring shall continuously evaluate critical services.
+\item Maintenance mode shall restrict access according to configured policies.
+\item Administrative actions shall comply with organizational security policies.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+\item invalid configuration submitted;
+\item insufficient administrator privileges;
+\item approval request rejected;
+\item database unavailable;
+\item backup corruption detected;
+\item restoration failure;
+\item disaster recovery infrastructure unavailable;
+\item cloud service interruption;
+\item API configuration failure;
+\item AI deployment failure;
+\item notification delivery failure;
+\item scheduled job execution failure;
+\item feature dependency conflict;
+\item license validation failure;
+\item environment synchronization failure.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M30-001}
+Authorized administrators can securely configure all platform settings.
+
+\paragraph{AC-M30-002}
+All configuration changes are validated before activation.
+
+\paragraph{AC-M30-003}
+Critical configuration changes require approval.
+
+\paragraph{AC-M30-004}
+System backups and restorations complete successfully with integrity
+verification.
+
+\paragraph{AC-M30-005}
+System monitoring accurately reports the operational status of all major
+services.
+
+\paragraph{AC-M30-006}
+Feature flags control feature availability according to configured
+scope.
+
+\paragraph{AC-M30-007}
+Scheduled jobs execute according to their configured schedules.
+
+\paragraph{AC-M30-008}
+Disaster recovery procedures successfully restore platform operation.
+
+\paragraph{AC-M30-009}
+Every administrative action is recorded by the Audit Trail and Activity
+Logging Module.
+
+\paragraph{AC-M30-010}
+The Administration and System Configuration Module provides centralized,
+secure, and enterprise-grade governance for the entire EcoTrace platform.
+\section*{Chapter Summary}
+
+This chapter presented the complete functional requirements for the
+EcoTrace: Intelligent Electronic Waste Recovery and Circular Economy
+Management System. The requirements are organised into thirty functional
+modules that collectively define the behaviour of the platform across
+mobile, web, and desktop applications. Each module specifies its
+purpose, actors, preconditions, postconditions, functional
+requirements, workflows, validation rules, exception conditions, and
+acceptance criteria. These requirements provide the baseline for system
+design, implementation, verification, validation, testing, deployment,
+and future maintenance. The following chapter defines the external
+interfaces through which the EcoTrace platform interacts with users,
+hardware devices, software components, cloud services, and third-party
+systems.
