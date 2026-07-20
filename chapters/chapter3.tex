@@ -4134,3 +4134,3439 @@ A rejected delivery can be linked to a controlled return or redirection.
 \paragraph{AC-M15-006}
 Logistics dashboard and reports reconcile with active and completed
 movement records.
+% =========================================================
+% MODULE 16
+% =========================================================
+
+\section{Module 16: Recycling Partner and Vendor Management}
+\label{sec:module-16-partner-vendor}
+
+\subsection{Purpose}
+
+This module shall manage the registration, verification, approval,
+licensing, certification, contracts, service areas, capabilities,
+pricing, capacity, performance, compliance, suspension, and lifecycle
+of recycling partners, repair centres, transport providers, material
+buyers, vendors, and other external service providers.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Partner Representative;
+    \item Vendor Representative;
+    \item Recycling Company Representative;
+    \item Repair Centre Manager;
+    \item Collection Company Manager;
+    \item Procurement Officer;
+    \item Contract Manager;
+    \item Environmental Officer;
+    \item Compliance Officer;
+    \item Finance Officer;
+    \item Administrator;
+    \item Super Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The partner or vendor category has been configured.
+    \item The applicant has an authenticated account.
+    \item Required licence, certification, tax, banking, safety, and
+    organisational document types have been configured.
+    \item The reviewing user has partner-management permission.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item The partner or vendor has a controlled system record.
+    \item Approval, rejection, suspension, and verification decisions
+    are retained.
+    \item Operational assignments are permitted only when the partner
+    satisfies configured requirements.
+    \item Contracts, licences, service levels, pricing, capacity, and
+    performance records remain traceable.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M16-001 — Register Partner or Vendor}
+The system shall allow an authorised applicant to submit a partner or
+vendor registration request.
+
+\paragraph{FR-M16-002 — Partner Identifier}
+The system shall assign a unique internal identifier to every partner or
+vendor record.
+
+\paragraph{FR-M16-003 — Partner Category}
+The system shall allow selection of an approved category, including
+Recycler, Repair Centre, Collection Company, Transport Provider,
+Hazardous-Waste Handler, Disposal Facility, Material Buyer, Marketplace
+Vendor, Equipment Supplier, Service Contractor, or Other Approved
+Provider.
+
+\paragraph{FR-M16-004 — Organisation Linkage}
+The system shall link the partner or vendor profile to an approved
+organisation record.
+
+\paragraph{FR-M16-005 — Legal Name}
+The system shall record the registered legal name of the partner or
+vendor.
+
+\paragraph{FR-M16-006 — Trading Name}
+The system shall allow recording of an approved trading or commercial
+name.
+
+\paragraph{FR-M16-007 — Registration Details}
+The system shall record available business-registration, tax,
+licensing, and incorporation identifiers.
+
+\paragraph{FR-M16-008 — Contact Information}
+The system shall record authorised contact persons, telephone numbers,
+email addresses, and physical addresses.
+
+\paragraph{FR-M16-009 — Service Description}
+The system shall allow the applicant to describe the services,
+facilities, equipment, materials, and operational capabilities offered.
+
+\paragraph{FR-M16-010 — Service Categories}
+The system shall allow selection of configured service categories.
+
+\paragraph{FR-M16-011 — Supported E-Waste Categories}
+The system shall record the electronic-waste categories the partner is
+qualified or permitted to handle.
+
+\paragraph{FR-M16-012 — Hazardous-Waste Capability}
+The system shall record whether the partner is authorised to handle,
+transport, store, treat, or dispose of hazardous electronic waste.
+
+\paragraph{FR-M16-013 — Geographic Service Area}
+The system shall allow the partner to define proposed geographic service
+areas.
+
+\paragraph{FR-M16-014 — Operating Locations}
+The system shall allow recording of approved branches, facilities,
+warehouses, workshops, and processing locations.
+
+\paragraph{FR-M16-015 — Capacity Information}
+The system shall allow recording of collection, storage, repair,
+transport, treatment, recycling, or material-processing capacity.
+
+\paragraph{FR-M16-016 — Capacity Unit}
+The system shall require an approved unit for each capacity value.
+
+\paragraph{FR-M16-017 — Equipment Information}
+The system shall allow recording of relevant vehicles, machinery,
+tools, safety equipment, weighing equipment, processing equipment, and
+other operational assets.
+
+\paragraph{FR-M16-018 — Personnel Competency}
+The system shall allow recording of relevant staff qualifications,
+training, certifications, and professional competencies.
+
+\paragraph{FR-M16-019 — Required Documents}
+The system shall display the required documents for the selected partner
+category.
+
+\paragraph{FR-M16-020 — Document Upload}
+The system shall allow the applicant to upload required supporting
+documents.
+
+\paragraph{FR-M16-021 — Document Metadata}
+The system shall record document type, reference number, issuing body,
+issue date, expiry date, owner, version, and status.
+
+\paragraph{FR-M16-022 — Document Validation}
+The system shall validate file type, size, completeness, ownership,
+expiry, and required metadata.
+
+\paragraph{FR-M16-023 — Licence Record}
+The system shall support licences and permits applicable to the partner's
+services.
+
+\paragraph{FR-M16-024 — Certification Record}
+The system shall support environmental, safety, quality, technical, and
+professional certifications.
+
+\paragraph{FR-M16-025 — Insurance Record}
+The system shall support insurance records applicable to the partner's
+operations.
+
+\paragraph{FR-M16-026 — Banking Information}
+The system shall allow authorised finance personnel to record and review
+approved payout or settlement information.
+
+\paragraph{FR-M16-027 — Sensitive Financial Access}
+The system shall restrict banking and financial information to
+authorised finance and administrative roles.
+
+\paragraph{FR-M16-028 — Due-Diligence Checklist}
+The system shall provide a configurable due-diligence checklist for each
+partner category.
+
+\paragraph{FR-M16-029 — Due-Diligence Evidence}
+The system shall allow authorised reviewers to attach supporting
+evidence to due-diligence checks.
+
+\paragraph{FR-M16-030 — Site Inspection}
+The system shall allow an authorised officer to schedule and record a
+partner or facility site inspection.
+
+\paragraph{FR-M16-031 — Inspection Findings}
+The system shall record inspection findings, evidence, severity,
+recommendations, and corrective actions.
+
+\paragraph{FR-M16-032 — Partner Review}
+The system shall allow an authorised reviewer to assess the submitted
+profile, documents, capacity, inspection results, and compliance
+information.
+
+\paragraph{FR-M16-033 — Request Additional Information}
+The system shall allow a reviewer to request clarification or additional
+documents from the applicant.
+
+\paragraph{FR-M16-034 — Partner Approval}
+The system shall allow an authorised approver to approve an eligible
+partner.
+
+\paragraph{FR-M16-035 — Conditional Approval}
+The system shall support conditional approval with documented
+limitations, expiry, and corrective requirements.
+
+\paragraph{FR-M16-036 — Partner Rejection}
+The system shall allow an authorised approver to reject an application
+and record the reason.
+
+\paragraph{FR-M16-037 — Approval Separation of Duties}
+The system shall support separation between the applicant, reviewer, and
+final approver.
+
+\paragraph{FR-M16-038 — Partner Status}
+The system shall maintain approved states including Draft, Submitted,
+Under Review, Additional Information Required, Inspection Required,
+Conditionally Approved, Approved, Suspended, Expired, Rejected,
+Terminated, and Archived.
+
+\paragraph{FR-M16-039 — Status Transition Validation}
+The system shall enforce the approved partner-status transition model.
+
+\paragraph{FR-M16-040 — Approval Validity Period}
+The system shall allow approval to have a configured validity period.
+
+\paragraph{FR-M16-041 — Revalidation}
+The system shall support periodic partner revalidation.
+
+\paragraph{FR-M16-042 — Expiry Monitoring}
+The system shall monitor the expiry of licences, permits, insurance,
+certifications, contracts, and approval periods.
+
+\paragraph{FR-M16-043 — Expiry Notification}
+The system shall notify the partner and authorised officers before
+configured expiry thresholds.
+
+\paragraph{FR-M16-044 — Expired Document Restriction}
+The system shall restrict new regulated assignments where mandatory
+documents have expired.
+
+\paragraph{FR-M16-045 — Partner Suspension}
+The system shall allow an authorised administrator or regulator to
+suspend a partner and record the reason.
+
+\paragraph{FR-M16-046 — Automatic Restriction}
+The system shall restrict new assignments immediately after suspension.
+
+\paragraph{FR-M16-047 — Suspension Scope}
+The system shall allow suspension to apply to the entire partner, a
+facility, a service, a category, or a service area.
+
+\paragraph{FR-M16-048 — Partner Reactivation}
+The system shall allow an authorised approver to reactivate an eligible
+partner after required corrective actions are verified.
+
+\paragraph{FR-M16-049 — Partner Termination}
+The system shall allow controlled termination of a partner relationship.
+
+\paragraph{FR-M16-050 — Termination Validation}
+The system shall prevent final termination while unresolved contracts,
+custody, financial, compliance, incident, or inventory obligations
+remain.
+
+\paragraph{FR-M16-051 — Contract Creation}
+The system shall allow an authorised contract manager to create a
+contract linked to an approved partner.
+
+\paragraph{FR-M16-052 — Contract Identifier}
+The system shall assign a unique contract reference.
+
+\paragraph{FR-M16-053 — Contract Details}
+The system shall record contract type, effective date, expiry date,
+scope, services, pricing, payment terms, service areas, capacity,
+responsibilities, and termination conditions.
+
+\paragraph{FR-M16-054 — Contract Document}
+The system shall support upload and controlled storage of the signed
+contract.
+
+\paragraph{FR-M16-055 — Contract Approval}
+The system shall require authorised approval before a contract becomes
+active.
+
+\paragraph{FR-M16-056 — Contract Amendment}
+The system shall support controlled contract amendment while retaining
+previous versions.
+
+\paragraph{FR-M16-057 — Contract Renewal}
+The system shall support review and renewal of an eligible contract.
+
+\paragraph{FR-M16-058 — Contract Suspension}
+The system shall support temporary suspension of a contract.
+
+\paragraph{FR-M16-059 — Contract Termination}
+The system shall support controlled contract termination with reason and
+effective date.
+
+\paragraph{FR-M16-060 — Service-Level Agreement}
+The system shall allow definition of service-level targets.
+
+\paragraph{FR-M16-061 — Service-Level Metrics}
+The system shall support configured metrics such as response time,
+pickup completion, delivery time, discrepancy rate, processing time,
+repair success, recycling recovery, complaint resolution, and report
+submission.
+
+\paragraph{FR-M16-062 — Performance Period}
+The system shall calculate partner performance over configured periods.
+
+\paragraph{FR-M16-063 — Performance Score}
+The system shall calculate or record a partner performance score using
+approved metrics and weights.
+
+\paragraph{FR-M16-064 — Compliance Score}
+The system shall calculate or record a compliance score using approved
+licence, inspection, incident, violation, and corrective-action data.
+
+\paragraph{FR-M16-065 — Rating and Review}
+The system shall support controlled internal ratings and performance
+reviews.
+
+\paragraph{FR-M16-066 — Performance Warning}
+The system shall alert authorised users where performance falls below a
+configured threshold.
+
+\paragraph{FR-M16-067 — Corrective Action Plan}
+The system shall allow a corrective action plan to be assigned to the
+partner.
+
+\paragraph{FR-M16-068 — Corrective Action Tracking}
+The system shall track corrective-action owner, deadline, evidence,
+status, verification, and closure.
+
+\paragraph{FR-M16-069 — Pricing Schedule}
+The system shall allow authorised users to maintain approved partner
+pricing.
+
+\paragraph{FR-M16-070 — Pricing Effective Date}
+The system shall record effective and expiry dates for pricing.
+
+\paragraph{FR-M16-071 — Pricing Versioning}
+The system shall retain previous pricing versions.
+
+\paragraph{FR-M16-072 — Service Availability}
+The system shall allow partners to maintain current service availability
+and temporary service interruptions.
+
+\paragraph{FR-M16-073 — Capacity Availability}
+The system shall allow approved partners to report available capacity.
+
+\paragraph{FR-M16-074 — Assignment Eligibility}
+The system shall determine assignment eligibility using approval status,
+service category, waste category, geography, capacity, compliance,
+contract, availability, and safety requirements.
+
+\paragraph{FR-M16-075 — Partner Matching}
+The system shall allow authorised users to identify eligible partners
+for a required service.
+
+\paragraph{FR-M16-076 — Partner Selection}
+The system shall support partner selection using configured operational,
+cost, distance, capacity, compliance, and performance factors.
+
+\paragraph{FR-M16-077 — Assignment Record}
+The system shall link an assigned partner to the applicable pickup,
+transfer, repair, recycling, recovery, disposal, marketplace, or service
+record.
+
+\paragraph{FR-M16-078 — Assignment Rejection}
+The system shall allow a partner to reject an offered assignment before
+acceptance and record the reason.
+
+\paragraph{FR-M16-079 — Partner Acceptance}
+The system shall allow a partner to accept an eligible assignment.
+
+\paragraph{FR-M16-080 — Assignment Performance}
+The system shall record the outcome of each completed partner assignment.
+
+\paragraph{FR-M16-081 — Partner Complaint Linkage}
+The system shall allow complaints and disputes to be linked to a partner,
+contract, facility, or assignment.
+
+\paragraph{FR-M16-082 — Partner Incident Linkage}
+The system shall allow incidents and safety records to be linked to a
+partner.
+
+\paragraph{FR-M16-083 — Partner Violation Linkage}
+The system shall allow compliance violations and penalties to be linked
+to the partner.
+
+\paragraph{FR-M16-084 — Partner Financial Summary}
+The system shall provide authorised finance users with a summary of
+approved invoices, payments, payouts, refunds, and outstanding balances.
+
+\paragraph{FR-M16-085 — Partner Document Repository}
+The system shall provide an authorised repository of partner licences,
+certificates, contracts, inspection reports, insurance, and related
+documents.
+
+\paragraph{FR-M16-086 — Partner Search}
+The system shall support search and filtering by name, category, service,
+location, status, licence, capacity, contract, compliance score, and
+performance score.
+
+\paragraph{FR-M16-087 — Partner Profile View}
+The system shall display a consolidated partner profile to authorised
+users.
+
+\paragraph{FR-M16-088 — Partner Dashboard}
+The system shall provide indicators including pending applications,
+approved partners, suspended partners, expiring documents, expiring
+contracts, corrective actions, capacity, performance, and compliance.
+
+\paragraph{FR-M16-089 — Partner Report}
+The system shall generate authorised partner, contract, compliance,
+capacity, performance, and expenditure reports.
+
+\paragraph{FR-M16-090 — Data Export}
+The system shall allow authorised export of filtered partner data and
+shall audit the export.
+
+\paragraph{FR-M16-091 — Partner History}
+The system shall display complete registration, document, review,
+inspection, approval, contract, pricing, assignment, performance,
+compliance, suspension, and termination history.
+
+\paragraph{FR-M16-092 — Partner Audit}
+The system shall audit application, review, approval, rejection,
+suspension, document change, contract change, pricing change, assignment,
+performance review, corrective action, and termination.
+
+\subsection{Principal Workflow: Register and Approve Recycling Partner}
+
+\begin{enumerate}
+    \item An authenticated organisation representative selects partner
+    registration.
+    \item The applicant selects the partner category.
+    \item The system displays the required profile fields and documents.
+    \item The applicant enters organisation, service, location,
+    capacity, equipment, personnel, and contact details.
+    \item The applicant uploads the required licences, certificates,
+    insurance, and supporting documents.
+    \item The system validates completeness, format, dates, and required
+    metadata.
+    \item The applicant submits the application.
+    \item The system records the application as Submitted.
+    \item An authorised reviewer completes due diligence.
+    \item The reviewer may request additional information or schedule a
+    site inspection.
+    \item Inspection and corrective-action results are recorded where
+    applicable.
+    \item An authorised approver approves, conditionally approves, or
+    rejects the application.
+    \item The system records the decision, validity period, permitted
+    services, categories, locations, and limitations.
+    \item The system notifies the applicant.
+    \item The approved partner becomes eligible for applicable
+    contracts and assignments.
+\end{enumerate}
+
+\subsection{Alternative Workflows}
+
+\subsubsection*{Partner Document Expiry}
+
+\begin{enumerate}
+    \item The system identifies an approaching mandatory document
+    expiry.
+    \item The system notifies the partner and authorised officers.
+    \item The partner uploads a renewal document.
+    \item An authorised officer reviews the renewal.
+    \item If approved, the partner remains eligible.
+    \item If the mandatory document expires without approval, the system
+    restricts applicable new assignments.
+\end{enumerate}
+
+\subsubsection*{Partner Suspension and Reactivation}
+
+\begin{enumerate}
+    \item An authorised officer records a suspension reason.
+    \item The system applies the suspension scope.
+    \item New assignments are blocked.
+    \item Active assignments are reviewed for reassignment or controlled
+    completion.
+    \item Corrective actions are assigned.
+    \item The partner submits evidence of completion.
+    \item An authorised reviewer verifies the evidence.
+    \item An authorised approver reactivates or terminates the partner.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item A partner shall not be approved without the documents required
+    for its category.
+    \item Mandatory documents shall be valid at the time of approval.
+    \item A partner shall not approve its own application.
+    \item A suspended partner shall not receive new assignments within
+    the suspension scope.
+    \item A partner shall not receive an assignment outside its approved
+    service, category, geography, capacity, or facility scope.
+    \item Sensitive financial details shall be visible only to
+    authorised roles.
+    \item Contract pricing shall not be applied before its effective
+    date.
+    \item Contract amendments shall preserve previous versions.
+    \item Performance calculations shall use defined periods, metrics,
+    and weights.
+    \item Final termination shall not remove regulated historical
+    records.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item duplicate partner registration;
+    \item incomplete due-diligence information;
+    \item expired or unverifiable licence;
+    \item failed site inspection;
+    \item insurance not valid;
+    \item unsupported service category;
+    \item capacity insufficient;
+    \item service area mismatch;
+    \item unresolved compliance violation;
+    \item unresolved safety incident;
+    \item contract dispute;
+    \item payment or payout discrepancy;
+    \item suspension during an active assignment;
+    \item reactivation evidence rejected.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M16-001}
+An eligible organisation can submit a complete partner application with
+the required documents.
+
+\paragraph{AC-M16-002}
+An authorised reviewer can complete due diligence and record findings.
+
+\paragraph{AC-M16-003}
+Only an authorised approver can approve, conditionally approve, reject,
+suspend, reactivate, or terminate a partner.
+
+\paragraph{AC-M16-004}
+A partner with expired mandatory documentation cannot receive affected
+new assignments.
+
+\paragraph{AC-M16-005}
+The system matches assignments only to partners whose service,
+category, geography, capacity, compliance, contract, and status are
+eligible.
+
+\paragraph{AC-M16-006}
+Contract amendments and pricing updates retain their previous versions
+and effective dates.
+
+\paragraph{AC-M16-007}
+Partner performance and compliance scores can be reproduced from the
+approved underlying records.
+
+\paragraph{AC-M16-008}
+A suspended partner is excluded from applicable new assignments.
+
+\paragraph{AC-M16-009}
+Partner documents, contracts, inspections, assignments, incidents,
+financial summaries, and performance histories are accessible only to
+authorised users.
+
+\paragraph{AC-M16-010}
+All partner approval, contract, compliance, assignment, suspension, and
+termination actions are traceable through audit records.
+% =========================================================
+% MODULE 17
+% =========================================================
+
+\section{Module 17: Marketplace and Circular Economy Management}
+\label{sec:module-17-marketplace}
+
+\subsection{Purpose}
+
+This module shall provide a controlled marketplace for refurbished
+electronic devices, reusable components, recovered materials, approved
+equipment, and other circular-economy products. It shall support
+listing creation, approval, inventory reservation, search, quotation,
+ordering, payment linkage, fulfilment, delivery, returns, reviews,
+disputes, and marketplace reporting.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Marketplace Buyer;
+    \item Household User;
+    \item Business or Institutional User;
+    \item Approved Vendor;
+    \item Repair or Refurbishment Centre;
+    \item Recycler;
+    \item Resource Recovery Officer;
+    \item Marketplace Administrator;
+    \item Finance Officer;
+    \item Support Agent;
+    \item Super Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The user is authenticated and authorised for the intended
+    marketplace activity.
+    \item The seller or vendor is approved.
+    \item The item or material is eligible for sale or transfer.
+    \item Required quality, safety, sanitisation, grading, ownership,
+    and certificate controls have been completed.
+    \item Applicable pricing, payment, tax, delivery, and return rules
+    have been configured.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item Approved listings become visible to permitted buyers.
+    \item Orders reserve or reduce the relevant available inventory.
+    \item Payment and fulfilment events remain traceable.
+    \item Ownership, custody, delivery, return, refund, and dispute
+    records are retained.
+    \item Marketplace performance contributes to circular-economy
+    analytics.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M17-001 — Create Marketplace Listing}
+The system shall allow an authorised seller or marketplace manager to
+create a marketplace listing for an eligible item, component, or
+material.
+
+\paragraph{FR-M17-002 — Listing Identifier}
+The system shall assign a unique identifier to each marketplace listing.
+
+\paragraph{FR-M17-003 — Seller Linkage}
+The system shall link the listing to an approved seller, vendor,
+organisation, facility, or responsible owner.
+
+\paragraph{FR-M17-004 — Source Inventory Linkage}
+The system shall link the listing to the applicable inventory,
+refurbishment, recovered-material, or approved product record.
+
+\paragraph{FR-M17-005 — Listing Type}
+The system shall support configured listing types such as Refurbished
+Device, Reusable Component, Recovered Material, Repaired Equipment,
+Accessory, Bulk Material, Spare Part, or Other Approved Circular Product.
+
+\paragraph{FR-M17-006 — Listing Title}
+The system shall require a clear listing title.
+
+\paragraph{FR-M17-007 — Listing Description}
+The system shall allow a detailed description of condition,
+specification, origin, grade, quantity, quality, and intended use.
+
+\paragraph{FR-M17-008 — Category}
+The system shall require selection of an approved marketplace category
+and subcategory.
+
+\paragraph{FR-M17-009 — Refurbishment Grade}
+The system shall display the approved refurbishment grade where
+applicable.
+
+\paragraph{FR-M17-010 — Material Grade}
+The system shall display the approved material or purity grade where
+applicable.
+
+\paragraph{FR-M17-011 — Technical Specification}
+The system shall allow technical specifications to be recorded for
+eligible devices or components.
+
+\paragraph{FR-M17-012 — Condition Disclosure}
+The system shall require the seller to disclose the current condition,
+known defects, limitations, and included accessories.
+
+\paragraph{FR-M17-013 — Sanitisation Evidence}
+The system shall require approved data-sanitisation evidence before a
+data-bearing device can be listed.
+
+\paragraph{FR-M17-014 — Safety Approval}
+The system shall require applicable safety and functional approval
+before a device becomes available for sale.
+
+\paragraph{FR-M17-015 — Ownership Verification}
+The system shall verify that the seller or authorised organisation has
+the right to list the item or material.
+
+\paragraph{FR-M17-016 — Certificate Linkage}
+The system shall link applicable repair, refurbishment, recycling,
+recovery, traceability, warranty, or quality certificates.
+
+\paragraph{FR-M17-017 — Listing Images}
+The system shall allow authorised upload of approved product images.
+
+\paragraph{FR-M17-018 — Image Validation}
+The system shall validate image type, size, ownership, and count.
+
+\paragraph{FR-M17-019 — Available Quantity}
+The system shall record the available quantity and unit.
+
+\paragraph{FR-M17-020 — Minimum Order Quantity}
+The system shall support a minimum order quantity where applicable.
+
+\paragraph{FR-M17-021 — Maximum Order Quantity}
+The system shall support a maximum order quantity where applicable.
+
+\paragraph{FR-M17-022 — Unit Price}
+The system shall record the approved unit price.
+
+\paragraph{FR-M17-023 — Currency}
+The system shall record the applicable currency.
+
+\paragraph{FR-M17-024 — Negotiable Price}
+The system shall allow the seller to identify whether the price is
+negotiable.
+
+\paragraph{FR-M17-025 — Price Approval}
+The system shall require authorised approval where a configured price
+threshold or pricing policy applies.
+
+\paragraph{FR-M17-026 — Tax and Fee Configuration}
+The system shall calculate configured taxes, service fees, commissions,
+or delivery charges.
+
+\paragraph{FR-M17-027 — Listing Location}
+The system shall record the current dispatch or collection location.
+
+\paragraph{FR-M17-028 — Delivery Options}
+The system shall display approved collection, delivery, transport, or
+pickup options.
+
+\paragraph{FR-M17-029 — Listing Draft}
+The system shall allow a seller to save an incomplete listing as a
+draft.
+
+\paragraph{FR-M17-030 — Submit Listing}
+The system shall allow a completed listing to be submitted for review.
+
+\paragraph{FR-M17-031 — Listing Review}
+The system shall allow an authorised marketplace reviewer to verify the
+listing, inventory, seller, price, evidence, and eligibility.
+
+\paragraph{FR-M17-032 — Listing Approval}
+The system shall allow an authorised reviewer to approve an eligible
+listing.
+
+\paragraph{FR-M17-033 — Listing Rejection}
+The system shall allow an authorised reviewer to reject a listing and
+record the reason.
+
+\paragraph{FR-M17-034 — Listing Correction}
+The system shall allow a listing to be returned to the seller for
+correction.
+
+\paragraph{FR-M17-035 — Listing Status}
+The system shall maintain states including Draft, Submitted, Under
+Review, Correction Required, Approved, Active, Reserved, Partially Sold,
+Sold, Suspended, Expired, Rejected, Cancelled, and Archived.
+
+\paragraph{FR-M17-036 — State Transition Validation}
+The system shall enforce the approved listing-status transition model.
+
+\paragraph{FR-M17-037 — Publish Listing}
+The system shall publish only an approved active listing.
+
+\paragraph{FR-M17-038 — Listing Expiry}
+The system shall support a configured listing-expiry date.
+
+\paragraph{FR-M17-039 — Listing Renewal}
+The system shall allow an eligible expired listing to be renewed after
+validation.
+
+\paragraph{FR-M17-040 — Listing Suspension}
+The system shall allow an authorised marketplace administrator to
+suspend a listing and record the reason.
+
+\paragraph{FR-M17-041 — Listing Cancellation}
+The system shall allow an eligible seller to cancel a listing where no
+active order or reservation prevents cancellation.
+
+\paragraph{FR-M17-042 — Search Marketplace}
+The system shall allow buyers to search active listings.
+
+\paragraph{FR-M17-043 — Filter Marketplace}
+The system shall support filtering by category, condition, grade,
+seller, location, price, quantity, availability, warranty, and delivery
+option.
+
+\paragraph{FR-M17-044 — Sort Marketplace}
+The system shall support configured sorting such as price, date,
+relevance, popularity, distance, grade, or quantity.
+
+\paragraph{FR-M17-045 — Listing Detail View}
+The system shall display approved listing details to permitted buyers.
+
+\paragraph{FR-M17-046 — Seller Profile View}
+The system shall display approved non-sensitive seller information and
+performance indicators where permitted.
+
+\paragraph{FR-M17-047 — Favourite Listing}
+The system shall allow a buyer to save a listing as a favourite.
+
+\paragraph{FR-M17-048 — Availability Alert}
+The system may notify an interested buyer when a configured item becomes
+available.
+
+\paragraph{FR-M17-049 — Request Quotation}
+The system shall allow an eligible buyer to request a quotation for
+negotiable or bulk listings.
+
+\paragraph{FR-M17-050 — Quotation Identifier}
+The system shall assign a unique identifier to each quotation request.
+
+\paragraph{FR-M17-051 — Seller Quotation Response}
+The system shall allow the seller to accept, reject, or counter the
+quotation request.
+
+\paragraph{FR-M17-052 — Quotation Validity}
+The system shall record the validity period of a quotation.
+
+\paragraph{FR-M17-053 — Quotation Acceptance}
+The system shall allow the buyer to accept an active quotation.
+
+\paragraph{FR-M17-054 — Quotation Expiry}
+The system shall expire an unaccepted quotation after its validity
+period.
+
+\paragraph{FR-M17-055 — Create Order}
+The system shall allow an eligible buyer to create an order from an
+active listing or accepted quotation.
+
+\paragraph{FR-M17-056 — Order Identifier}
+The system shall assign a unique order reference.
+
+\paragraph{FR-M17-057 — Buyer Linkage}
+The system shall link the order to the authenticated buyer and, where
+applicable, the buyer's organisation.
+
+\paragraph{FR-M17-058 — Seller Linkage}
+The system shall link the order to the approved seller.
+
+\paragraph{FR-M17-059 — Order Quantity}
+The system shall record the ordered quantity and unit.
+
+\paragraph{FR-M17-060 — Inventory Availability Validation}
+The system shall verify that the requested quantity remains available.
+
+\paragraph{FR-M17-061 — Inventory Reservation}
+The system shall reserve the ordered quantity for a configured payment
+or approval period.
+
+\paragraph{FR-M17-062 — Reservation Expiry}
+The system shall release inventory when the reservation expires without
+successful completion.
+
+\paragraph{FR-M17-063 — Duplicate Reservation Prevention}
+The system shall prevent the same available quantity from being reserved
+by conflicting orders.
+
+\paragraph{FR-M17-064 — Order Price}
+The system shall calculate item total, fees, taxes, delivery charges,
+discounts, and final payable amount.
+
+\paragraph{FR-M17-065 — Order Summary}
+The system shall display the complete order summary before buyer
+confirmation.
+
+\paragraph{FR-M17-066 — Delivery Address}
+The system shall allow the buyer to select or provide an approved
+delivery address where delivery is supported.
+
+\paragraph{FR-M17-067 — Collection Option}
+The system shall allow the buyer to select an approved collection
+location where self-collection is supported.
+
+\paragraph{FR-M17-068 — Order Confirmation}
+The system shall require the buyer to confirm the order before payment
+or approval.
+
+\paragraph{FR-M17-069 — Payment Request}
+The system shall create a linked payment request for a chargeable order.
+
+\paragraph{FR-M17-070 — Payment Confirmation}
+The system shall confirm order payment only after trusted verification
+by the Payment and Billing Module.
+
+\paragraph{FR-M17-071 — Order Approval}
+The system shall support manual order approval for configured
+institutional, bulk, controlled, or high-value transactions.
+
+\paragraph{FR-M17-072 — Order Status}
+The system shall maintain states including Draft, Awaiting Payment,
+Payment Pending, Paid, Awaiting Approval, Confirmed, Preparing,
+Ready for Collection, Dispatched, Delivered, Partially Delivered,
+Completed, Cancelled, Refunded, Returned, Disputed, and Closed.
+
+\paragraph{FR-M17-073 — Order-State Validation}
+The system shall enforce the approved order-status transition model.
+
+\paragraph{FR-M17-074 — Seller Order Notification}
+The system shall notify the seller of a confirmed eligible order.
+
+\paragraph{FR-M17-075 — Order Preparation}
+The system shall allow the seller to prepare the ordered items.
+
+\paragraph{FR-M17-076 — Item Verification Before Release}
+The system shall require verification of item reference, quantity,
+condition, certificate, and order before release.
+
+\paragraph{FR-M17-077 — Delivery Order}
+The system shall create or link a reverse-logistics order where delivery
+is required.
+
+\paragraph{FR-M17-078 — Collection Verification}
+The system shall support identity, order, QR-code, signature, or
+collection-code verification for self-collection.
+
+\paragraph{FR-M17-079 — Dispatch Confirmation}
+The system shall record authorised dispatch.
+
+\paragraph{FR-M17-080 — Delivery Tracking}
+The system shall display permitted order and delivery status to the
+buyer and seller.
+
+\paragraph{FR-M17-081 — Proof of Delivery}
+The system shall require configured proof of delivery.
+
+\paragraph{FR-M17-082 — Buyer Receipt Confirmation}
+The system shall allow the buyer to confirm receipt.
+
+\paragraph{FR-M17-083 — Automatic Completion}
+The system may complete an eligible delivered order after a configured
+period where no dispute is recorded.
+
+\paragraph{FR-M17-084 — Ownership Transfer}
+The system shall update ownership or responsible custody after approved
+delivery or collection.
+
+\paragraph{FR-M17-085 — Inventory Reduction}
+The system shall reduce available inventory only after the approved
+transaction state is reached.
+
+\paragraph{FR-M17-086 — Partial Fulfilment}
+The system shall support partial fulfilment where permitted.
+
+\paragraph{FR-M17-087 — Fulfilment Discrepancy}
+The system shall record missing quantity, wrong item, damage, or quality
+discrepancy.
+
+\paragraph{FR-M17-088 — Order Cancellation}
+The system shall allow cancellation only in permitted states.
+
+\paragraph{FR-M17-089 — Cancellation Fee}
+The system shall calculate any approved cancellation fee.
+
+\paragraph{FR-M17-090 — Return Request}
+The system shall allow an eligible buyer to submit a return request
+within the configured return period.
+
+\paragraph{FR-M17-091 — Return Reason}
+The system shall require a configured return reason and supporting
+evidence where applicable.
+
+\paragraph{FR-M17-092 — Return Eligibility}
+The system shall validate warranty, condition, item type, delivery date,
+return period, and policy.
+
+\paragraph{FR-M17-093 — Return Approval}
+The system shall allow an authorised seller or administrator to approve
+or reject the return request.
+
+\paragraph{FR-M17-094 — Return Logistics}
+The system shall create or link an approved return-logistics order.
+
+\paragraph{FR-M17-095 — Returned Item Inspection}
+The system shall require inspection of a returned item.
+
+\paragraph{FR-M17-096 — Return Outcome}
+The system shall support Refund, Replacement, Repair, Store Credit,
+Rejection, or Other Approved Outcome.
+
+\paragraph{FR-M17-097 — Refund Linkage}
+The system shall link an approved refund to the Payment and Billing
+Module.
+
+\paragraph{FR-M17-098 — Marketplace Dispute}
+The system shall allow the buyer or seller to create a dispute linked to
+the order.
+
+\paragraph{FR-M17-099 — Dispute Evidence}
+The system shall allow both parties to submit evidence.
+
+\paragraph{FR-M17-100 — Dispute Review}
+The system shall allow an authorised marketplace or support officer to
+review the dispute.
+
+\paragraph{FR-M17-101 — Dispute Resolution}
+The system shall record the resolution, responsible party, financial
+outcome, corrective action, and closure.
+
+\paragraph{FR-M17-102 — Buyer Review}
+The system shall allow an eligible buyer to submit a rating and review
+after order completion.
+
+\paragraph{FR-M17-103 — Review Eligibility}
+The system shall accept a review only from a verified completed order.
+
+\paragraph{FR-M17-104 — Review Moderation}
+The system shall allow authorised moderation of abusive, fraudulent,
+irrelevant, or prohibited review content.
+
+\paragraph{FR-M17-105 — Seller Rating}
+The system shall calculate seller rating using approved completed-order
+reviews.
+
+\paragraph{FR-M17-106 — Product Rating}
+The system shall calculate applicable product or listing ratings.
+
+\paragraph{FR-M17-107 — Fraud Alert}
+The system shall flag suspicious listing, order, payment, review,
+reservation, or return behaviour for investigation.
+
+\paragraph{FR-M17-108 — Restricted Product Control}
+The system shall prevent listing of prohibited, unsafe, unauthorised,
+unverified, or restricted products and materials.
+
+\paragraph{FR-M17-109 — Recall or Safety Notice}
+The system shall allow an authorised administrator to suspend affected
+listings and notify buyers of an approved recall or safety concern.
+
+\paragraph{FR-M17-110 — Marketplace Search History}
+The system may retain search or browsing history according to the
+approved privacy policy.
+
+\paragraph{FR-M17-111 — Buyer Order History}
+The system shall provide buyers with their permitted order history.
+
+\paragraph{FR-M17-112 — Seller Sales History}
+The system shall provide sellers with authorised sales and fulfilment
+history.
+
+\paragraph{FR-M17-113 — Marketplace Dashboard}
+The system shall provide indicators including active listings,
+available inventory, quotations, pending orders, sales, returns,
+disputes, revenue, average order value, seller performance, and circular
+products moved.
+
+\paragraph{FR-M17-114 — Circular Economy Indicators}
+The system shall calculate approved indicators for refurbished devices
+sold, components reused, recovered materials transferred, product-life
+extension, donations, and avoided disposal.
+
+\paragraph{FR-M17-115 — Marketplace Report}
+The system shall generate authorised listing, sales, seller, buyer,
+inventory, return, dispute, and circular-economy reports.
+
+\paragraph{FR-M17-116 — Marketplace Export}
+The system shall support authorised export of filtered marketplace data.
+
+\paragraph{FR-M17-117 — Marketplace History}
+The system shall display permitted listing, quotation, order, payment,
+fulfilment, return, dispute, review, and status history.
+
+\paragraph{FR-M17-118 — Marketplace Audit}
+The system shall audit listing approval, price change, inventory
+reservation, order confirmation, payment, release, ownership transfer,
+refund, dispute, review moderation, suspension, and closure.
+
+\subsection{Principal Workflow: List and Sell Refurbished Device}
+
+\begin{enumerate}
+    \item An approved refurbishment record marks the device eligible for
+    marketplace listing.
+    \item The seller creates a listing linked to the device.
+    \item The seller enters condition, grade, specification, price,
+    warranty, images, and delivery information.
+    \item The system verifies ownership, sanitisation, safety, quality,
+    and availability.
+    \item The seller submits the listing.
+    \item An authorised reviewer approves, rejects, or returns the
+    listing for correction.
+    \item The approved listing becomes active.
+    \item A buyer searches for and selects the listing.
+    \item The buyer confirms quantity, delivery method, and order
+    details.
+    \item The system reserves the inventory.
+    \item The buyer completes the required payment.
+    \item Trusted payment confirmation updates the order.
+    \item The seller prepares and verifies the item.
+    \item The item is collected or dispatched.
+    \item Delivery and receipt are confirmed.
+    \item The system updates ownership, inventory, payment, circular
+    economy, warranty, and audit records.
+\end{enumerate}
+
+\subsection{Alternative Workflow: Return and Refund}
+
+\begin{enumerate}
+    \item The buyer opens an eligible completed order.
+    \item The buyer submits a return request and evidence.
+    \item The system checks return-period and policy eligibility.
+    \item The seller or authorised officer reviews the request.
+    \item If approved, a return-logistics order is created.
+    \item The returned item is received and inspected.
+    \item The authorised officer records the return outcome.
+    \item If a refund is approved, the Payment and Billing Module
+    processes the refund.
+    \item Inventory, ownership, order, warranty, and audit records are
+    updated.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item A listing shall be linked to an eligible and available source
+    record.
+    \item A data-bearing device shall not be listed without approved
+    sanitisation evidence.
+    \item Unsafe, prohibited, unverified, or unauthorised products shall
+    not be published.
+    \item Available quantity shall not be reserved beyond the approved
+    inventory balance.
+    \item Listing price, taxes, fees, and currency shall use approved
+    configuration.
+    \item Order payment shall not be confirmed by the client alone.
+    \item Ownership shall not transfer before the approved fulfilment
+    state.
+    \item Returns shall follow configured eligibility and time limits.
+    \item Ratings shall originate only from verified completed orders.
+    \item Cancelled, expired, sold-out, suspended, or archived listings
+    shall not accept new orders.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item seller not approved;
+    \item item already reserved or sold;
+    \item missing sanitisation or quality evidence;
+    \item listing price outside approval limits;
+    \item quantity unavailable;
+    \item payment failure;
+    \item reservation expiry;
+    \item seller unable to fulfil;
+    \item delivery failure;
+    \item damaged or incorrect item;
+    \item return outside policy;
+    \item dispute over condition or grade;
+    \item suspicious transaction or review behaviour;
+    \item safety recall.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M17-001}
+An approved seller can create and submit a listing linked to eligible
+inventory.
+
+\paragraph{AC-M17-002}
+A listing cannot become active without required marketplace approval.
+
+\paragraph{AC-M17-003}
+The system prevents unavailable quantity from being sold more than once.
+
+\paragraph{AC-M17-004}
+A buyer can search, order, pay for, and track an eligible listing.
+
+\paragraph{AC-M17-005}
+Order payment is confirmed only after trusted payment verification.
+
+\paragraph{AC-M17-006}
+Ownership and inventory update only after the approved fulfilment state.
+
+\paragraph{AC-M17-007}
+An eligible buyer can submit a controlled return or dispute.
+
+\paragraph{AC-M17-008}
+Only verified completed orders can generate buyer reviews.
+
+\paragraph{AC-M17-009}
+Marketplace circular-economy indicators are reproducible from approved
+inventory and transaction records.
+
+\paragraph{AC-M17-010}
+Listing, order, payment, fulfilment, return, dispute, and ownership
+changes are traceable through the audit history.
+% =========================================================
+% MODULE 18
+% =========================================================
+
+\section{Module 18: Donation and Social Impact Management}
+\label{sec:module-18-donation-social-impact}
+
+\subsection{Purpose}
+
+This module shall manage the identification, registration, verification,
+eligibility assessment, approval, allocation, delivery, acceptance,
+follow-up, outcome monitoring, and reporting of refurbished electronic
+devices donated to approved individuals, schools, community
+organisations, government programmes, non-governmental organisations,
+and other eligible beneficiaries.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Donation Programme Manager;
+    \item Social Impact Officer;
+    \item Approved Donor;
+    \item Business or Institutional User;
+    \item Repair or Refurbishment Centre;
+    \item Collection Centre Operator;
+    \item Beneficiary Representative;
+    \item School or Community Organisation Representative;
+    \item Logistics Coordinator;
+    \item Finance Officer;
+    \item Support Agent;
+    \item Administrator;
+    \item Super Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The donor, programme, organisation, or beneficiary is
+    registered where required.
+    \item The donated device has passed the required repair,
+    refurbishment, quality, safety, and data-sanitisation controls.
+    \item The device is marked eligible for donation.
+    \item Eligibility criteria, approval thresholds, allocation rules,
+    delivery procedures, and impact indicators have been configured.
+    \item The actor has permission to perform the relevant donation
+    activity.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item The approved beneficiary, allocated device, delivery,
+    acceptance, and ownership records are linked.
+    \item Donated inventory is removed from ordinary available stock.
+    \item Delivery and acceptance evidence are retained.
+    \item Social impact indicators and follow-up outcomes are updated.
+    \item Donation actions remain traceable through audit records.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M18-001 — Create Donation Programme}
+The system shall allow an authorised user to create a donation
+programme.
+
+\paragraph{FR-M18-002 — Programme Identifier}
+The system shall assign a unique identifier to each donation programme.
+
+\paragraph{FR-M18-003 — Programme Name}
+The system shall require a clear programme name.
+
+\paragraph{FR-M18-004 — Programme Description}
+The system shall allow a detailed description of the programme's
+purpose, target group, geographic scope, duration, and expected impact.
+
+\paragraph{FR-M18-005 — Programme Sponsor}
+The system shall record the sponsoring organisation, donor, government
+agency, NGO, or other approved entity.
+
+\paragraph{FR-M18-006 — Programme Manager}
+The system shall assign an authorised programme manager.
+
+\paragraph{FR-M18-007 — Programme Dates}
+The system shall record the programme start date, end date, application
+period, and follow-up period.
+
+\paragraph{FR-M18-008 — Programme Status}
+The system shall maintain states including Draft, Awaiting Approval,
+Approved, Open, Under Review, Allocation in Progress, Active,
+Suspended, Completed, Cancelled, and Archived.
+
+\paragraph{FR-M18-009 — Status Transition Validation}
+The system shall enforce the approved programme-status transition model.
+
+\paragraph{FR-M18-010 — Eligibility Criteria}
+The system shall allow authorised users to configure beneficiary
+eligibility criteria.
+
+\paragraph{FR-M18-011 — Beneficiary Types}
+The system shall support configured beneficiary types, including
+Individual, Student, Teacher, School, Training Centre, Community
+Organisation, NGO, Health Facility, Government Programme, or Other
+Approved Category.
+
+\paragraph{FR-M18-012 — Geographic Eligibility}
+The system shall support geographic eligibility rules.
+
+\paragraph{FR-M18-013 — Institutional Eligibility}
+The system shall support organisation-type, registration, accreditation,
+or programme-participation criteria.
+
+\paragraph{FR-M18-014 — Socioeconomic Criteria}
+The system shall support approved socioeconomic or vulnerability
+criteria where lawful and appropriate.
+
+\paragraph{FR-M18-015 — Technical Need Criteria}
+The system shall support criteria based on intended use, educational
+need, technical requirements, accessibility need, or service capacity.
+
+\paragraph{FR-M18-016 — Required Documents}
+The system shall display required supporting documents for each
+beneficiary category.
+
+\paragraph{FR-M18-017 — Device Categories}
+The system shall define the eligible refurbished-device categories for
+the programme.
+
+\paragraph{FR-M18-018 — Device Quantity}
+The system shall record the available device quantity allocated to the
+programme.
+
+\paragraph{FR-M18-019 — Device Specification Rules}
+The system shall support minimum device specifications required for
+different beneficiary uses.
+
+\paragraph{FR-M18-020 — Allocation Rules}
+The system shall allow authorised users to define allocation limits,
+priority rules, fairness rules, and approval thresholds.
+
+\paragraph{FR-M18-021 — Programme Approval}
+The system shall require authorised approval before a donation programme
+becomes open.
+
+\paragraph{FR-M18-022 — Programme Suspension}
+The system shall allow an authorised administrator to suspend a
+programme and record the reason.
+
+\paragraph{FR-M18-023 — Programme Cancellation}
+The system shall allow controlled cancellation where no unresolved
+allocations, deliveries, or financial obligations prevent it.
+
+\paragraph{FR-M18-024 — Register Beneficiary}
+The system shall allow an eligible individual or organisation to submit a
+beneficiary application.
+
+\paragraph{FR-M18-025 — Beneficiary Identifier}
+The system shall assign a unique identifier to each beneficiary
+application.
+
+\paragraph{FR-M18-026 — Beneficiary Profile}
+The system shall record the required personal or organisational profile
+information.
+
+\paragraph{FR-M18-027 — Beneficiary Contact}
+The system shall record authorised contact information.
+
+\paragraph{FR-M18-028 — Beneficiary Address}
+The system shall record the beneficiary's location and available
+geographic coordinates.
+
+\paragraph{FR-M18-029 — Intended Use}
+The system shall require the applicant to describe the intended use of
+the requested device.
+
+\paragraph{FR-M18-030 — Requested Device Type}
+The system shall allow the applicant to select an eligible device type
+and quantity.
+
+\paragraph{FR-M18-031 — Application Documents}
+The system shall allow upload of required supporting documents.
+
+\paragraph{FR-M18-032 — Document Validation}
+The system shall validate required document type, format, size,
+ownership, validity, and completeness.
+
+\paragraph{FR-M18-033 — Application Draft}
+The system shall allow an incomplete beneficiary application to be saved
+as a draft.
+
+\paragraph{FR-M18-034 — Submit Application}
+The system shall allow a complete application to be submitted for
+assessment.
+
+\paragraph{FR-M18-035 — Duplicate Application Detection}
+The system shall warn reviewers of a potentially duplicate active
+application.
+
+\paragraph{FR-M18-036 — Application Status}
+The system shall maintain states including Draft, Submitted, Under
+Review, Additional Information Required, Eligible, Ineligible,
+Waitlisted, Approved, Allocated, Delivered, Declined, Cancelled, and
+Closed.
+
+\paragraph{FR-M18-037 — Eligibility Assessment}
+The system shall allow an authorised officer to assess the application
+against the configured criteria.
+
+\paragraph{FR-M18-038 — Assessment Score}
+The system shall support a configurable eligibility or priority score
+where approved.
+
+\paragraph{FR-M18-039 — Score Transparency}
+The system shall retain the criteria, values, weights, and decision
+inputs used in any automated or assisted score.
+
+\paragraph{FR-M18-040 — Human Decision}
+The system shall require an authorised human decision before final
+beneficiary approval or rejection.
+
+\paragraph{FR-M18-041 — Additional Information Request}
+The system shall allow a reviewer to request additional information.
+
+\paragraph{FR-M18-042 — Eligibility Approval}
+The system shall allow an authorised officer to mark an eligible
+application.
+
+\paragraph{FR-M18-043 — Ineligibility Decision}
+The system shall allow an authorised officer to mark an application
+ineligible and record the reason.
+
+\paragraph{FR-M18-044 — Waitlist}
+The system shall allow an eligible applicant to be placed on a waitlist
+when inventory is not available.
+
+\paragraph{FR-M18-045 — Approval}
+The system shall allow an authorised approver to approve an eligible
+beneficiary.
+
+\paragraph{FR-M18-046 — Separation of Duties}
+The system shall support separation between applicant, assessor,
+allocator, and final approver where configured.
+
+\paragraph{FR-M18-047 — Beneficiary Notification}
+The system shall notify the applicant of additional information,
+eligibility, ineligibility, waitlist, approval, allocation, delivery,
+or closure status.
+
+\paragraph{FR-M18-048 — Donation Inventory Eligibility}
+The system shall identify refurbished devices eligible for donation.
+
+\paragraph{FR-M18-049 — Quality Validation}
+The system shall verify that the device passed required quality and
+safety checks.
+
+\paragraph{FR-M18-050 — Data Sanitisation Validation}
+The system shall verify approved data sanitisation for data-bearing
+devices.
+
+\paragraph{FR-M18-051 — Warranty Information}
+The system shall record any applicable donation warranty or support
+period.
+
+\paragraph{FR-M18-052 — Device Reservation}
+The system shall reserve an eligible device for an approved beneficiary.
+
+\paragraph{FR-M18-053 — Reservation Conflict}
+The system shall prevent the same device from being allocated to more
+than one active beneficiary.
+
+\paragraph{FR-M18-054 — Beneficiary Allocation}
+The system shall allow an authorised officer to allocate one or more
+eligible devices to an approved beneficiary.
+
+\paragraph{FR-M18-055 — Allocation Match}
+The system shall verify that device type, quantity, specification,
+programme, and beneficiary need are compatible.
+
+\paragraph{FR-M18-056 — Allocation Approval}
+The system shall require authorised approval where allocation thresholds
+or controlled-device rules apply.
+
+\paragraph{FR-M18-057 — Allocation Expiry}
+The system shall support expiry and release of an unaccepted allocation.
+
+\paragraph{FR-M18-058 — Allocation Reassignment}
+The system shall support controlled reassignment of an unclaimed or
+declined device.
+
+\paragraph{FR-M18-059 — Donation Agreement}
+The system shall generate or store a donation agreement, acceptance
+form, or terms of use.
+
+\paragraph{FR-M18-060 — Beneficiary Acceptance}
+The system shall require the beneficiary or authorised representative to
+accept the donation conditions before release.
+
+\paragraph{FR-M18-061 — Delivery Method}
+The system shall allow approved self-collection or delivery.
+
+\paragraph{FR-M18-062 — Delivery Logistics}
+The system shall create or link a reverse-logistics order where delivery
+is required.
+
+\paragraph{FR-M18-063 — Collection Verification}
+The system shall verify beneficiary identity or authorised
+representation at collection.
+
+\paragraph{FR-M18-064 — Device Verification}
+The system shall verify the allocated device using its inventory and QR
+records.
+
+\paragraph{FR-M18-065 — Delivery Evidence}
+The system shall support signature, photograph, collection code,
+identity confirmation, GPS, and other approved delivery evidence.
+
+\paragraph{FR-M18-066 — Delivery Confirmation}
+The system shall allow an authorised user to confirm delivery.
+
+\paragraph{FR-M18-067 — Beneficiary Receipt Confirmation}
+The system shall allow the beneficiary to confirm receipt and condition.
+
+\paragraph{FR-M18-068 — Ownership or Custody Update}
+The system shall update ownership or responsible custody after approved
+delivery.
+
+\paragraph{FR-M18-069 — Inventory Update}
+The system shall update the donated device's inventory state and
+availability.
+
+\paragraph{FR-M18-070 — Donation Certificate}
+The system shall generate an authorised donation or handover
+certificate.
+
+\paragraph{FR-M18-071 — Delivery Failure}
+The system shall allow recording of a failed delivery attempt.
+
+\paragraph{FR-M18-072 — Delivery Failure Reason}
+The system shall require a reason and evidence where applicable.
+
+\paragraph{FR-M18-073 — Declined Donation}
+The system shall allow a beneficiary to decline an allocation or
+donation.
+
+\paragraph{FR-M18-074 — Returned Donation}
+The system shall support an approved return where the device is
+defective, unsuitable, unused, or otherwise eligible for return.
+
+\paragraph{FR-M18-075 — Return Inspection}
+The system shall require inspection of a returned donated device.
+
+\paragraph{FR-M18-076 — Return Outcome}
+The system shall support Repair, Replacement, Reallocation, Recycling,
+or Other Approved Outcome.
+
+\paragraph{FR-M18-077 — Beneficiary Support Request}
+The system shall allow a beneficiary to create a support request linked
+to the donated device.
+
+\paragraph{FR-M18-078 — Training Record}
+The system shall allow recording of user training, orientation, or
+digital-literacy support provided to beneficiaries.
+
+\paragraph{FR-M18-079 — Follow-Up Schedule}
+The system shall allow authorised officers to schedule beneficiary
+follow-up.
+
+\paragraph{FR-M18-080 — Follow-Up Questionnaire}
+The system shall support configured follow-up questionnaires.
+
+\paragraph{FR-M18-081 — Device Usage Status}
+The system shall allow recording of whether the donated device remains
+in use, is damaged, lost, transferred, returned, or no longer required.
+
+\paragraph{FR-M18-082 — Beneficiary Outcome}
+The system shall record approved educational, organisational,
+employment, access, service, or productivity outcomes.
+
+\paragraph{FR-M18-083 — Outcome Evidence}
+The system shall allow supporting evidence subject to privacy and
+consent controls.
+
+\paragraph{FR-M18-084 — Satisfaction Rating}
+The system shall allow the beneficiary to provide a satisfaction rating
+and feedback.
+
+\paragraph{FR-M18-085 — Complaint Linkage}
+The system shall allow a complaint or incident to be linked to the
+donation, programme, device, delivery, or support service.
+
+\paragraph{FR-M18-086 — Lost or Stolen Device}
+The system shall allow an authorised user to report a donated device
+lost or stolen.
+
+\paragraph{FR-M18-087 — Misuse Report}
+The system shall allow authorised reporting of suspected diversion,
+unauthorised resale, fraud, or misuse.
+
+\paragraph{FR-M18-088 — Misuse Investigation}
+The system shall support investigation and corrective action for
+suspected misuse.
+
+\paragraph{FR-M18-089 — Donation Revocation}
+The system shall support controlled revocation, recovery, or suspension
+where the donation terms permit and an authorised decision is recorded.
+
+\paragraph{FR-M18-090 — Privacy Restriction}
+The system shall restrict beneficiary data according to purpose,
+consent, role, programme, and lawful access.
+
+\paragraph{FR-M18-091 — Anonymised Reporting}
+The system shall support aggregated or anonymised social-impact
+reporting where individual identity is unnecessary.
+
+\paragraph{FR-M18-092 — Beneficiary Search}
+The system shall support authorised search and filtering by programme,
+beneficiary type, location, status, device, allocation, delivery,
+follow-up, and outcome.
+
+\paragraph{FR-M18-093 — Programme Dashboard}
+The system shall provide indicators including applications, eligible
+beneficiaries, waitlisted beneficiaries, approved allocations, delivered
+devices, failed deliveries, returns, active warranties, follow-ups, and
+outcomes.
+
+\paragraph{FR-M18-094 — Social Impact Indicators}
+The system shall calculate configured indicators such as devices
+donated, beneficiaries reached, schools supported, users trained,
+devices remaining in use, programme completion, geographic coverage,
+and reported outcomes.
+
+\paragraph{FR-M18-095 — Donor Report}
+The system shall generate authorised donor or sponsor reports.
+
+\paragraph{FR-M18-096 — Beneficiary Report}
+The system shall generate authorised beneficiary and allocation reports.
+
+\paragraph{FR-M18-097 — Impact Report}
+The system shall generate authorised social-impact reports.
+
+\paragraph{FR-M18-098 — Programme Export}
+The system shall support authorised export of filtered programme and
+impact data.
+
+\paragraph{FR-M18-099 — Donation History}
+The system shall display application, assessment, approval, allocation,
+delivery, ownership, support, return, follow-up, and outcome history.
+
+\paragraph{FR-M18-100 — Donation Audit}
+The system shall audit programme creation, criteria change, eligibility
+decision, approval, allocation, device release, delivery, return,
+revocation, follow-up, and report publication.
+
+\subsection{Principal Workflow: Apply for and Receive Donated Device}
+
+\begin{enumerate}
+    \item An authorised programme manager creates and submits a donation
+    programme.
+    \item The programme is reviewed and approved.
+    \item The approved programme becomes open.
+    \item An applicant creates a beneficiary application.
+    \item The applicant enters profile, need, intended use, and required
+    supporting information.
+    \item The applicant submits the application.
+    \item An authorised officer assesses eligibility.
+    \item An authorised approver approves, rejects, or waitlists the
+    applicant.
+    \item The system identifies eligible refurbished inventory.
+    \item An authorised officer allocates a compatible device.
+    \item The beneficiary accepts the donation terms.
+    \item The device is prepared and verified.
+    \item The beneficiary collects the device or a delivery order is
+    created.
+    \item Delivery and receipt are confirmed.
+    \item The system updates inventory, ownership, programme, warranty,
+    certificate, and audit records.
+    \item Follow-up is scheduled according to programme rules.
+\end{enumerate}
+
+\subsection{Alternative Workflow: Waitlist and Reallocation}
+
+\begin{enumerate}
+    \item An applicant is eligible but no compatible device is
+    available.
+    \item The system places the application on the waitlist.
+    \item Compatible inventory becomes available.
+    \item The system identifies eligible waitlisted beneficiaries
+    according to approved priority rules.
+    \item An authorised officer confirms allocation.
+    \item The beneficiary is notified and given an acceptance period.
+    \item If accepted, the normal delivery workflow continues.
+    \item If declined or expired, the allocation is released and
+    reassigned.
+\end{enumerate}
+
+\subsection{Alternative Workflow: Device Return}
+
+\begin{enumerate}
+    \item The beneficiary submits a return or support request.
+    \item The system verifies the device, programme, warranty, and
+    eligibility.
+    \item An authorised officer approves or rejects the return.
+    \item The device is collected or returned to an approved facility.
+    \item The device is inspected.
+    \item The outcome is recorded as repair, replacement, reallocation,
+    recycling, or another approved action.
+    \item Inventory, ownership, programme, and audit records are
+    updated.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item A programme shall not open before authorised approval.
+    \item An application shall not be approved without the required
+    eligibility evidence.
+    \item Automated or scored eligibility shall not replace the required
+    authorised human decision.
+    \item A device shall not be donated before quality, safety, and
+    data-sanitisation approval.
+    \item A device shall not be allocated to more than one active
+    beneficiary.
+    \item Allocation quantity shall not exceed programme or beneficiary
+    limits.
+    \item Delivery shall not complete without required acceptance and
+    evidence.
+    \item Personal beneficiary data shall not appear in public impact
+    reports unless expressly permitted.
+    \item A returned device shall not be reallocated before inspection.
+    \item Revocation shall require an authorised basis and shall retain
+    the original donation history.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item incomplete beneficiary application;
+    \item duplicate application;
+    \item unverifiable eligibility evidence;
+    \item applicant ineligible;
+    \item no compatible device available;
+    \item device fails quality or safety validation;
+    \item allocation expires;
+    \item beneficiary declines;
+    \item identity verification fails at collection;
+    \item delivery fails;
+    \item device damaged before handover;
+    \item donated device returned;
+    \item warranty claim;
+    \item suspected fraud or unauthorised resale;
+    \item follow-up cannot be completed;
+    \item programme suspended or cancelled.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M18-001}
+An authorised programme manager can create and submit a donation
+programme with defined eligibility and allocation rules.
+
+\paragraph{AC-M18-002}
+An eligible applicant can submit a complete beneficiary application.
+
+\paragraph{AC-M18-003}
+A final beneficiary decision requires authorised human approval.
+
+\paragraph{AC-M18-004}
+The system prevents allocation of an unavailable or ineligible device.
+
+\paragraph{AC-M18-005}
+A donated device cannot be released without quality, safety,
+data-sanitisation, beneficiary acceptance, and identity-verification
+controls.
+
+\paragraph{AC-M18-006}
+Delivery updates inventory, ownership, programme, warranty, certificate,
+and audit records.
+
+\paragraph{AC-M18-007}
+An eligible waitlisted beneficiary can receive a released compatible
+allocation.
+
+\paragraph{AC-M18-008}
+A returned donated device is inspected before repair, replacement,
+reallocation, or recycling.
+
+\paragraph{AC-M18-009}
+Social-impact indicators are reproducible from approved programme,
+beneficiary, allocation, delivery, and follow-up records.
+
+\paragraph{AC-M18-010}
+Public or donor reports do not expose unauthorised beneficiary personal
+information.
+% =========================================================
+% MODULE 19
+% =========================================================
+
+\section{Module 19: Rewards and Incentives Management}
+\label{sec:module-19-rewards-incentives}
+
+\subsection{Purpose}
+
+This module shall manage reward points, incentive campaigns, referral
+programmes, participation levels, achievements, redemptions, reward
+catalogues, expiry, reversals, certificates, fraud controls, and
+performance reporting.
+
+The module is intended to encourage households, businesses,
+institutions, collectors, partners, and other approved participants to
+engage in responsible electronic-waste collection, reuse, donation,
+recycling, awareness, and circular-economy activities.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Household User;
+    \item Business or Institutional User;
+    \item Collector;
+    \item Approved Partner;
+    \item Programme Manager;
+    \item Rewards Administrator;
+    \item Finance Officer;
+    \item Support Agent;
+    \item Super Administrator.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The participant has an active and eligible account.
+    \item Applicable reward programmes, rules, values, limits, and
+    validity periods have been configured.
+    \item The underlying qualifying activity has been completed,
+    verified, and approved where required.
+    \item The actor performing reward administration has the required
+    permission.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item Approved reward transactions are recorded in the participant's
+    reward ledger.
+    \item Reward balances, levels, achievements, and campaign statistics
+    are updated.
+    \item Redemptions reduce available balances only after validation.
+    \item Suspicious or invalid reward activity is flagged for review.
+    \item Reward grants, adjustments, reversals, expiries, and
+    redemptions remain auditable.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M19-001 — Create Reward Programme}
+The system shall allow an authorised administrator to create a reward or
+incentive programme.
+
+\paragraph{FR-M19-002 — Programme Identifier}
+The system shall assign a unique identifier to each reward programme.
+
+\paragraph{FR-M19-003 — Programme Name}
+The system shall require a clear programme name.
+
+\paragraph{FR-M19-004 — Programme Description}
+The system shall allow a description of the programme purpose, target
+participants, eligible activities, reward mechanism, and expected
+outcomes.
+
+\paragraph{FR-M19-005 — Programme Sponsor}
+The system shall record the sponsoring organisation, department,
+partner, donor, or campaign owner.
+
+\paragraph{FR-M19-006 — Programme Type}
+The system shall support configured programme types, including Points,
+Cash Incentive, Voucher, Discount, Recognition, Competition, Referral,
+Campaign, Membership Level, Certificate, or Other Approved Type.
+
+\paragraph{FR-M19-007 — Target Participants}
+The system shall allow selection of eligible participant categories.
+
+\paragraph{FR-M19-008 — Geographic Scope}
+The system shall support programme eligibility by service area, district,
+region, branch, organisation, or facility.
+
+\paragraph{FR-M19-009 — Programme Dates}
+The system shall record programme start, end, claim, redemption, and
+expiry dates.
+
+\paragraph{FR-M19-010 — Programme Status}
+The system shall maintain states including Draft, Awaiting Approval,
+Approved, Scheduled, Active, Paused, Suspended, Completed, Cancelled, and
+Archived.
+
+\paragraph{FR-M19-011 — Status Transition Validation}
+The system shall enforce the approved programme-status transition model.
+
+\paragraph{FR-M19-012 — Programme Approval}
+The system shall require authorised approval before a reward programme
+becomes active.
+
+\paragraph{FR-M19-013 — Programme Suspension}
+The system shall allow an authorised administrator to suspend a reward
+programme and record the reason.
+
+\paragraph{FR-M19-014 — Programme Cancellation}
+The system shall allow controlled programme cancellation while
+preserving existing reward transactions and obligations.
+
+\paragraph{FR-M19-015 — Define Qualifying Activity}
+The system shall allow authorised users to define qualifying activities.
+
+\paragraph{FR-M19-016 — Qualifying Activity Types}
+The system shall support activities such as approved pickup completion,
+item collection, verified recycling, donation, referral, awareness
+participation, complaint-free service, safe collection, partner
+performance, or other approved action.
+
+\paragraph{FR-M19-017 — Activity Source}
+The system shall identify the authoritative source module and event for
+each qualifying activity.
+
+\paragraph{FR-M19-018 — Activity Verification}
+The system shall require the qualifying activity to satisfy configured
+verification and approval conditions.
+
+\paragraph{FR-M19-019 — Reward Rule}
+The system shall allow authorised users to define a reward rule for each
+eligible activity.
+
+\paragraph{FR-M19-020 — Reward Value}
+The system shall record the points, amount, voucher, discount,
+achievement, or recognition value associated with the rule.
+
+\paragraph{FR-M19-021 — Fixed Reward}
+The system shall support a fixed reward for a qualifying event.
+
+\paragraph{FR-M19-022 — Variable Reward}
+The system shall support a variable reward calculated using approved
+quantity, weight, category, distance, value, campaign, level, or
+performance inputs.
+
+\paragraph{FR-M19-023 — Reward Formula}
+The system shall store the formula, input definitions, unit, version,
+effective date, and approval associated with a calculated reward.
+
+\paragraph{FR-M19-024 — Category Weighting}
+The system shall support different reward values for configured
+electronic-waste categories.
+
+\paragraph{FR-M19-025 — Quantity Threshold}
+The system shall support minimum and maximum quantity or weight
+thresholds.
+
+\paragraph{FR-M19-026 — Reward Cap}
+The system shall support per-event, daily, weekly, monthly, campaign, and
+lifetime reward limits.
+
+\paragraph{FR-M19-027 — Frequency Limit}
+The system shall limit repeated qualifying activities according to
+configured frequency rules.
+
+\paragraph{FR-M19-028 — Participant Eligibility}
+The system shall verify account status, user category, organisation,
+geography, campaign, and activity eligibility before granting a reward.
+
+\paragraph{FR-M19-029 — Duplicate Activity Prevention}
+The system shall prevent the same qualifying business event from
+generating duplicate rewards.
+
+\paragraph{FR-M19-030 — Create Reward Transaction}
+The system shall create a reward transaction after an eligible
+qualifying activity is approved.
+
+\paragraph{FR-M19-031 — Reward Transaction Identifier}
+The system shall assign a unique identifier to each reward transaction.
+
+\paragraph{FR-M19-032 — Participant Linkage}
+The system shall link the reward transaction to the eligible user,
+organisation, collector, partner, or other participant.
+
+\paragraph{FR-M19-033 — Source Event Linkage}
+The system shall link the reward transaction to the authoritative source
+event.
+
+\paragraph{FR-M19-034 — Reward Transaction Type}
+The system shall support transaction types including Earned, Bonus,
+Referral, Adjustment, Reversal, Redemption, Expiry, Transfer, Refund,
+Forfeiture, and Correction.
+
+\paragraph{FR-M19-035 — Pending Reward}
+The system shall support a Pending state where the qualifying activity
+requires review, return-period completion, or fraud screening.
+
+\paragraph{FR-M19-036 — Approve Reward}
+The system shall allow automatic or authorised approval according to the
+configured rule.
+
+\paragraph{FR-M19-037 — Reject Reward}
+The system shall allow an authorised user to reject an ineligible pending
+reward and record the reason.
+
+\paragraph{FR-M19-038 — Reward Effective Date}
+The system shall record the date from which the reward becomes
+available.
+
+\paragraph{FR-M19-039 — Reward Expiry Date}
+The system shall record the applicable reward-expiry date.
+
+\paragraph{FR-M19-040 — Reward Balance}
+The system shall calculate each participant's available, pending,
+reserved, redeemed, expired, reversed, and lifetime-earned balance.
+
+\paragraph{FR-M19-041 — Ledger Integrity}
+The system shall calculate reward balances from controlled ledger
+transactions rather than from an independently editable balance field.
+
+\paragraph{FR-M19-042 — Reward Statement}
+The system shall provide the participant with a chronological reward
+statement.
+
+\paragraph{FR-M19-043 — Reward Details}
+The system shall display reward source, type, value, status, date,
+expiry, campaign, and reference information.
+
+\paragraph{FR-M19-044 — Manual Reward Adjustment}
+The system shall allow an authorised administrator to create a manual
+adjustment.
+
+\paragraph{FR-M19-045 — Adjustment Reason}
+The system shall require a reason, evidence, previous balance, amount,
+actor, and approval where required for a manual adjustment.
+
+\paragraph{FR-M19-046 — Reward Reversal}
+The system shall reverse an approved reward where the underlying activity
+is cancelled, fraudulent, duplicated, returned, reversed, or otherwise
+invalidated.
+
+\paragraph{FR-M19-047 — Partial Reversal}
+The system shall support partial reversal where only part of the
+qualifying activity is invalidated.
+
+\paragraph{FR-M19-048 — Negative Balance Prevention}
+The system shall prevent a normal reversal or redemption from producing a
+negative available balance unless an authorised debt or recovery process
+has been configured.
+
+\paragraph{FR-M19-049 — Expire Reward}
+The system shall expire unused reward value after the configured validity
+period.
+
+\paragraph{FR-M19-050 — Expiry Notification}
+The system shall notify participants before significant reward value
+expires.
+
+\paragraph{FR-M19-051 — Reward Catalogue}
+The system shall provide a configurable catalogue of available rewards,
+benefits, vouchers, products, services, recognition items, or discounts.
+
+\paragraph{FR-M19-052 — Catalogue Item Identifier}
+The system shall assign a unique identifier to each catalogue item.
+
+\paragraph{FR-M19-053 — Catalogue Item Details}
+The system shall record title, description, image, required points or
+value, quantity, provider, validity, terms, and availability.
+
+\paragraph{FR-M19-054 — Catalogue Eligibility}
+The system shall support eligibility by participant type, level,
+location, campaign, organisation, age, or other approved condition.
+
+\paragraph{FR-M19-055 — Catalogue Inventory}
+The system shall maintain available quantity where the reward is limited.
+
+\paragraph{FR-M19-056 — Catalogue Approval}
+The system shall require authorised approval before a catalogue item
+becomes active.
+
+\paragraph{FR-M19-057 — Catalogue Status}
+The system shall maintain states including Draft, Active, Temporarily
+Unavailable, Exhausted, Expired, Suspended, and Archived.
+
+\paragraph{FR-M19-058 — Browse Rewards}
+The system shall allow eligible participants to browse active catalogue
+items.
+
+\paragraph{FR-M19-059 — Filter Rewards}
+The system shall support filtering by reward type, value, availability,
+provider, location, category, and eligibility.
+
+\paragraph{FR-M19-060 — Redemption Request}
+The system shall allow an eligible participant to request reward
+redemption.
+
+\paragraph{FR-M19-061 — Redemption Identifier}
+The system shall assign a unique identifier to each redemption request.
+
+\paragraph{FR-M19-062 — Balance Validation}
+The system shall verify that the participant has sufficient available
+reward value.
+
+\paragraph{FR-M19-063 — Eligibility Validation}
+The system shall verify that the participant satisfies the catalogue
+item's eligibility requirements.
+
+\paragraph{FR-M19-064 — Availability Validation}
+The system shall verify that the requested reward remains available.
+
+\paragraph{FR-M19-065 — Reserve Reward Balance}
+The system shall reserve the required reward value while the redemption
+is processed.
+
+\paragraph{FR-M19-066 — Reserve Catalogue Inventory}
+The system shall reserve the applicable catalogue quantity.
+
+\paragraph{FR-M19-067 — Redemption Confirmation}
+The system shall display the reward, required value, delivery or
+collection method, terms, and resulting balance before confirmation.
+
+\paragraph{FR-M19-068 — Redemption Approval}
+The system shall support automatic or manual approval according to
+configured thresholds and reward type.
+
+\paragraph{FR-M19-069 — Redemption Rejection}
+The system shall allow an authorised user to reject a redemption and
+record the reason.
+
+\paragraph{FR-M19-070 — Release Reservation}
+The system shall release reserved points and inventory after rejection,
+cancellation, failure, or expiry.
+
+\paragraph{FR-M19-071 — Redemption Status}
+The system shall maintain states including Draft, Submitted, Awaiting
+Approval, Approved, Preparing, Ready for Collection, Dispatched,
+Delivered, Completed, Rejected, Cancelled, Expired, Refunded, and
+Disputed.
+
+\paragraph{FR-M19-072 — State Transition Validation}
+The system shall enforce the approved redemption-status transition
+model.
+
+\paragraph{FR-M19-073 — Digital Voucher}
+The system shall support generation of a controlled digital voucher,
+code, certificate, or entitlement.
+
+\paragraph{FR-M19-074 — Voucher Identifier}
+The system shall assign a unique, non-guessable identifier to each
+digital voucher.
+
+\paragraph{FR-M19-075 — Voucher Validity}
+The system shall record issue date, expiry date, permitted use, provider,
+participant, and value.
+
+\paragraph{FR-M19-076 — Voucher Redemption}
+The system shall prevent a single-use voucher from being redeemed more
+than once.
+
+\paragraph{FR-M19-077 — Physical Reward Fulfilment}
+The system shall support collection or delivery of physical rewards.
+
+\paragraph{FR-M19-078 — Reward Delivery Linkage}
+The system shall create or link a logistics or delivery record where
+required.
+
+\paragraph{FR-M19-079 — Collection Verification}
+The system shall support identity, code, signature, QR, or other approved
+verification at collection.
+
+\paragraph{FR-M19-080 — Delivery Confirmation}
+The system shall require configured delivery evidence before fulfilment
+completion.
+
+\paragraph{FR-M19-081 — Redemption Cancellation}
+The system shall allow cancellation only in permitted states.
+
+\paragraph{FR-M19-082 — Reward Return}
+The system shall support approved return or replacement of a defective
+physical reward where policy permits.
+
+\paragraph{FR-M19-083 — Redemption Dispute}
+The system shall allow a participant to create a dispute linked to a
+redemption.
+
+\paragraph{FR-M19-084 — Referral Programme}
+The system shall support approved referral programmes.
+
+\paragraph{FR-M19-085 — Referral Code}
+The system shall generate a unique referral code or link for an eligible
+participant.
+
+\paragraph{FR-M19-086 — Referral Attribution}
+The system shall link a referred participant to the valid referring
+participant.
+
+\paragraph{FR-M19-087 — Self-Referral Prevention}
+The system shall prevent self-referral and configured prohibited referral
+relationships.
+
+\paragraph{FR-M19-088 — Referral Qualification}
+The system shall grant referral rewards only after the referred
+participant completes the configured qualifying activity.
+
+\paragraph{FR-M19-089 — Duplicate Referral Prevention}
+The system shall prevent the same new participant or qualifying event
+from generating multiple incompatible referral rewards.
+
+\paragraph{FR-M19-090 — Campaign Bonus}
+The system shall support time-limited or event-based bonus campaigns.
+
+\paragraph{FR-M19-091 — Bonus Multiplier}
+The system shall support approved reward multipliers or bonus values.
+
+\paragraph{FR-M19-092 — Campaign Budget}
+The system shall record the configured campaign reward budget or
+liability limit.
+
+\paragraph{FR-M19-093 — Campaign Budget Control}
+The system shall warn or stop additional rewards when the approved
+campaign limit is reached.
+
+\paragraph{FR-M19-094 — Participant Level}
+The system shall support configured membership, participation, loyalty,
+or recognition levels.
+
+\paragraph{FR-M19-095 — Level Criteria}
+The system shall define the points, activities, duration, compliance,
+quality, or performance required for each level.
+
+\paragraph{FR-M19-096 — Automatic Level Assignment}
+The system shall calculate the participant's eligible level using
+approved criteria.
+
+\paragraph{FR-M19-097 — Level Review}
+The system shall support periodic review, upgrade, downgrade, suspension,
+or expiry of levels.
+
+\paragraph{FR-M19-098 — Level Benefits}
+The system shall display the approved benefits associated with each
+level.
+
+\paragraph{FR-M19-099 — Achievement}
+The system shall support configured achievements, badges, milestones, and
+certificates.
+
+\paragraph{FR-M19-100 — Achievement Criteria}
+The system shall define the qualifying criteria for each achievement.
+
+\paragraph{FR-M19-101 — Achievement Award}
+The system shall award an achievement only after the qualifying criteria
+are satisfied.
+
+\paragraph{FR-M19-102 — Achievement Revocation}
+The system shall support controlled revocation where the underlying
+qualification is invalidated.
+
+\paragraph{FR-M19-103 — Certificate Generation}
+The system shall generate a controlled participation, recycling,
+collection, recognition, or sustainability certificate where configured.
+
+\paragraph{FR-M19-104 — Certificate Verification}
+The system may provide restricted public verification of approved
+certificates.
+
+\paragraph{FR-M19-105 — Leaderboard}
+The system shall support an optional leaderboard for configured
+programmes.
+
+\paragraph{FR-M19-106 — Leaderboard Privacy}
+The system shall display only approved participant names, aliases,
+organisations, or anonymised identifiers.
+
+\paragraph{FR-M19-107 — Leaderboard Scope}
+The system shall support leaderboard scope by campaign, period,
+geography, user type, organisation, or activity.
+
+\paragraph{FR-M19-108 — Opt-Out}
+The system shall allow an eligible participant to opt out of public
+leaderboard display where required.
+
+\paragraph{FR-M19-109 — Fraud Rule}
+The system shall support configured fraud and abuse detection rules.
+
+\paragraph{FR-M19-110 — Suspicious Activity}
+The system shall identify suspicious activity such as duplicate source
+events, unusual frequency, impossible location, linked fake accounts,
+rapid referral chains, repeated reversals, or excessive manual
+adjustments.
+
+\paragraph{FR-M19-111 — Reward Hold}
+The system shall allow suspicious rewards or redemptions to be placed on
+hold.
+
+\paragraph{FR-M19-112 — Fraud Case Linkage}
+The system shall allow a suspicious reward event to be linked to an
+incident, audit, support, or investigation case.
+
+\paragraph{FR-M19-113 — Investigation Decision}
+The system shall allow an authorised reviewer to approve, reject,
+reverse, release, or escalate a held reward transaction.
+
+\paragraph{FR-M19-114 — Participant Suspension}
+The system shall allow an authorised administrator to suspend a
+participant from reward activity without necessarily suspending the
+entire EcoTrace account.
+
+\paragraph{FR-M19-115 — Reward Forfeiture}
+The system shall support approved forfeiture of invalid rewards while
+retaining the original ledger history.
+
+\paragraph{FR-M19-116 — Complaint Linkage}
+The system shall allow a complaint to be linked to a reward,
+programme, redemption, referral, voucher, or adjustment.
+
+\paragraph{FR-M19-117 — Participant Notification}
+The system shall notify participants of earned rewards, pending review,
+approval, rejection, reversal, expiry, level changes, achievement,
+redemption, delivery, and dispute outcomes.
+
+\paragraph{FR-M19-118 — Notification Preference}
+The system shall respect applicable communication preferences while
+still delivering mandatory transaction or security notices.
+
+\paragraph{FR-M19-119 — Reward Dashboard}
+The system shall provide participants with current balance, pending
+value, expiring value, level, achievements, active campaigns, referral
+status, recent transactions, and available rewards.
+
+\paragraph{FR-M19-120 — Administration Dashboard}
+The system shall provide authorised administrators with programme,
+liability, issue, redemption, expiry, fraud, campaign, referral, level,
+and catalogue indicators.
+
+\paragraph{FR-M19-121 — Reward Liability}
+The system shall calculate outstanding reward liability using approved
+available and reserved reward balances.
+
+\paragraph{FR-M19-122 — Campaign Performance}
+The system shall calculate participation, qualifying activity, issued
+value, redemption rate, expiry rate, cost, and outcome indicators.
+
+\paragraph{FR-M19-123 — Referral Performance}
+The system shall calculate referral invitations, registrations,
+qualified referrals, rewards, suspected abuse, and conversion rates.
+
+\paragraph{FR-M19-124 — Redemption Performance}
+The system shall calculate submitted, approved, completed, rejected,
+cancelled, expired, disputed, and fulfilment-time indicators.
+
+\paragraph{FR-M19-125 — Rewards Report}
+The system shall generate authorised programme, transaction, balance,
+liability, expiry, redemption, referral, level, achievement, and fraud
+reports.
+
+\paragraph{FR-M19-126 — Participant Statement Export}
+The system shall allow an eligible participant to export a permitted
+reward statement.
+
+\paragraph{FR-M19-127 — Administrative Export}
+The system shall support authorised export of filtered reward data and
+shall audit the export.
+
+\paragraph{FR-M19-128 — Reward History}
+The system shall display the complete permitted programme,
+qualification, ledger, adjustment, reversal, expiry, redemption,
+referral, level, achievement, and dispute history.
+
+\paragraph{FR-M19-129 — Reward Audit}
+The system shall audit programme creation, rule change, formula change,
+reward issue, manual adjustment, reversal, expiry, redemption, voucher,
+referral, level, achievement, fraud decision, and suspension.
+
+\subsection{Principal Workflow: Earn Reward Points}
+
+\begin{enumerate}
+    \item A participant completes an activity configured as reward
+    eligible.
+    \item The source module records and approves the activity.
+    \item The Rewards Module receives or identifies the qualifying event.
+    \item The system validates programme status, participant eligibility,
+    activity status, limits, and duplicate prevention.
+    \item The system calculates the reward using the approved rule and
+    formula version.
+    \item Where review is required, the reward is created as Pending.
+    \item The authorised reviewer approves or rejects the reward.
+    \item The approved transaction is added to the participant's reward
+    ledger.
+    \item The system updates available balance, level, achievements,
+    programme statistics, and liability.
+    \item The participant receives a notification.
+\end{enumerate}
+
+\subsection{Principal Workflow: Redeem Reward}
+
+\begin{enumerate}
+    \item The participant opens the reward catalogue.
+    \item The system displays rewards for which the participant is
+    eligible.
+    \item The participant selects a reward.
+    \item The system validates balance, eligibility, availability,
+    programme status, and limits.
+    \item The system displays the reward terms and resulting balance.
+    \item The participant confirms the redemption.
+    \item The system reserves the reward value and catalogue inventory.
+    \item Automatic or authorised approval is completed.
+    \item The voucher, collection, delivery, payment, or other
+    fulfilment workflow is initiated.
+    \item Fulfilment is confirmed.
+    \item The system completes the redemption and updates the ledger,
+    catalogue inventory, programme metrics, and audit history.
+\end{enumerate}
+
+\subsection{Alternative Workflow: Reverse Invalid Reward}
+
+\begin{enumerate}
+    \item The underlying qualifying activity is cancelled, returned,
+    duplicated, fraudulent, or otherwise invalidated.
+    \item The system identifies the linked reward transaction.
+    \item The system calculates the full or partial value requiring
+    reversal.
+    \item Where required, an authorised reviewer approves the reversal.
+    \item The system creates a linked reversal transaction.
+    \item Available balance, level, achievements, campaign performance,
+    and liability are recalculated.
+    \item If the available balance is insufficient, the system applies
+    the configured recovery or hold procedure.
+    \item The participant is notified.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Every issued reward shall have an approved source event or
+    authorised manual-adjustment reference.
+    \item The same source event shall not generate duplicate
+    incompatible rewards.
+    \item Reward calculations shall use the rule and formula version
+    effective at the qualifying event time.
+    \item Available reward balance shall be derived from ledger
+    transactions.
+    \item Redemptions shall not exceed the available balance.
+    \item Limited catalogue inventory shall not be reserved beyond the
+    available quantity.
+    \item Expired, suspended, cancelled, or inactive programmes shall
+    not issue new rewards unless a controlled settlement rule applies.
+    \item Referrals shall not reward self-referral or other prohibited
+    relationships.
+    \item Manual adjustments shall require a reason and be auditable.
+    \item Reversals and forfeitures shall not delete the original reward
+    transaction.
+    \item Public leaderboard information shall follow privacy and consent
+    rules.
+    \item Fraud holds shall not be represented as approved available
+    rewards.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item inactive participant account;
+    \item programme not active;
+    \item participant not eligible;
+    \item duplicate source event;
+    \item qualifying activity reversed;
+    \item campaign limit reached;
+    \item reward cap exceeded;
+    \item catalogue item unavailable;
+    \item insufficient reward balance;
+    \item reservation expired;
+    \item voucher generation failure;
+    \item delivery or collection failure;
+    \item referral relationship invalid;
+    \item suspicious reward activity;
+    \item redemption dispute;
+    \item manual adjustment rejected;
+    \item reward provider unavailable.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M19-001}
+An authorised administrator can create and approve a reward programme
+with qualifying activities, reward rules, limits, and validity dates.
+
+\paragraph{AC-M19-002}
+A verified qualifying activity generates no more than the permitted
+reward value.
+
+\paragraph{AC-M19-003}
+The same source event cannot generate duplicate incompatible rewards.
+
+\paragraph{AC-M19-004}
+The participant's balance is reproducible from the reward ledger.
+
+\paragraph{AC-M19-005}
+An eligible participant can redeem an available reward when sufficient
+balance and catalogue inventory exist.
+
+\paragraph{AC-M19-006}
+The system releases reserved points and inventory after a failed,
+rejected, cancelled, or expired redemption.
+
+\paragraph{AC-M19-007}
+An invalidated qualifying activity produces a linked reversal rather
+than deleting the original reward transaction.
+
+\paragraph{AC-M19-008}
+Self-referral and duplicate referral rewards are rejected.
+
+\paragraph{AC-M19-009}
+Suspicious reward activity can be held, investigated, and resolved by an
+authorised reviewer.
+
+\paragraph{AC-M19-010}
+Reward, redemption, referral, level, achievement, expiry, adjustment,
+reversal, and fraud decisions are traceable through the audit history.
+% =========================================================
+% MODULE 20
+% =========================================================
+
+\section{Module 20: Payment and Billing Management}
+\label{sec:module-20-payment-billing}
+
+\subsection{Purpose}
+
+This module shall manage service pricing, quotations, invoices, taxes,
+fees, discounts, payments, mobile-money transactions, card or bank
+payments, transaction verification, receipts, refunds, partner payouts,
+settlements, reconciliation, disputes, financial adjustments, and
+financial reporting.
+
+The module shall ensure that financial records are accurate, secure,
+traceable, and linked to the relevant pickup, marketplace, logistics,
+reward, partner, donation, repair, recycling, or other approved
+transaction.
+
+\subsection{Primary Actors}
+
+\begin{itemize}
+    \item Household User;
+    \item Business or Institutional User;
+    \item Marketplace Buyer;
+    \item Approved Vendor;
+    \item Approved Partner;
+    \item Finance Officer;
+    \item Billing Officer;
+    \item Marketplace Administrator;
+    \item Support Agent;
+    \item Administrator;
+    \item Super Administrator;
+    \item External Payment Provider.
+\end{itemize}
+
+\subsection{Preconditions}
+
+\begin{itemize}
+    \item The payer, payee, customer, partner, or organisation has a
+    valid system record.
+    \item The underlying service, order, contract, invoice, reward,
+    refund, or payout record exists.
+    \item Applicable pricing, fees, taxes, discounts, currencies, and
+    payment providers have been configured.
+    \item The actor has permission to create, review, approve, or manage
+    the relevant financial transaction.
+    \item Required payment-provider credentials and trusted callback
+    mechanisms are available.
+\end{itemize}
+
+\subsection{Postconditions}
+
+\begin{itemize}
+    \item The financial transaction is linked to the relevant business
+    record.
+    \item Invoice, payment, refund, payout, and reconciliation statuses
+    are updated.
+    \item Financial balances and reports reflect approved transactions.
+    \item Receipts, statements, and supporting evidence are retained.
+    \item Financial actions remain traceable through audit records.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\paragraph{FR-M20-001 — Configure Service Price}
+The system shall allow an authorised user to configure service prices
+for approved services.
+
+\paragraph{FR-M20-002 — Pricing Rule Identifier}
+The system shall assign a unique identifier to each pricing rule.
+
+\paragraph{FR-M20-003 — Pricing Scope}
+The system shall allow pricing rules to apply by service, organisation,
+customer type, location, distance, item category, quantity, weight,
+vehicle, urgency, provider, marketplace listing, or contract.
+
+\paragraph{FR-M20-004 — Fixed Price}
+The system shall support fixed service pricing.
+
+\paragraph{FR-M20-005 — Variable Price}
+The system shall support variable pricing calculated from approved
+inputs.
+
+\paragraph{FR-M20-006 — Pricing Formula}
+The system shall store the formula, input definitions, version,
+currency, effective date, expiry date, and approval associated with a
+calculated price.
+
+\paragraph{FR-M20-007 — Minimum Charge}
+The system shall support a configured minimum charge.
+
+\paragraph{FR-M20-008 — Maximum Charge}
+The system shall support a configured maximum charge where applicable.
+
+\paragraph{FR-M20-009 — Distance Charge}
+The system shall support pricing based on approved distance information.
+
+\paragraph{FR-M20-010 — Weight Charge}
+The system shall support pricing based on item or batch weight.
+
+\paragraph{FR-M20-011 — Quantity Charge}
+The system shall support pricing based on item quantity.
+
+\paragraph{FR-M20-012 — Category Charge}
+The system shall support different prices for configured e-waste
+categories.
+
+\paragraph{FR-M20-013 — Urgent Service Charge}
+The system shall support an approved additional charge for urgent or
+priority services.
+
+\paragraph{FR-M20-014 — Hazardous Handling Charge}
+The system shall support additional charges for approved hazardous
+handling, transport, treatment, or disposal services.
+
+\paragraph{FR-M20-015 — Delivery Charge}
+The system shall support delivery or logistics charges.
+
+\paragraph{FR-M20-016 — Partner Contract Price}
+The system shall support prices defined by an active approved partner
+contract.
+
+\paragraph{FR-M20-017 — Price Effective Period}
+The system shall apply a pricing rule only within its approved effective
+period.
+
+\paragraph{FR-M20-018 — Pricing Versioning}
+The system shall retain previous pricing-rule versions.
+
+\paragraph{FR-M20-019 — Pricing Approval}
+The system shall require authorised approval before a pricing rule
+becomes active.
+
+\paragraph{FR-M20-020 — Pricing Suspension}
+The system shall allow an authorised user to suspend a pricing rule.
+
+\paragraph{FR-M20-021 — Discount Rule}
+The system shall support approved discounts.
+
+\paragraph{FR-M20-022 — Discount Types}
+The system shall support percentage, fixed-value, campaign, voucher,
+contractual, loyalty, institutional, promotional, and manual discounts.
+
+\paragraph{FR-M20-023 — Discount Eligibility}
+The system shall verify customer, organisation, campaign, date,
+service, quantity, value, location, and usage eligibility before
+applying a discount.
+
+\paragraph{FR-M20-024 — Discount Limit}
+The system shall support maximum discount value, usage count, and
+validity limits.
+
+\paragraph{FR-M20-025 — Discount Stacking}
+The system shall enforce configured rules concerning whether multiple
+discounts may be combined.
+
+\paragraph{FR-M20-026 — Tax Configuration}
+The system shall support configurable taxes or statutory charges where
+applicable.
+
+\paragraph{FR-M20-027 — Tax Calculation}
+The system shall calculate applicable tax using the approved rate,
+basis, period, and jurisdiction.
+
+\paragraph{FR-M20-028 — Fee Configuration}
+The system shall support platform fees, service fees, transaction fees,
+commission, handling fees, and other approved charges.
+
+\paragraph{FR-M20-029 — Fee Transparency}
+The system shall display itemised fees, discounts, taxes, and final
+amount before customer confirmation.
+
+\paragraph{FR-M20-030 — Create Quotation}
+The system shall allow an authorised user to create a quotation for an
+eligible service or transaction.
+
+\paragraph{FR-M20-031 — Quotation Identifier}
+The system shall assign a unique quotation reference.
+
+\paragraph{FR-M20-032 — Quotation Details}
+The system shall record customer, service, line items, quantity, unit
+price, fees, taxes, discounts, currency, validity period, and notes.
+
+\paragraph{FR-M20-033 — Quotation Calculation}
+The system shall calculate quotation totals from approved pricing rules
+and authorised adjustments.
+
+\paragraph{FR-M20-034 — Quotation Approval}
+The system shall require authorised approval where configured.
+
+\paragraph{FR-M20-035 — Quotation Delivery}
+The system shall allow the quotation to be sent or made available to the
+customer.
+
+\paragraph{FR-M20-036 — Quotation Acceptance}
+The system shall allow an eligible customer to accept an active
+quotation.
+
+\paragraph{FR-M20-037 — Quotation Rejection}
+The system shall allow a customer to reject a quotation.
+
+\paragraph{FR-M20-038 — Quotation Expiry}
+The system shall expire a quotation after its validity period.
+
+\paragraph{FR-M20-039 — Quotation Revision}
+The system shall support controlled revision while retaining previous
+versions.
+
+\paragraph{FR-M20-040 — Create Invoice}
+The system shall allow the system or an authorised finance user to create
+an invoice from an approved service, quotation, order, contract,
+subscription, adjustment, or other billable event.
+
+\paragraph{FR-M20-041 — Invoice Identifier}
+The system shall assign a unique invoice number.
+
+\paragraph{FR-M20-042 — Invoice Customer}
+The system shall link the invoice to the correct individual,
+organisation, buyer, partner, or customer account.
+
+\paragraph{FR-M20-043 — Invoice Source}
+The system shall link the invoice to the relevant business record.
+
+\paragraph{FR-M20-044 — Invoice Line Items}
+The system shall record each invoice line item, description, quantity,
+unit, price, discount, tax, and amount.
+
+\paragraph{FR-M20-045 — Invoice Total}
+The system shall calculate subtotal, discount, tax, fees, adjustments,
+amount paid, balance due, and final total.
+
+\paragraph{FR-M20-046 — Invoice Currency}
+The system shall record the invoice currency.
+
+\paragraph{FR-M20-047 — Invoice Issue Date}
+The system shall record the issue date using a trusted timestamp.
+
+\paragraph{FR-M20-048 — Invoice Due Date}
+The system shall record the payment due date.
+
+\paragraph{FR-M20-049 — Invoice Status}
+The system shall maintain states including Draft, Awaiting Approval,
+Issued, Partially Paid, Paid, Overdue, Cancelled, Voided, Refunded,
+Disputed, Written Off, and Closed.
+
+\paragraph{FR-M20-050 — Invoice-State Validation}
+The system shall enforce the approved invoice-status transition model.
+
+\paragraph{FR-M20-051 — Invoice Approval}
+The system shall require authorised approval before issuing invoices
+above configured thresholds.
+
+\paragraph{FR-M20-052 — Issue Invoice}
+The system shall allow an approved invoice to be issued to the customer.
+
+\paragraph{FR-M20-053 — Invoice Delivery}
+The system shall make the invoice available through approved in-app,
+email, download, or other configured channels.
+
+\paragraph{FR-M20-054 — Invoice PDF}
+The system shall generate a controlled printable invoice document.
+
+\paragraph{FR-M20-055 — Invoice Revision}
+The system shall prevent ordinary editing of an issued invoice and shall
+require a controlled credit, debit, void, or correction process.
+
+\paragraph{FR-M20-056 — Cancel Draft Invoice}
+The system shall allow an authorised user to cancel a draft invoice.
+
+\paragraph{FR-M20-057 — Void Invoice}
+The system shall allow an authorised finance officer to void an eligible
+issued invoice and record the reason.
+
+\paragraph{FR-M20-058 — Credit Note}
+The system shall support creation of a credit note linked to an invoice.
+
+\paragraph{FR-M20-059 — Debit Note}
+The system shall support creation of a debit note linked to an invoice.
+
+\paragraph{FR-M20-060 — Overdue Invoice}
+The system shall mark an unpaid invoice overdue after the due date.
+
+\paragraph{FR-M20-061 — Payment Reminder}
+The system shall send configured reminders before and after the due date.
+
+\paragraph{FR-M20-062 — Late Fee}
+The system shall support an approved late fee where applicable.
+
+\paragraph{FR-M20-063 — Partial Payment}
+The system shall support partial payment where permitted.
+
+\paragraph{FR-M20-064 — Payment Allocation}
+The system shall allocate received payment to one or more eligible
+invoices or line items according to approved rules.
+
+\paragraph{FR-M20-065 — Create Payment Request}
+The system shall create a payment request linked to the invoice, order,
+service, reward redemption, donation, partner settlement, or other
+approved transaction.
+
+\paragraph{FR-M20-066 — Payment Request Identifier}
+The system shall assign a unique internal payment reference.
+
+\paragraph{FR-M20-067 — Payment Amount}
+The system shall record the amount requested.
+
+\paragraph{FR-M20-068 — Payment Currency}
+The system shall record the payment currency.
+
+\paragraph{FR-M20-069 — Payment Method}
+The system shall support configured methods such as mobile money, bank
+transfer, payment card, cash, wallet, voucher, or other approved method.
+
+\paragraph{FR-M20-070 — Payment Provider}
+The system shall record the selected external payment provider where
+applicable.
+
+\paragraph{FR-M20-071 — Customer Confirmation}
+The system shall display amount, fees, currency, payee, and transaction
+purpose before payment initiation.
+
+\paragraph{FR-M20-072 — Initiate Electronic Payment}
+The system shall initiate an electronic payment through the approved
+provider interface.
+
+\paragraph{FR-M20-073 — Provider Transaction Reference}
+The system shall record the provider's transaction reference.
+
+\paragraph{FR-M20-074 — Payment Status}
+The system shall maintain states including Created, Initiated, Pending,
+Authorised, Successful, Failed, Cancelled, Expired, Reversed, Refunded,
+Partially Refunded, Disputed, and Reconciled.
+
+\paragraph{FR-M20-075 — Payment-State Validation}
+The system shall enforce the approved payment-status transition model.
+
+\paragraph{FR-M20-076 — Trusted Payment Confirmation}
+The system shall mark an electronic payment successful only after trusted
+provider verification.
+
+\paragraph{FR-M20-077 — Client Response Restriction}
+The system shall not treat an unverified client-side payment response as
+final proof of payment.
+
+\paragraph{FR-M20-078 — Payment Callback Authentication}
+The system shall authenticate and validate provider callbacks before
+processing them.
+
+\paragraph{FR-M20-079 — Callback Idempotency}
+The system shall process repeated provider callbacks idempotently.
+
+\paragraph{FR-M20-080 — Payment Amount Validation}
+The system shall compare the provider-confirmed amount and currency with
+the internal payment request.
+
+\paragraph{FR-M20-081 — Payment Reference Validation}
+The system shall validate the internal and provider transaction
+references.
+
+\paragraph{FR-M20-082 — Payment Success Processing}
+The system shall update linked invoices, orders, services, reservations,
+or entitlements after trusted successful confirmation.
+
+\paragraph{FR-M20-083 — Payment Failure}
+The system shall record a failed payment and preserve the unpaid
+business record.
+
+\paragraph{FR-M20-084 — Payment Retry}
+The system shall allow an eligible failed or expired payment to be
+retried using a new or approved payment attempt.
+
+\paragraph{FR-M20-085 — Duplicate Payment Detection}
+The system shall identify potentially duplicate payments for the same
+obligation.
+
+\paragraph{FR-M20-086 — Overpayment}
+The system shall detect a payment exceeding the outstanding approved
+amount.
+
+\paragraph{FR-M20-087 — Underpayment}
+The system shall detect a payment below the required amount.
+
+\paragraph{FR-M20-088 — Overpayment Handling}
+The system shall route an overpayment to an approved refund, credit,
+allocation, or investigation process.
+
+\paragraph{FR-M20-089 — Underpayment Handling}
+The system shall retain the unpaid balance after a permitted partial
+payment.
+
+\paragraph{FR-M20-090 — Cash Payment Record}
+The system shall allow an authorised finance user to record a cash
+payment where cash is permitted.
+
+\paragraph{FR-M20-091 — Cash Payment Evidence}
+The system shall require collector, cashier, amount, date, receipt,
+location, and approval information for a cash payment.
+
+\paragraph{FR-M20-092 — Bank Transfer Record}
+The system shall support recording and verification of bank-transfer
+payments.
+
+\paragraph{FR-M20-093 — Manual Payment Verification}
+The system shall allow an authorised finance officer to verify a manual
+payment using supporting evidence.
+
+\paragraph{FR-M20-094 — Separation of Duties}
+The system shall support separation between payment entry, verification,
+approval, refund, and reconciliation.
+
+\paragraph{FR-M20-095 — Generate Receipt}
+The system shall generate a receipt after successful payment.
+
+\paragraph{FR-M20-096 — Receipt Identifier}
+The system shall assign a unique receipt number.
+
+\paragraph{FR-M20-097 — Receipt Content}
+The receipt shall contain approved payer, payee, amount, currency,
+purpose, payment method, reference, date, allocation, and status
+information.
+
+\paragraph{FR-M20-098 — Receipt Delivery}
+The system shall make the receipt available through approved channels.
+
+\paragraph{FR-M20-099 — Receipt Verification}
+The system may provide a restricted receipt-verification function.
+
+\paragraph{FR-M20-100 — Customer Payment History}
+The system shall provide customers with their permitted invoice,
+payment, receipt, credit, refund, and balance history.
+
+\paragraph{FR-M20-101 — Financial Account Statement}
+The system shall generate a permitted account statement for an
+individual or organisation.
+
+\paragraph{FR-M20-102 — Refund Request}
+The system shall allow an authorised user or eligible customer to create
+a refund request.
+
+\paragraph{FR-M20-103 — Refund Identifier}
+The system shall assign a unique identifier to each refund request.
+
+\paragraph{FR-M20-104 — Refund Source}
+The system shall link the refund to the original payment, invoice, order,
+return, cancellation, dispute, or approved reason.
+
+\paragraph{FR-M20-105 — Refund Amount}
+The system shall record the requested refund amount and currency.
+
+\paragraph{FR-M20-106 — Refund Limit}
+The system shall prevent an ordinary refund from exceeding the eligible
+unrefunded amount.
+
+\paragraph{FR-M20-107 — Partial Refund}
+The system shall support partial refunds.
+
+\paragraph{FR-M20-108 — Refund Reason}
+The system shall require a configured reason and supporting notes or
+evidence.
+
+\paragraph{FR-M20-109 — Refund Review}
+The system shall allow an authorised finance officer to review the
+refund request.
+
+\paragraph{FR-M20-110 — Refund Approval}
+The system shall require authorised approval according to configured
+thresholds.
+
+\paragraph{FR-M20-111 — Refund Rejection}
+The system shall allow an authorised user to reject a refund and record
+the reason.
+
+\paragraph{FR-M20-112 — Execute Refund}
+The system shall initiate the approved refund using the approved
+payment-provider or manual process.
+
+\paragraph{FR-M20-113 — Refund Verification}
+The system shall confirm an electronic refund using trusted provider
+evidence.
+
+\paragraph{FR-M20-114 — Refund Status}
+The system shall maintain states including Requested, Under Review,
+Approved, Processing, Successful, Failed, Rejected, Cancelled, and
+Reconciled.
+
+\paragraph{FR-M20-115 — Refund Receipt}
+The system shall generate a refund confirmation or credit document after
+successful completion.
+
+\paragraph{FR-M20-116 — Original Record Update}
+The system shall update the original payment, invoice, order, or account
+balance after a successful refund.
+
+\paragraph{FR-M20-117 — Refund Failure}
+The system shall preserve the approved refund obligation when provider
+processing fails.
+
+\paragraph{FR-M20-118 — Payment Reversal}
+The system shall record a provider-initiated reversal or chargeback.
+
+\paragraph{FR-M20-119 — Reversal Impact}
+The system shall update the linked invoice, order, entitlement, or
+account according to the approved reversal policy.
+
+\paragraph{FR-M20-120 — Financial Dispute}
+The system shall allow an eligible user or authorised officer to create a
+financial dispute.
+
+\paragraph{FR-M20-121 — Dispute Evidence}
+The system shall support payment records, receipts, provider evidence,
+messages, documents, and related order or service evidence.
+
+\paragraph{FR-M20-122 — Dispute Review}
+The system shall allow an authorised officer to investigate a financial
+dispute.
+
+\paragraph{FR-M20-123 — Dispute Resolution}
+The system shall record the decision, financial adjustment, refund,
+charge, corrective action, and closure.
+
+\paragraph{FR-M20-124 — Partner Payout}
+The system shall support approved payments or settlements to partners,
+vendors, collectors, recyclers, repair facilities, donors, or other
+eligible payees.
+
+\paragraph{FR-M20-125 — Payout Identifier}
+The system shall assign a unique identifier to each payout.
+
+\paragraph{FR-M20-126 — Payout Source}
+The system shall link the payout to approved earnings, services,
+contracts, marketplace sales, material sales, collection work,
+recycling work, or other authorised obligations.
+
+\paragraph{FR-M20-127 — Payout Calculation}
+The system shall calculate gross amount, commission, tax, deductions,
+adjustments, and net payable amount.
+
+\paragraph{FR-M20-128 — Payout Period}
+The system shall support payout calculation by approved period.
+
+\paragraph{FR-M20-129 — Payout Approval}
+The system shall require authorised approval before payout execution.
+
+\paragraph{FR-M20-130 — Payout Method}
+The system shall use an approved payee payment method.
+
+\paragraph{FR-M20-131 — Payout Validation}
+The system shall verify payee identity, account status, contract,
+banking information, and outstanding restrictions before payout.
+
+\paragraph{FR-M20-132 — Payout Execution}
+The system shall initiate or record the approved payout.
+
+\paragraph{FR-M20-133 — Payout Confirmation}
+The system shall confirm an electronic payout using trusted provider
+evidence.
+
+\paragraph{FR-M20-134 — Payout Statement}
+The system shall provide an authorised payout statement.
+
+\paragraph{FR-M20-135 — Payout Hold}
+The system shall allow an authorised finance officer to place a payout
+on hold.
+
+\paragraph{FR-M20-136 — Payout Hold Reason}
+The system shall require a reason for placing a payout on hold.
+
+\paragraph{FR-M20-137 — Payout Release}
+The system shall allow authorised release of an eligible held payout.
+
+\paragraph{FR-M20-138 — Payout Dispute}
+The system shall allow a payee to dispute an eligible payout.
+
+\paragraph{FR-M20-139 — Commission Calculation}
+The system shall calculate approved platform or service commission.
+
+\paragraph{FR-M20-140 — Commission Version}
+The system shall retain the commission rule and version applied to the
+transaction.
+
+\paragraph{FR-M20-141 — Settlement Batch}
+The system shall allow authorised grouping of eligible transactions into
+a settlement batch.
+
+\paragraph{FR-M20-142 — Settlement Identifier}
+The system shall assign a unique identifier to each settlement batch.
+
+\paragraph{FR-M20-143 — Settlement Summary}
+The system shall calculate transaction count, gross value, fees,
+refunds, reversals, deductions, and net settlement.
+
+\paragraph{FR-M20-144 — Settlement Approval}
+The system shall require authorised approval before settlement closure.
+
+\paragraph{FR-M20-145 — Reconciliation Import}
+The system shall support authorised import of provider, bank, mobile
+money, or other approved reconciliation data.
+
+\paragraph{FR-M20-146 — Reconciliation Matching}
+The system shall match external transactions to internal payment,
+refund, payout, and settlement records.
+
+\paragraph{FR-M20-147 — Automatic Match}
+The system shall automatically match transactions when approved
+reference, amount, currency, and date criteria are satisfied.
+
+\paragraph{FR-M20-148 — Manual Match}
+The system shall allow an authorised finance officer to manually match
+an unmatched transaction and record the reason.
+
+\paragraph{FR-M20-149 — Unmatched Transaction}
+The system shall identify an external transaction without a valid
+internal match.
+
+\paragraph{FR-M20-150 — Missing External Transaction}
+The system shall identify an internal transaction without expected
+external confirmation.
+
+\paragraph{FR-M20-151 — Reconciliation Discrepancy}
+The system shall record amount, currency, reference, date, fee, status,
+or duplication discrepancies.
+
+\paragraph{FR-M20-152 — Reconciliation Resolution}
+The system shall allow an authorised user to investigate and resolve a
+discrepancy.
+
+\paragraph{FR-M20-153 — Reconciled Status}
+The system shall mark a transaction reconciled only after approved
+matching and discrepancy resolution.
+
+\paragraph{FR-M20-154 — Daily Reconciliation}
+The system shall support scheduled daily or configured periodic
+reconciliation.
+
+\paragraph{FR-M20-155 — Reconciliation Report}
+The system shall generate authorised reconciliation reports.
+
+\paragraph{FR-M20-156 — Financial Adjustment}
+The system shall allow an authorised finance user to create a controlled
+financial adjustment.
+
+\paragraph{FR-M20-157 — Adjustment Information}
+The system shall record previous value, new value, amount, currency,
+reason, actor, approval, date, and supporting evidence.
+
+\paragraph{FR-M20-158 — Adjustment Approval}
+The system shall require approval according to configured thresholds and
+separation-of-duty rules.
+
+\paragraph{FR-M20-159 — Write-Off}
+The system shall support approved write-off of an eligible outstanding
+balance.
+
+\paragraph{FR-M20-160 — Write-Off Reason}
+The system shall require a reason, authority, amount, and supporting
+evidence for a write-off.
+
+\paragraph{FR-M20-161 — Credit Balance}
+The system shall maintain eligible customer or partner credit balances.
+
+\paragraph{FR-M20-162 — Credit Application}
+The system shall allow authorised application of available credit to an
+eligible obligation.
+
+\paragraph{FR-M20-163 — Wallet}
+The system may support an internal wallet where approved.
+
+\paragraph{FR-M20-164 — Wallet Ledger}
+An internal wallet balance shall be calculated from controlled ledger
+transactions.
+
+\paragraph{FR-M20-165 — Wallet Funding}
+The system shall support approved wallet funding through verified
+payment.
+
+\paragraph{FR-M20-166 — Wallet Payment}
+The system shall support payment from sufficient approved wallet
+balance.
+
+\paragraph{FR-M20-167 — Wallet Withdrawal}
+The system shall support approved wallet withdrawal subject to
+verification, limits, and compliance rules.
+
+\paragraph{FR-M20-168 — Financial Limit}
+The system shall support transaction, daily, monthly, user, provider,
+method, and risk-based limits.
+
+\paragraph{FR-M20-169 — Limit Enforcement}
+The system shall reject or route for approval a transaction exceeding
+the applicable limit.
+
+\paragraph{FR-M20-170 — Suspicious Financial Activity}
+The system shall identify suspicious patterns such as repeated failures,
+duplicate references, unusual amount, high refund frequency, rapid
+payout changes, or inconsistent provider data.
+
+\paragraph{FR-M20-171 — Financial Hold}
+The system shall allow suspicious transactions, refunds, or payouts to
+be placed on hold.
+
+\paragraph{FR-M20-172 — Investigation Linkage}
+The system shall allow suspicious financial activity to be linked to an
+incident, dispute, audit, or investigation record.
+
+\paragraph{FR-M20-173 — Fraud Review}
+The system shall allow an authorised reviewer to release, reject,
+reverse, escalate, or retain a financial hold.
+
+\paragraph{FR-M20-174 — Provider Availability}
+The system shall display configured provider availability and supported
+payment methods.
+
+\paragraph{FR-M20-175 — Provider Failure Handling}
+The system shall preserve the internal obligation when an external
+provider fails.
+
+\paragraph{FR-M20-176 — Retry Safety}
+The system shall ensure that payment, refund, callback, payout, and
+settlement retries do not create duplicate financial transactions.
+
+\paragraph{FR-M20-177 — Notification}
+The system shall notify applicable parties of invoice issue, payment
+status, receipt, overdue status, refund, payout, dispute, failure, and
+reconciliation outcomes.
+
+\paragraph{FR-M20-178 — Financial Dashboard}
+The system shall provide authorised dashboards showing invoices,
+receivables, payments, overdue balances, refunds, payouts, commissions,
+revenue, provider performance, reconciliation, and discrepancies.
+
+\paragraph{FR-M20-179 — Revenue Report}
+The system shall generate authorised revenue reports.
+
+\paragraph{FR-M20-180 — Accounts Receivable Report}
+The system shall generate authorised outstanding-balance and ageing
+reports.
+
+\paragraph{FR-M20-181 — Payment Report}
+The system shall generate authorised payment reports by method,
+provider, status, customer, service, period, and currency.
+
+\paragraph{FR-M20-182 — Refund Report}
+The system shall generate authorised refund and reversal reports.
+
+\paragraph{FR-M20-183 — Payout Report}
+The system shall generate authorised partner and vendor payout reports.
+
+\paragraph{FR-M20-184 — Tax and Fee Report}
+The system shall generate authorised tax, fee, commission, and discount
+reports.
+
+\paragraph{FR-M20-185 — Financial Statement Export}
+The system shall support authorised export of filtered financial data.
+
+\paragraph{FR-M20-186 — Export Audit}
+The system shall audit financial-data exports.
+
+\paragraph{FR-M20-187 — Financial History}
+The system shall display permitted quotation, invoice, payment, receipt,
+refund, payout, adjustment, settlement, dispute, and reconciliation
+history.
+
+\paragraph{FR-M20-188 — Financial Audit}
+The system shall audit pricing, discount, tax, quotation, invoice,
+payment, verification, receipt, refund, payout, adjustment, write-off,
+reconciliation, hold, and dispute actions.
+
+\subsection{Principal Workflow: Issue Invoice and Receive Payment}
+
+\begin{enumerate}
+    \item An approved billable event is created.
+    \item The system selects the applicable pricing, tax, fee, discount,
+    and currency rules.
+    \item The system calculates the charge.
+    \item An invoice is created.
+    \item Required approval is completed.
+    \item The system issues the invoice to the customer.
+    \item The customer selects an available payment method.
+    \item The system displays the amount, purpose, fees, and currency.
+    \item The customer confirms payment.
+    \item The system creates the internal payment request.
+    \item The external provider processes the transaction.
+    \item A trusted provider callback or verification response is
+    received.
+    \item The system validates reference, amount, currency, status, and
+    authenticity.
+    \item The payment is marked successful.
+    \item The invoice and linked business record are updated.
+    \item The system generates a receipt.
+    \item Notifications, reports, reconciliation, and audit records are
+    updated.
+\end{enumerate}
+
+\subsection{Alternative Workflow: Failed Electronic Payment}
+
+\begin{enumerate}
+    \item The customer initiates payment.
+    \item The provider returns a failed, expired, cancelled, or
+    unresolved result.
+    \item The system records the payment attempt.
+    \item The linked invoice remains unpaid or partially paid.
+    \item Reserved inventory or service state is retained or released
+    according to the applicable business rule.
+    \item The customer receives a failure message.
+    \item The customer may initiate a permitted new payment attempt.
+\end{enumerate}
+
+\subsection{Principal Workflow: Process Refund}
+
+\begin{enumerate}
+    \item An eligible refund request is created.
+    \item The system links the request to the original transaction.
+    \item The system verifies the refundable balance.
+    \item An authorised officer reviews the reason and evidence.
+    \item Required approval is completed.
+    \item The system initiates the refund through the approved method.
+    \item Trusted provider confirmation is received.
+    \item The refund is marked successful.
+    \item The original payment, invoice, order, account balance, and
+    receipt records are updated.
+    \item The customer receives confirmation.
+    \item Reconciliation and audit records are updated.
+\end{enumerate}
+
+\subsection{Principal Workflow: Partner Payout}
+
+\begin{enumerate}
+    \item The system identifies approved payable transactions for the
+    period.
+    \item Gross earnings, commission, deductions, tax, adjustments, and
+    net payout are calculated.
+    \item A payout record is created.
+    \item The finance officer reviews payee and banking information.
+    \item Required approval is completed.
+    \item The system initiates or records payout.
+    \item Trusted payment confirmation is received.
+    \item The payout status and statement are updated.
+    \item The transaction enters reconciliation.
+    \item The partner receives notification.
+\end{enumerate}
+
+\subsection{Validation Rules}
+
+\begin{itemize}
+    \item Every financial transaction shall have a unique internal
+    reference.
+    \item Issued invoices shall not be edited directly.
+    \item Payment success shall require trusted provider or authorised
+    manual verification.
+    \item The provider-confirmed amount and currency shall match the
+    internal obligation.
+    \item Repeated callbacks shall not create duplicate transactions.
+    \item Refunds shall not exceed the eligible unrefunded amount.
+    \item Payouts shall not exceed the approved payable amount.
+    \item Manual adjustments shall require a reason and audit record.
+    \item Reconciliation shall not mark a transaction matched without
+    approved evidence.
+    \item Sensitive payment and banking data shall be restricted.
+    \item Passwords, full authentication tokens, private keys, and
+    prohibited payment credentials shall not be stored in financial
+    logs.
+    \item Financial totals shall be derived from controlled transaction
+    records.
+    \item Suspended providers, customers, partners, or accounts shall be
+    restricted according to policy.
+    \item A failed provider operation shall not falsely complete the
+    linked service or order.
+\end{itemize}
+
+\subsection{Exception Conditions}
+
+\begin{itemize}
+    \item pricing rule unavailable;
+    \item quotation expired;
+    \item invoice approval rejected;
+    \item payment provider unavailable;
+    \item payment failed;
+    \item provider callback invalid;
+    \item amount or currency mismatch;
+    \item duplicate payment;
+    \item overpayment or underpayment;
+    \item refund exceeds eligible amount;
+    \item payout account invalid;
+    \item reconciliation data missing;
+    \item transaction unmatched;
+    \item suspicious financial activity;
+    \item provider reversal or chargeback;
+    \item invoice or payment dispute;
+    \item transaction limit exceeded;
+    \item cash record lacks evidence.
+\end{itemize}
+
+\subsection{Acceptance Criteria}
+
+\paragraph{AC-M20-001}
+An authorised user can configure and approve a pricing rule with
+effective dates and version history.
+
+\paragraph{AC-M20-002}
+The system can generate an accurate invoice from an approved billable
+event.
+
+\paragraph{AC-M20-003}
+An issued invoice displays itemised charges, discounts, fees, taxes,
+currency, payments, and outstanding balance.
+
+\paragraph{AC-M20-004}
+An electronic payment is marked successful only after trusted
+verification.
+
+\paragraph{AC-M20-005}
+Repeated provider callbacks do not create duplicate payment records.
+
+\paragraph{AC-M20-006}
+A successful payment updates the invoice and linked business record and
+generates a receipt.
+
+\paragraph{AC-M20-007}
+A failed payment does not falsely complete the related service, order,
+or entitlement.
+
+\paragraph{AC-M20-008}
+A refund cannot exceed the remaining eligible refundable amount.
+
+\paragraph{AC-M20-009}
+An approved partner payout is reproducible from the underlying payable
+transactions, deductions, commission, and adjustments.
+
+\paragraph{AC-M20-010}
+Reconciliation identifies matched, unmatched, missing, duplicate, and
+discrepant transactions.
+
+\paragraph{AC-M20-011}
+Financial dashboards and reports reconcile with the underlying approved
+transaction ledger.
+
+\paragraph{AC-M20-012}
+Pricing, invoice, payment, refund, payout, adjustment, reconciliation,
+and dispute actions are traceable through audit records.
